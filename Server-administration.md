@@ -1,0 +1,210 @@
+# Server administration and technical details
+
+Hosting, diagnostics and source build instructions follow.
+
+## Docker server
+
+Use `:latest` for stable server deployments. Keep the same environment and
+`/data` mount when updating or switching release channels.
+
+The published image is `ghcr.io/aftonstjarna/reriff:latest`. From this repository,
+use the supplied Compose configuration:
+
+```sh
+export RERIFF_IMAGE=ghcr.io/aftonstjarna/reriff:latest
+docker compose pull server
+docker compose up -d --no-build server
+```
+
+The default port mapping is local-only. For LAN access, configure
+`RERIFF_BIND_ADDRESS=0.0.0.0`, set `RERIFF_PUBLIC_URL` to the server's address
+including port 5144, and allow TCP 5144 through the server firewall. Configure
+each client's external URL to that address. The admin API has no hardened access
+control, so use a trusted network.
+
+The persistent `/data` volume contains records, uploaded files, the song catalog,
+and request traces. Keep that volume when updating or recreating the container.
+A restart alone does not install a newly pulled image; recreate the container
+with its existing settings and data mount. Avoid `docker compose down -v` unless
+you intend to delete saved data.
+
+### LAN configuration with Compose
+
+Put persistent settings in a `.env` file beside `compose.yaml`:
+
+```ini
+RERIFF_IMAGE=ghcr.io/aftonstjarna/reriff:latest
+RERIFF_BIND_ADDRESS=0.0.0.0
+RERIFF_PORT=5144
+RERIFF_PUBLIC_URL=http://your-server:5144
+```
+
+Replace `your-server` with the server's reachable IP or hostname. Then run
+`docker compose pull server` and `docker compose up -d --no-build server`.
+`RERIFF_PUBLIC_URL` controls generated download URLs; it does not open the
+firewall, configure TLS, or change the host bind address.
+
+### Public and LAN addresses for one server
+
+Configure both addresses as permanent aliases of the same persistent store:
+
+```ini
+RERIFF_PUBLIC_URL=https://reriff.example.net
+RERIFF_LAN_URL=http://192.0.2.10:5144
+```
+
+Use your real addresses in `.env` for the repository Compose file, or in
+`server.env` for the host deployment below. Both routes use `/data` and its
+persistent `server-id`; they share profiles, scores, ghosts, and uploaded files.
+Responses use the configured address matching the request's Host header.
+Public HTTPS is retained behind an HTTP reverse proxy, which must preserve the
+original Host header. Unconfigured forwarded hosts cannot override file URLs.
+
+Saved Parse File URLs belonging to either alias are adapted in API responses;
+the stored JSON, object IDs, and binary files remain unchanged. LAN uploads and
+downloads do not require public DNS or an internet connection. Configure Public
+as the client's Primary address, LAN as Secondary, and leave Primary-only off.
+Any public proxy must permit the game's API requests.
+
+Do not set `RERIFF_MIGRATE_FROM_ORIGIN` when both addresses must coexist. If it
+was previously configured, remove it. Links already migrated to Public are also
+adapted for LAN responses when both aliases are present. To retire an old address
+permanently, set `RERIFF_MIGRATE_FROM_ORIGIN` to that old HTTP(S) origin and
+`RERIFF_PUBLIC_URL` to the replacement. Startup performs a one-time migration of
+owned file URLs, retaining original records and a completion manifest under
+`/data/migrations/file-origin-*`.
+
+Each store keeps its UUID in `/data/server-id`. Preserve it with the data and
+backups. Root JSON, `/classes/Version`, and the `X-ReRiff-Server-ID` response
+header expose the same identity. Do not copy an ID between independent stores
+to force a match; identity does not merge their data.
+
+### Host networking and a host data folder
+
+On a Linux Docker host:
+
+```sh
+mkdir -p "$HOME/Applications/docker/ReRiff-Server/data"
+touch "$HOME/Applications/docker/ReRiff-Server/server.env"
+```
+
+Set `RERIFF_PUBLIC_URL=http://your-server:5144` in `server.env`, then run:
+
+```sh
+docker run -d --name reriff-server --restart unless-stopped \
+  --network host --user "$(id -u):$(id -g)" \
+  --env-file "$HOME/Applications/docker/ReRiff-Server/server.env" \
+  --mount "type=bind,source=$HOME/Applications/docker/ReRiff-Server/data,target=/data" \
+  ghcr.io/aftonstjarna/reriff:latest
+```
+
+Do not add `-p` with host networking. The user override makes the container write
+as the owner of the host data folder. Without an override, the image runs as
+UID/GID 10001; bind-mounted data must be writable by that identity.
+
+To update a `docker run` deployment, pull the new image and recreate the container
+using the same network, environment, and data mount. Keep the host data directory.
+
+### Build locally, migrate data, and verify
+
+```sh
+docker build -t reriff-server:local .
+python3 docker/smoke_test.py --image reriff-server:local
+```
+
+The smoke test uses a disposable volume and port. It checks health, admin access,
+persistent scores/ghosts, automatic identity mapping, tracing and file URLs.
+For Podman, use `--engine podman --image localhost/reriff-server:local` after
+building with Podman. Published builds currently target Linux amd64.
+
+To migrate the game's local database into a Compose volume, stop its backend
+first and back up the source data, then run:
+
+```sh
+docker compose create server
+docker compose cp "/path/to/Riff Racer/localserver/server/data/." server:/data/
+docker compose run --rm --no-deps --user 0 --entrypoint sh server -c 'chown -R 10001:10001 /data'
+docker compose up -d --no-build server
+```
+
+Keep the previous client-visible server address where possible; stored file URLs
+can still refer to it. The image contains server code and dependencies, not game
+binaries or assets. Run one backend process against each data directory.
+
+GitHub's container workflow builds and tests pushes and pull requests. The default
+branch publishes `latest` and a commit-specific tag to GHCR; version-tag builds
+can publish version tags. GitHub does not deploy or restart your server.
+
+The server News response reports its version and asks older clients to update,
+while leaving the game compatibility Version endpoint unchanged.
+The image's `VERSION` file supplies that version; `RERIFF_SERVER_VERSION` can
+override it explicitly. Normal stored News announcements are retained.
+
+## Admin panel and logs
+
+For a local server, open `http://127.0.0.1:5144/admin`. For a shared server, use
+its configured address with `/admin`.
+
+In 1.4.0-beta.6 and later, related diagnostics share files and retain component
+labels. The launcher exposes nine categories. Older per-component preferences
+are preserved until you change their group; superseded logs move to
+`logs/archive/` during installation.
+
+- Connections, server selection and News: `logs/ReRiff-connections.log`.
+- Native menus and singleplayer progression: `logs/ReRiff-game.log`.
+- Text input, Unicode and metadata: `logs/ReRiff-text.log`.
+- Launcher: `logs/ReRiff-launcher.log`; updates: `logs/update.log`.
+- Optional local server: `logs/ReRiff-localserver.log`.
+- Setup: `logs/installer.log` on Windows and `logs/installer-*.log` on Linux.
+  Private Python downloads: `logs/ReRiff-python-setup.log` on Windows.
+  Startup collection reports are also saved under `logs/`.
+- Legacy local backend: `localserver/server-console.log` and
+  `localserver/server/data/traces/`.
+- Docker: `docker logs reriff-server` and `/data/traces/` inside the container.
+
+Stable 1.3.2 still uses separate `ReRiff-client.log`, `ReRiff-network.log`,
+`ReRiff-news.log`, `ReRiff-engine-menu.log`, `ReRiff-singleplayer.log`,
+`ReRiff-unicode.log` and `ReRiff-metadata.log` files under `logs/`.
+
+Credentials are redacted from structured traces; player and song names remain.
+
+To export Docker diagnostics on the server host:
+
+```sh
+docker logs --timestamps reriff-server > reriff-console.log 2>&1
+docker cp reriff-server:/data/traces ./reriff-traces
+tar -czf reriff-logs.tar.gz reriff-console.log reriff-traces
+```
+
+Transfer that archive from the server host if investigation happens on another
+machine. No extra logging port is needed. Watch live output with
+`docker logs --follow --tail 100 reriff-server` (or `docker compose logs -f server`).
+
+Each server session gets a JSONL trace with request IDs, timestamps, routes,
+queries, headers, JSON bodies, response status and duration. Binary content is
+represented by size and SHA256. Investigation flags are clues, not proof of a
+missing feature; an empty leaderboard can be normal. Local logs cannot show
+requests sent directly to another server. Archive old traces as needed.
+
+For a local session summary:
+
+```sh
+python3 "/path/to/Riff Racer/localserver/trace-server.py" --report /path/to/session.jsonl
+```
+
+## Standalone source server
+
+The compatibility command remains available:
+
+```sh
+python3 -m pip install Flask
+python3 riffapi-local.py
+```
+
+It runs the same server implementation used by the Docker image,
+with tracing enabled, binds to localhost, and uses `data/` beside this root script.
+`RERIFF_DATA_DIR` (or the legacy `RIFFAPI_DATA_DIR`) can select another data folder.
+Source-based song registration also needs the built native catalog library; set
+`RERIFF_CATALOG_LIBRARY` to its path in `build/server-sync/`. Docker images include that library automatically. Set `RERIFF_NEWS_LIBRARY` to
+`build/server-sync/libreriff-news.so` for version-aware News in a source-based
+server. The Docker image already includes both libraries; singleplayer needs neither.

@@ -1,1 +1,21 @@
-Welcome to the ReRiff wiki!
+# ReRiff guides
+
+Start with the [README](https://github.com/Aftonstjarna/ReRiff#readme) for downloads and quick installation. These guides contain detailed player instructions, troubleshooting, server administration and developer reference.
+
+- [Music search and beta features](https://github.com/Aftonstjarna/ReRiff/wiki/Music-search-and-beta-features)
+- [Installation](https://github.com/Aftonstjarna/ReRiff/wiki/Installation)
+- [Language fonts](https://github.com/Aftonstjarna/ReRiff/wiki/Language-fonts)
+- [Last.fm](https://github.com/Aftonstjarna/ReRiff/wiki/Last.fm)
+- [Updates](https://github.com/Aftonstjarna/ReRiff/wiki/Updates)
+- [Launcher and in game settings](https://github.com/Aftonstjarna/ReRiff/wiki/Launcher-and-in-game-settings)
+- [Steam launch options](https://github.com/Aftonstjarna/ReRiff/wiki/Steam-launch-options)
+- [Servers and singleplayer](https://github.com/Aftonstjarna/ReRiff/wiki/Servers-and-singleplayer)
+- [Graphics](https://github.com/Aftonstjarna/ReRiff/wiki/Graphics)
+- [Leaderboards and ghosts](https://github.com/Aftonstjarna/ReRiff/wiki/Leaderboards-and-ghosts)
+- [Restoring original files](https://github.com/Aftonstjarna/ReRiff/wiki/Restoring-original-files)
+- [Troubleshooting](https://github.com/Aftonstjarna/ReRiff/wiki/Troubleshooting)
+- [Server administration](https://github.com/Aftonstjarna/ReRiff/wiki/Server-administration)
+- [Building and releasing](https://github.com/Aftonstjarna/ReRiff/wiki/Building-and-releasing)
+- [Original game research](https://github.com/Aftonstjarna/ReRiff/wiki/Original-game-research)
+
+Features marked beta require the experimental release channel. See [release notes](https://github.com/Aftonstjarna/ReRiff/releases) for version-specific changes and limitations.
