@@ -48,3 +48,14 @@ If a different failure persists, send the generated startup report.
   retain or roll back files. Keep the game's original runtime dependencies.
 - **Notification hidden in fullscreen:** use windowed mode. The
   notification fades automatically and requires no input.
+
+## Song generation freezes under Proton
+
+A fresh Proton 10.0-4b prefix stalled during generation in our test, while a
+fresh stock Proton Experimental build completed the same track. The successful
+Experimental test used bundled Wine Mono, without a manual .NET 4.5.2 install.
+If you encounter this problem, try Proton Experimental through Steam’s
+Compatibility settings. Back up saves before changing an existing setup.
+See [Proton runtime tests](Proton-runtime-tests) for the exact builds, prerequisite
+setup and limitations. This is not evidence that every generation failure has
+the same cause.

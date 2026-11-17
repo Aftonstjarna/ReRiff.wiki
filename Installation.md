@@ -54,8 +54,10 @@ in `localserver/` beside `Game.exe`.
 **Linux dependencies:** setup and updates use a self-contained patcher and
 client helper. No host Python or separate .NET installation is needed for these
 tools. The optional server AppImage includes Flask, Python and its libraries;
-it is downloaded only when you choose **Install local server**. The game still
-requires its Windows .NET Framework setup inside Proton.
+it is downloaded only when you choose **Install local server**. A fresh stock
+Proton Experimental prefix passed song generation using bundled Wine Mono,
+without manually installing Microsoft .NET. Keep a working configuration;
+see [Proton runtime tests](Proton-runtime-tests) for tested versions and limits.
 
 If Windows selects an external server but game features stay offline, include
 the connection logs listed under [Admin panel and logs](https://github.com/Aftonstjarna/ReRiff/wiki/Server-administration#admin-panel-and-logs)
