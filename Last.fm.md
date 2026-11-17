@@ -1,5 +1,7 @@
 # Last.fm scrobbling (beta)
 
+![Launcher Last.fm tab with masked credentials and scrobbling controls](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/main/docs/images/reriff-lastfm.png)
+
 Open the **Last.fm** tab and enter your application's **API key** and
 **Shared secret** (both fields are masked). If you need an application, click
 **Get API key** to open Last.fm registration. Click **Save settings**, then
