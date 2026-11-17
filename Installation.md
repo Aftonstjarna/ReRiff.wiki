@@ -17,7 +17,11 @@ You do not need to install Python manually. The private runtime leaves system
 Python, PATH and the registry unchanged.
 DLL patching uses the game's .NET Framework runtime.
 
-**Linux/Proton (x86_64):** run the installer to open its setup window:
+**Linux/Proton (x86_64):** right-click the downloaded `.run` file, open
+**Properties → Permissions**, and allow it to run as an executable. Close
+Properties, double-click the file, and choose **Run** if prompted.
+
+Alternatively, open the setup window from a terminal:
 
 ```sh
 sh ReRiff-<version>-linux.run
