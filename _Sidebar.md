@@ -18,3 +18,5 @@
 
 - [Mods and asset overrides](https://github.com/Aftonstjarna/ReRiff/wiki/Mods)
 - [Audio analysis and M4A research](https://github.com/Aftonstjarna/ReRiff/wiki/Audio-analysis-and-M4A)
+
+- [How the mod loader works](https://github.com/Aftonstjarna/ReRiff/wiki/Mod-loader)
