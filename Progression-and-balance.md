@@ -83,8 +83,10 @@ resets a save. The next save records the effective balance revision.
 
 ### Discounts every X levels
 
-Choose `interval` mode to set the starting level and increase the discount by a
-fixed number of percentage points every `discount_interval` levels:
+This example matches the maintainer's local `singleplayer.ini`; it is a custom
+policy, not the Singleplayer fallback default. Choose `interval` mode to set the
+starting level and increase the discount by a fixed number of percentage points
+every `discount_interval` levels:
 
 ```ini
 [balance]
