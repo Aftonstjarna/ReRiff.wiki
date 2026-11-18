@@ -20,3 +20,14 @@ If an older launcher cannot recognize beta names or download current installers,
 install the current release manually once. Your settings and saved data are
 preserved.
 Client updates do not update the Docker server.
+
+## Repeat-start performance and diagnostics
+
+Version 1.4.0 caches successful automatic no-update checks for 15 minutes; manual
+**Update from GitHub** still checks GitHub. Unchanged audio hashes are cached for
+repeat registration, and archive operations stream data to reduce memory use.
+These changes do not guarantee a particular startup time or frame rate.
+
+Diagnostics include timestamps and available installation/account/server IDs.
+Review logs before sharing and keep INI credentials private. Local changes that
+are not a release show **development build** in the launcher and game.

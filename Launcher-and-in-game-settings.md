@@ -7,7 +7,7 @@ and **Singleplayer**. Save your changes with **Save settings** or **Save and
 return**. **Return without saving** discards edits. The launcher edits the same
 preferences in `server.ini` and `client.ini`.
 
-**In the 1.4.0 beta**, select Primary or Secondary server to edit its address
+**In 1.4.0**, select Primary or Secondary server to edit its address
 in-game, then confirm or cancel the text entry.
 
 ![In-game Secondary server address editor with confirm and cancel controls](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/main/docs/images/reriff-server-editor.png)

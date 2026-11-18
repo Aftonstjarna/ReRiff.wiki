@@ -1,4 +1,4 @@
-# Last.fm scrobbling (beta)
+# Last.fm scrobbling
 
 ![Launcher Last.fm tab with masked credentials and scrobbling controls](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/main/docs/images/reriff-lastfm.png)
 

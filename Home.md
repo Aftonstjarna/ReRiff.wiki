@@ -2,7 +2,7 @@
 
 Start with the [README](https://github.com/Aftonstjarna/ReRiff#readme) for downloads and quick installation. These guides contain detailed player instructions, troubleshooting, server administration and developer reference.
 
-- [Music search and beta features](https://github.com/Aftonstjarna/ReRiff/wiki/Music-search-and-beta-features)
+- [Music search and current features](https://github.com/Aftonstjarna/ReRiff/wiki/Music-search-and-beta-features)
 - [Installation](https://github.com/Aftonstjarna/ReRiff/wiki/Installation)
 - [Language fonts](https://github.com/Aftonstjarna/ReRiff/wiki/Language-fonts)
 - [Last.fm](https://github.com/Aftonstjarna/ReRiff/wiki/Last.fm)
@@ -18,4 +18,7 @@ Start with the [README](https://github.com/Aftonstjarna/ReRiff#readme) for downl
 - [Building and releasing](https://github.com/Aftonstjarna/ReRiff/wiki/Building-and-releasing)
 - [Original game research](https://github.com/Aftonstjarna/ReRiff/wiki/Original-game-research)
 
-Features marked beta require the experimental release channel. See [release notes](https://github.com/Aftonstjarna/ReRiff/releases) for version-specific changes and limitations.
+The current stable release is [1.4.0](https://github.com/Aftonstjarna/ReRiff/releases/tag/v1.4.0). Library search, Last.fm, named mods and opt-in prestige are included in stable. Unreleased research is identified separately; it is not enabled by choosing the beta channel. See [release notes](https://github.com/Aftonstjarna/ReRiff/releases) for validation and limitations.
+
+- [Mods and asset overrides](https://github.com/Aftonstjarna/ReRiff/wiki/Mods)
+- [Audio analysis and M4A research](https://github.com/Aftonstjarna/ReRiff/wiki/Audio-analysis-and-M4A)

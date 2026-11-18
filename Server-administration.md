@@ -162,7 +162,7 @@ are preserved until you change their group; superseded logs move to
   `localserver/server/data/traces/`.
 - Docker: `docker logs reriff-server` and `/data/traces/` inside the container.
 
-Stable 1.3.2 still uses separate `ReRiff-client.log`, `ReRiff-network.log`,
+Older 1.3.2 installations use separate `ReRiff-client.log`, `ReRiff-network.log`,
 `ReRiff-news.log`, `ReRiff-engine-menu.log`, `ReRiff-singleplayer.log`,
 `ReRiff-unicode.log` and `ReRiff-metadata.log` files under `logs/`.
 

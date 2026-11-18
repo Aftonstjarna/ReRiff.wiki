@@ -15,7 +15,7 @@ The launcher edits `server.ini` beside `Game.exe`:
 Shared graphics, language, launcher and logging preferences live in `client.ini`.
 Singleplayer progression and balance live in `singleplayer.ini`. The optional
 LAN service uses `localserver/server.ini`. Existing combined configurations
-migrate automatically; see [configuration files](https://github.com/Aftonstjarna/ReRiff/blob/codex/experimental-client/docs/CONFIGURATION.md).
+migrate automatically; see [configuration files](https://github.com/Aftonstjarna/ReRiff/blob/main/docs/CONFIGURATION.md).
 
 ### Quick deploy a local or LAN server
 
@@ -99,3 +99,14 @@ into singleplayer without moving or modifying the old data. Stop the old backend
 before this first import to get a consistent snapshot. Existing server addresses
 are preserved; choose Singleplayer to replace a previously configured localhost
 backend. See the [dedicated server instructions](https://github.com/Aftonstjarna/ReRiff/wiki/Server-administration#docker-server) for shared hosting.
+
+## Optional isolated progression in 1.4.0
+
+Singleplayer prestige and multiplayer progression are opt-in. Multiplayer servers
+must enable `RERIFF_PROGRESSION_MODE=trusted` and clients need matching support.
+Accounts are created automatically and progression saves are isolated by server
+and account UUID. Original saves are preserved; importing one into an empty
+server account requires an explicit action. Back up account credentials and
+checkpoint banks together. This trusts client reports and is not anticheat.
+Automatic verified Steam account reuse across installations is not implemented.
+See the [progression guide](https://github.com/Aftonstjarna/ReRiff/blob/main/docs/PRESTIGE.md).

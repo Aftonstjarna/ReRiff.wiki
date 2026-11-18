@@ -51,15 +51,22 @@ python3 packaging/build_release.py --local-patching
 ```
 
 Launcher, client mod and server have independent checks and can be developed
-in separate worktrees. See [parallel component development](https://github.com/Aftonstjarna/ReRiff/blob/codex/experimental-client/docs/COMPONENT-WORKFLOWS.md)
+in separate worktrees. See [parallel component development](https://github.com/Aftonstjarna/ReRiff/blob/main/docs/COMPONENT-WORKFLOWS.md)
 for source ownership, build commands and integration boundaries.
 
 Updating `VERSION` on `main` triggers a stable client release. The
 `codex/experimental-client` branch publishes betas named `X.X.X-beta.N`.
 The workflow builds and checks both installers before publishing assets and
 checksums. Each release has its own notes; the full changelog is in
-[RELEASE-NOTES.md](https://github.com/Aftonstjarna/ReRiff/blob/codex/experimental-client/RELEASE-NOTES.md). Publish the stable base version after its
-build passes all checks.
+[RELEASE-NOTES.md](https://github.com/Aftonstjarna/ReRiff/blob/main/RELEASE-NOTES.md). Publish the stable base version after its
+build passes all checks and the user has approved the final changelog.
+
+Before publishing any stable or beta release, present the complete proposed
+changelog for review and wait for explicit approval. Prepare drafts with
+`draft=true`, or validation-only builds with `publish=false`; do not push a
+publication-triggering VERSION change before approval. Keep RELEASE-NOTES.md,
+packaged notes and the GitHub body identical. A materially changed changelog
+requires renewed review.
 
 ### Repository history
 

@@ -1,12 +1,6 @@
-# Current beta
+# Music search and current features
 
-Stable is the default download and update channel. The opt-in
-[1.4.0-beta.10 release](https://github.com/Aftonstjarna/ReRiff/releases/tag/v1.4.0-beta.10)
-adds protected Last.fm credentials, automatic account linking, and a cleaner
-launcher. It also includes
-whole-library music search, editable server addresses, experimental prestige
-progression, grouped diagnostics and the post-race picker fix. See its release notes for validation and
-remaining limitations.
+[ReRiff 1.4.0](https://github.com/Aftonstjarna/ReRiff/releases/tag/v1.4.0) is stable. It includes library search, editable server addresses, opt-in prestige, Last.fm, grouped diagnostics and repaired post-race picker navigation. The page URL is retained for existing links.
 
 In the music picker, press **Xbox Y**, **Ctrl+F**, or click the search field.
 Search includes unimported music in the Music folder, saved favourites, current
@@ -20,3 +14,5 @@ scanning; up to 200 matches are displayed, with a 100,000-audio-file scan limit.
 Steam virtual-keyboard input remains unresolved in the tested Proton setup;
 automatic summoning is disabled. Use a physical keyboard with Steam's keyboard
 closed. M4A files may appear in search, but M4A playback is not supported.
+
+Use **LT/RT** to jump between available A–Z groups in the picker.

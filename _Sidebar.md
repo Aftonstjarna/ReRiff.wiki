@@ -1,6 +1,6 @@
 [Home](https://github.com/Aftonstjarna/ReRiff/wiki/Home)
 
-- [Music search and beta features](https://github.com/Aftonstjarna/ReRiff/wiki/Music-search-and-beta-features)
+- [Music search and current features](https://github.com/Aftonstjarna/ReRiff/wiki/Music-search-and-beta-features)
 - [Installation](https://github.com/Aftonstjarna/ReRiff/wiki/Installation)
 - [Language fonts](https://github.com/Aftonstjarna/ReRiff/wiki/Language-fonts)
 - [Last.fm](https://github.com/Aftonstjarna/ReRiff/wiki/Last.fm)
@@ -15,3 +15,6 @@
 - [Server administration](https://github.com/Aftonstjarna/ReRiff/wiki/Server-administration)
 - [Building and releasing](https://github.com/Aftonstjarna/ReRiff/wiki/Building-and-releasing)
 - [Original game research](https://github.com/Aftonstjarna/ReRiff/wiki/Original-game-research)
+
+- [Mods and asset overrides](https://github.com/Aftonstjarna/ReRiff/wiki/Mods)
+- [Audio analysis and M4A research](https://github.com/Aftonstjarna/ReRiff/wiki/Audio-analysis-and-M4A)
