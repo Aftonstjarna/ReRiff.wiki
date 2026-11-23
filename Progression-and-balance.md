@@ -142,8 +142,8 @@ counter. XP step accepts 0–18,446,744,073,709,551,615 and growth accepts
 
 Profile shows the native difficulty star beside the permanent level. The first
 prestige uses a star alone, then x2, x3 and so on. It appears only on the level
-section. First Prestige uses the originally hidden local achievement slot; its
-logo-bearing achievement-list row is still pending.
+section. First Prestige uses the originally hidden local achievement slot and has its
+custom circular achievement artwork installed through the ReRiff assets mod.
 
 ### Rewards
 

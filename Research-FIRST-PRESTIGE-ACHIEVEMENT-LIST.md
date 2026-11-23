@@ -2,7 +2,7 @@
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
 >
-> **Current status (2026-11-23):** First Prestige remains in the originally hidden local achievement slot. The logo-bearing achievement-list row is still pending; no release has shipped it.
+> **Current status (2026-11-23):** The logo-bearing achievement-list row is in place. Custom circular artwork is provided in the ReRiff assets: `images/reriff-prestige-achievement.png` (64×64 RGBA, SHA-256 `f53247ad8ad0e614c483f7b8d244ad36f16424cd0e4d40f79b0f0e554ccaa3b7`), encoded to `packaging/core/graphics/reriff/achievements/batchtextures.brres` (TABT SHA-256 `7861b6fc07d9e6b70ece0849d3bca38f96f429a8e996b8652131ebbcd9e9d789`) as resource `reriff/achievements`, texture `first_prestige`, and installed through the ReRiff assets mod.
 
 # First Prestige native achievement-list observation
 
@@ -43,12 +43,12 @@ and four adjacent/unused sprite descriptors. Reads use ReadProcessMemory and
 bounded pointer/count checks. It calls no asset loader, does not enable the
 hidden row and does not modify achievement, Steam, save or UI state.
 
-The provided logo source is `docs/images/reriff-logo-re.png`.
-It has been visually inspected but is not yet installed as native artwork.
-A live Achievements visit is required to confirm the initialized descriptor
-and row layouts before a native row/texture extension. The earlier font work
-found loose texture resources were not discovered; a logo path must not assume
-that copying a PNG makes it available to the original native texture loader.
+The earlier probe used a temporary logo source. The final artwork is
+`images/reriff-prestige-achievement.png`, installed as the native texture
+described below. A live Achievements visit confirmed the initialized descriptor
+and row layouts before the native row/texture extension. The earlier font work
+found loose texture resources were not discovered; the artwork is supplied
+through the native TABT asset, not a loose PNG.
 
 ## Isolated probe checks
 
@@ -104,7 +104,7 @@ Native Profile tick changes only the added row's title/description and icon;
 the original locked tint/overlay and all native child ownership are retained.
 Profile cleanup clears the extension's cached row pointers.
 
-This prototype has not yet received an in-game appearance/scrolling check.
+The row and artwork have received an in-game appearance and scrolling check; see the local validation sections below.
 
 The candidate passes six isolated native regression executables: entry guards,
 row descriptor observation, Profile display, star/cleanup, prestige prompt,
@@ -112,7 +112,7 @@ and save-domain routing. The row test covers locked/earned descriptor IDs,
 repeat calls, friend/domain guards, ownership and the original38 eligibility.
 Local generation29 was installed with prior DLL and save-bank backups after
 checking the experiment DLL/helper and original-save hashes. Save/config
-hashes were unchanged by installation. Live visual testing remains pending.
+hashes were unchanged by installation. Live visual testing passed for the row; the custom artwork loading is covered by the later generation checks.
 
 ## Local appearance validation
 
@@ -123,14 +123,16 @@ the guarded list extension and the native sprite-definition update. This is
 a local Wine/Proton observation; a Windows appearance test remains separate.
 No race or new prestige reset was requested for this validation.
 
-## Custom circular artwork candidate
+## Custom circular artwork
 
-The user supplied docs/images/prestige-reriff.png:64x64 RGB, already square
-with the circular frame. Source SHA-256 `510c8fa4472851254915cc10fd98483dc972b9d26e7543411758370877df72b5`.
+An earlier candidate used `docs/images/prestige-reriff.png`: 64x64 RGB, already
+square with the circular frame. Source SHA-256 `510c8fa4472851254915cc10fd98483dc972b9d26e7543411758370877df72b5`.
 It is used directly, without cropping away logo strokes or redrawing it.
 The build script encodes it as BC2/DXT3 DDS in native TABT v4, resource
-`reriff/achievements`, texture `first_prestige`. TABT SHA-256
-`31310570626a0802d7947af9b80c5dbf8b1d6a7a52dcbf70b2cbd62dc5a59c4f`. The native logical dimensions remain64x64.
+`reriff/achievements`, texture `first_prestige`. The final packaged TABT
+SHA-256 is `7861b6fc07d9e6b70ece0849d3bca38f96f429a8e996b8652131ebbcd9e9d789`
+(the earlier candidate used `31310570626a0802d7947af9b80c5dbf8b1d6a7a52dcbf70b2cbd62dc5a59c4f`).
+The native logical dimensions remain64x64.
 
 After the native graphics dimension query confirms the resource exists and
 is64x64, the candidate copies the neighbouring reviewed descriptor layout
@@ -141,9 +143,10 @@ overlay remain native. Missing artwork retains borrowed icons147/186.
 The descriptor test verifies unchanged source data, full UVs, dimensions and
 refusal of invalid dimensions/tokens. Original Game.exe and VFS remain untouched.
 
-The small core-art volume is independent of optional fonts. Local testing
-uses a free additional native VFS slot; release installer ownership/packaging
-is still pending and must be completed before publishing this asset.
+The small core-art volume is independent of optional fonts. The texture is
+included in `packaging/core/graphics/reriff/achievements/batchtextures.brres`
+and generated by `scripts/build-prestige-artwork.py`; release packaging and
+installer ownership are in place.
 
 ## Circular transparency correction
 
@@ -188,5 +191,5 @@ values while keeping its RGB blocks. Every output alpha sample is checked
 against the source with BC2 quantization tolerance. The separate legacy RGB
 clip fixture still passes, and the original native archive validator accepts
 the resulting volume. The original native renderer/descriptor path is
-unchanged. Local appearance testing is pending; saves/config hashes were
-unchanged by installation.
+unchanged. The row and artwork are installed and locally validated;
+saves/config hashes were unchanged by installation.
