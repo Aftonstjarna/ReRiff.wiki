@@ -115,7 +115,7 @@ Import-table evidence resolves the four calls:
 
 ```sh
 distrobox enter development -- bash -lc \
-  'cd /var/home/afton/.dev/ReRiff && make -C Decomp OUT=../build/decomp-container all test-recovered -j2'
+  "cd \"$REPO\" && make -C Decomp OUT=../build/decomp-container all test-recovered -j2"
 ```
 
 The fixed-address link of `crt_entry.S` resolves only the two original targets;

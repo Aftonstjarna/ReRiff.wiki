@@ -2,7 +2,9 @@
 
 # Native recovery with the supplied Ghidra
 
-Use `/var/home/afton/.dev/ghidra_12.2_PUBLIC` inside Distrobox `development`.
+Public commands use `$REPO`, `$GHIDRA_HOME` and `$GAME_DIR`. The local values are in the private `ReRiff-dev` developer notes.
+
+Use `$GHIDRA_HOME` inside Distrobox `development`.
 This build requires Java 25. The user's supplied
 `jdk-25.0.5.0.2` under the Ghidra folder has been verified and is selected by
 `ghidra-export.sh`. The container also has `java-25-openjdk-devel` from the
@@ -15,14 +17,14 @@ Initial import (original file remains read-only):
 
 ```sh
 mkdir -p /tmp/reriff-ghidra
-/var/home/afton/.dev/ghidra_12.2_PUBLIC/support/analyzeHeadless \
+$GHIDRA_HOME/support/analyzeHeadless \
   /tmp/reriff-ghidra ReRiffNative \
-  -import "$HOME/.local/share/Steam/steamapps/common/Riff Racer/Game.exe" \
+  -import "$GAME_DIR/Game.exe" \
   -processor x86:LE:32:default -cspec windows \
   -analysisTimeoutPerFile 180 -max-cpu 4 \
-  -scriptPath /var/home/afton/.dev/ReRiff/Decomp \
+  -scriptPath $REPO/Decomp \
   -postScript ExportRecovery.java \
-  /var/home/afton/.dev/ReRiff/analysis/ghidra/recovery \
+  $REPO/analysis/ghidra/recovery \
   0048cab0 004a0af0 005282e0 004a22e0
 ```
 
@@ -37,7 +39,7 @@ completed whole-program pass. Reuse it with the supplied runtime:
 
 ```sh
 distrobox enter development -- bash -lc \
-  'cd /var/home/afton/.dev/ReRiff && bash Decomp/ghidra-export.sh 004a22e0 004a1c30'
+  "cd \"$REPO\" && bash Decomp/ghidra-export.sh 004a22e0 004a1c30"
 ```
 
 One observed inference error matters for recovery: initial decompilation of

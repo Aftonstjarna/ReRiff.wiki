@@ -2,6 +2,9 @@
 
 # dotnet452 and the original generator
 
+The local Proton prefix is `$PROTON_PREFIX`; see the private `ReRiff-dev` developer notes.
+
+
 Investigated 2026-10-30. The Mono crash is a reason to test Microsoft's .NET
 Framework, not evidence that the original generator cannot run under Wine.
 
@@ -15,7 +18,7 @@ Framework, not evidence that the original generator cannot run under Wine.
   It failed in native CRT initialization before `gaNodeManager.create` ran.
   It therefore did not exercise the earlier dotnet452 recommendation.
 - The Steam prefix at
-  `/var/home/afton/.local/share/Steam/steamapps/compatdata/351990/pfx` contains
+  `$PROTON_PREFIX` contains
   a historical installer log named
   `drive_c/users/steamuser/AppData/Local/Temp/Microsoft .NET Framework 4.5.2 Setup_20251202_145309629.html`.
   Its final result reports success on 2025-12-02. That historical success does

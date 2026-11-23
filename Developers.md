@@ -8,7 +8,6 @@ on ReRiff. Player-facing setup and usage live in the other wiki guides.
 - [Component workflows](Developer-Component-workflows)
 - [Launcher performance](Developer-Launcher-performance)
 - [Server and launcher handoff](Developer-Server-launcher-handoff)
-- [Security triage 2026-11-16](Developer-Security-triage-2026-11-16)
 - [Upstream reverse-engineering tutorial](Developer-Upstream-tutorial)
 
 ## Client internals
@@ -40,3 +39,6 @@ on ReRiff. Player-facing setup and usage live in the other wiki guides.
 
 Repository code and scripts are referenced by path; use
 `https://github.com/Aftonstjarna/ReRiff/tree/reriff/main` as the source tree.
+
+Machine-specific paths, local commands and security triage notes are kept in the
+private `ReRiff-dev` developer notes repository.

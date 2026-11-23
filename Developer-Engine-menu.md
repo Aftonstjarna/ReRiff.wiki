@@ -2,6 +2,8 @@
 
 # Native Settings > Servers integration
 
+Public commands use `$REPO` and `$GAME_DIR`. The local values are in the private `ReRiff-dev` developer notes.
+
 The experimental client hooks the original `gaOptionsMenu` callbacks, adding
 Servers before its existing options. It does not patch the main-menu vtable,
 change Friends, replace settings entries, or change audio sliders. Main Settings
@@ -99,8 +101,8 @@ Live controller and drag testing is still required.
 Close Game.exe before installing/restoring. From this workspace:
 
 ```sh
-distrobox enter development -- bash /var/home/afton/.dev/ReRiff/ExperimentalMenu/build-engine.sh
-distrobox enter development -- python3 /var/home/afton/.dev/ReRiff/ExperimentalMenu/setup_client.py --game-dir '/var/home/afton/.local/share/Steam/steamapps/common/Riff Racer'
+distrobox enter development -- bash $REPO/ExperimentalMenu/build-engine.sh
+distrobox enter development -- python3 $REPO/ExperimentalMenu/setup_client.py --game-dir "$GAME_DIR"
 ```
 
 Setup accepts the supported vanilla DLLs or an existing ReRiff client. It backs
@@ -116,7 +118,7 @@ active installer backup history are migrated there with verification. Explicit
 backup-directory overrides on the standard installer remain available.
 
 ```sh
-distrobox enter development -- python3 /var/home/afton/.dev/ReRiff/ExperimentalMenu/setup_client.py --game-dir '/var/home/afton/.local/share/Steam/steamapps/common/Riff Racer' --restore
+distrobox enter development -- python3 $REPO/ExperimentalMenu/setup_client.py --game-dir "$GAME_DIR" --restore
 ```
 
 The updated ClientConfig loads the menu through its dedicated startup export,
@@ -401,7 +403,6 @@ Use Singleplayer and the Singleplayer switch set `networking_enabled=false`
 without clearing either server address. Use configured servers re-enables primary,
 optional secondary, then in-process singleplayer selection after restart.
 
-
 ### Independent UI scaling (unreleased)
 
 The Graphics slider retains the original Audio slider artwork (sprites 51/54),
@@ -587,7 +588,6 @@ only the intended full-notes URL remains. The original `gaNewsMenu.initScreens`
 extracts a link for its original Visit URL control. ReRiff reuses that path;
 no extra popup, scrolling system or native control replacement is introduced.
 The full current-version notes remain in the installed file and on GitHub.
-
 
 ### Local development labels
 

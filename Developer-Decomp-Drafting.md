@@ -20,7 +20,7 @@ Example for the reviewed application worker (write to a new output filename):
 ```sh
 objdump -d -Mintel --insn-width=16 \
   --start-address=0x5282e0 --stop-address=0x52892b \
-  "$HOME/.local/share/Steam/steamapps/common/Riff Racer/Game.exe" > /tmp/worker.asm
+  "$GAME_DIR/Game.exe" > /tmp/worker.asm
 build/decomp-container/draft-assembly /tmp/worker.asm \
   5282e0 52892b original_application_worker /tmp/worker-draft.S
 ```

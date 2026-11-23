@@ -28,7 +28,7 @@ do not commit or reset the whole working tree indiscriminately.
 
 ## Installed for local testing on November 1, 2026
 
-Game directory: `/var/home/afton/.local/share/Steam/steamapps/common/Riff Racer`.
+Game directory: `$GAME_DIR`.
 
 Installed and SHA256-verified:
 
