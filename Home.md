@@ -50,6 +50,7 @@ and limitations.
 
 ## Research
 
+- [Research notes](Research)
 - [Original game research](Original-game-research)
 - [Audio analysis and M4A research](Audio-analysis-and-M4A)
 - [Proton runtime tests](Proton-runtime-tests)
