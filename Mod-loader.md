@@ -162,8 +162,8 @@ These links are pinned to 1.4.0 so the implementation matches this page:
 - [Native discovery and hook implementation](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/ExperimentalMenu/mods_vfs.h)
 - [Native loader regressions](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/ExperimentalMenu/test_mods_vfs.c)
 - [Installer migration and ownership](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/Patcher/ModsVfs.cs)
-- [Original scanner and archive-loading evidence](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/reports/MODS-VFS-DIRECTORY.md)
-- [Override priority and native read validation](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/reports/MODS-VFS-OVERRIDES.md)
+- [Original scanner and archive-loading evidence](Research-MODS-VFS-DIRECTORY)
+- [Override priority and native read validation](Research-MODS-VFS-OVERRIDES)
 
 ## Development loose assets and overflow merge
 
@@ -185,7 +185,7 @@ later folders into one cache directly in `mods/`, preserving later-folder-wins
 order. Stable releases do not merge. Native per-archive limits still apply, so
 merging does not make archive capacity unlimited. The cache implementation and
 native fixture coverage are recorded in the
-[loose mod cache research](https://github.com/Aftonstjarna/ReRiff/blob/main/reports/MODS-LOOSE-CACHE.md).
+[loose mod cache research](Research-MODS-LOOSE-CACHE).
 
 ## Disabling mods
 

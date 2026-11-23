@@ -12,7 +12,7 @@ changing its logging setting. Review logs before sharing them.
 **Previously generated FLAC tracks have the wrong duration:** current builds
 correct the original decoder's sample-rate handling for new analysis. Old cached
 analysis can retain the timing error; generate a fresh track rather than reusing
-that cache. See [the FLAC investigation](https://github.com/Aftonstjarna/ReRiff/blob/codex/experimental-client/reports/FLAC-SAMPLE-RATE.md).
+that cache. See [the FLAC investigation](Research-FLAC-SAMPLE-RATE).
 
 For a white-screen crash on Windows, install the complete package with
 `ReRiff-Setup.exe` first; copying the launcher alone leaves required helpers

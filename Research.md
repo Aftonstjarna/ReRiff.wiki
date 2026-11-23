@@ -4,6 +4,7 @@ Investigation notes, original-byte evidence and implementation limits from
 ReRiff work. These are evidence and observations, not release guarantees.
 
 Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+
 New notes are published from the ReRiff checkout with `scripts/publish-research.sh NOTE.md`.
 
 ## Client, menus and input

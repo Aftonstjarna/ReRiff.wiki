@@ -72,7 +72,7 @@ This support is not in beta.10 or earlier. Older loaders will not discover these
 folders; retain the migration backup when reverting. Native mount tests do not
 replace a live rendering check in the game.
 
-Native evidence and test scope: [mods VFS research](https://github.com/Aftonstjarna/ReRiff/blob/main/reports/MODS-VFS-DIRECTORY.md).
+Native evidence and test scope: [mods VFS research](Research-MODS-VFS-DIRECTORY).
 
 ## Replacing original assets
 
@@ -101,7 +101,7 @@ Development fix: discovery now refreshes the file-manager pointer at scan time,
 so hooks installed before manager creation reserve already mounted IDs correctly.
 This startup timing fix is included in 1.4.0.
 
-See [override validation](https://github.com/Aftonstjarna/ReRiff/blob/main/reports/MODS-VFS-OVERRIDES.md) for evidence and
+See [override validation](Research-MODS-VFS-OVERRIDES) for evidence and
 reproduction instructions. Earlier research described the secondary loader as
 appending records; that description was incorrect.
 
