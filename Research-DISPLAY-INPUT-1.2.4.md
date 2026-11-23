@@ -1,6 +1,8 @@
 > [Research notes](Research) · Client, menus and input
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Historical 1.2.4-beta.1 snapshot. Current display and input behavior is in the Graphics and launcher guides.
 
 # 1.2.4-beta.1 display/input investigation
 

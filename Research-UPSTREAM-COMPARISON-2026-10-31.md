@@ -1,6 +1,8 @@
 > [Research notes](Research) · Multiplayer, server and upstream
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** `Server-Restoration` now uses artist/title identity with hashes as evidence; PR #2 is open and clean. Upstream main is `b1f459c` (tutorial only).
 
 # ReRiff fixes and additions compared with riffapi-local-extended
 

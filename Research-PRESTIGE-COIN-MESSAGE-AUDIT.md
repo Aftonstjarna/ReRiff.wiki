@@ -1,6 +1,8 @@
 > [Research notes](Research) · Progression and prestige
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Shipped in 1.4.x. Current economy and prestige behavior is in the Progression and balance guide.
 
 # Native coin-message audit and level-up quote
 

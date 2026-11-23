@@ -1,6 +1,6 @@
 # Music search and current features
 
-[ReRiff 1.4.0](https://github.com/Aftonstjarna/ReRiff/releases/tag/v1.4.0) is stable. It includes library search, editable server addresses, opt-in prestige, Last.fm, grouped diagnostics and repaired post-race picker navigation. The page URL is retained for existing links.
+[ReRiff 1.4.9](https://github.com/Aftonstjarna/ReRiff/releases/tag/v1.4.9) is stable. It includes library search, editable server addresses, opt-in prestige, Last.fm, grouped diagnostics and repaired post-race picker navigation. The page URL is retained for existing links.
 
 In the music picker, press **Xbox Y**, **Ctrl+F**, or click the search field.
 Search includes unimported music in the Music folder, saved favourites, current

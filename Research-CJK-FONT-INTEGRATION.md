@@ -1,6 +1,8 @@
 > [Research notes](Research) · Audio, fonts and rendering
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** CJK and Latin font packs shipped in 1.4.0-beta.11; font repair shipped in 1.4.1-beta.3. Highlight-testing caveats below may still apply.
 
 # Native font archive integration research
 

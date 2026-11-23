@@ -23,7 +23,7 @@ Client updates do not update the Docker server.
 
 ## Repeat-start performance and diagnostics
 
-Version 1.4.0 caches successful automatic no-update checks for 15 minutes; manual
+Version 1.4.x caches successful automatic no-update checks for 15 minutes; manual
 **Update from GitHub** still checks GitHub. Unchanged audio hashes are cached for
 repeat registration, and archive operations stream data to reduce memory use.
 These changes do not guarantee a particular startup time or frame rate.

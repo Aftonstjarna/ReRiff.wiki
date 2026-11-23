@@ -1,6 +1,8 @@
 > [Research notes](Research) · Progression and prestige
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Shipped in 1.4.1-beta.2 and later (stable 1.4.9). Current regression coverage includes the normal-ghost win and carried-over completion paths.
 
 # Singleplayer Friend or Foe extension
 

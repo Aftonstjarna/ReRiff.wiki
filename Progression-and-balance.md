@@ -157,17 +157,18 @@ paid packs cost at least one coin. Native signed counters are bounded.
 
 ### Rank achievements
 
-A post-beta candidate rechecks the four original Rank milestones against
-permanent main level in completed-race results. At main level 33, that awards
-the level 5/10/15/20 milestones together without waiting for level 34. The
-native popup queue displays their awards normally, and repeated checks do not
-repeat earned awards. Creation alone does not run this extra recheck.
+Shipped in 1.4.1-beta.2 and later. The four original Rank milestones are
+rechecked against permanent main level in completed-race results. At main level
+33, that awards the level 5/10/15/20 milestones together without waiting for
+level 34. The native popup queue displays their awards normally, and repeated
+checks do not repeat earned awards. Creation alone does not run this extra
+recheck.
 
 The original global level getter and Rank CIL stay unchanged. Car unlocks,
-cycle XP and level-up coins continue through the original cycle path.
-This follow-up is not yet published; live testing confirmed all four Rank
-milestones after the completed race at main level 33 while cycle level was still
-zero. Full restart after this specific Rank change is not yet claimed.
+cycle XP and level-up coins continue through the original cycle path. Live
+testing confirmed all four Rank milestones after the completed race at main
+level 33 while cycle level was still zero; subsequent full restarts retain the
+applied milestones.
 
 ### Friend or Foe
 
@@ -176,8 +177,8 @@ score; ties and losses do not count. The original rounded score, achievement
 award and popup paths are reused. Existing completion on a carried-over save is
 retained and repeated wins do not duplicate it. This applies to ordinary
 singleplayer too; prestige isolation is not required. Multiplayer conditions and
-the existing recommended-ghost achievement remain unchanged. This local
-follow-up is not published and its live ghost-win test is pending.
+the existing recommended-ghost achievement remain unchanged. Shipped in
+1.4.1-beta.2 and later; the regression covers the normal-ghost win path.
 
 ### Preserved native ghosts missing from Singleplayer
 
@@ -369,6 +370,8 @@ Automated tests cover discovery, automatic first connection and retry, password
 checks, the protocol, credentials and rotation, immutable account identity,
 atomic resets, conflicting sessions, bounded requests, policy mismatch,
 retry/restart recovery and original singleplayer checkpoints. Native regression
-fixtures cover save routing and server/account isolation. A live in-game trial
-of first-profile creation, earning, Credits confirmation and reconnect is still
-required before treating this experimental feature as ready for general use.
+fixtures cover save routing and server/account isolation. The feature shipped
+as opt-in trusted progression in 1.4.0; it remains trusted-client and is not
+anticheat. A live in-game trial of first-profile creation, earning, Credits
+confirmation and reconnect is still recommended before enabling it on a shared
+server.

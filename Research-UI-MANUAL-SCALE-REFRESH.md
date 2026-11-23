@@ -1,6 +1,8 @@
 > [Research notes](Research) · Client, menus and input
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Shipped. Current UI scale behavior is in the Graphics and launcher guides.
 
 # Manual UI scale and native menu fitting
 

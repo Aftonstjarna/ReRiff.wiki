@@ -1,6 +1,8 @@
 > [Research notes](Research) · Client, menus and input
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Historical observation. Current pause and Servers behavior is in the launcher and Servers guides.
 
 # Servers visibility in race-pause Settings
 

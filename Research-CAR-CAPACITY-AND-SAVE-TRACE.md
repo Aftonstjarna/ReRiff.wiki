@@ -1,6 +1,8 @@
 > [Research notes](Research) · Mods, cars and saves
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Car slots, fallback metadata and save identity shipped in 1.4.x; livery merging shipped in 1.5.0-beta.2. Paint-capacity and legacy-client limits below remain current unless the text says otherwise.
 
 # Car capacity and save-state traces
 

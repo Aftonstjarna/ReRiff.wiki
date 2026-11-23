@@ -1,6 +1,8 @@
 > [Research notes](Research) · Client, menus and input
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Historical audit. Current menu layout is in the launcher guide.
 
 # In-game menu consistency audit
 

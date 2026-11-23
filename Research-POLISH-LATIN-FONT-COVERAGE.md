@@ -1,6 +1,8 @@
 > [Research notes](Research) · Audio, fonts and rendering
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Latin/European font coverage shipped with the language font packs in 1.4.0-beta.11; font repair shipped in 1.4.1-beta.3. Current setup is in the Language fonts guide.
 
 # Polish character coverage through the existing language fallback
 

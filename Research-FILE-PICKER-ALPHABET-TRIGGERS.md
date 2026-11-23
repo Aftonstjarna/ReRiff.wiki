@@ -1,6 +1,8 @@
 > [Research notes](Research) · Client, menus and input
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Shipped. Current picker navigation is in the music search guide.
 
 # Music-picker alphabet triggers
 

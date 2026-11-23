@@ -1,6 +1,8 @@
 > [Research notes](Research) · Progression and prestige
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Shipped: configurable main levels, post-race Rank recheck, missing-own-ghost restoration and singleplayer Friend or Foe (1.4.1-beta.2 and later; stable 1.4.9). Native boundary limits remain as described.
 
 # Prestige: native achievement, save and XP boundaries
 

@@ -4,7 +4,7 @@ For discovery rules, load order, limits and diagnostics, see
 [How the mod loader works](Mod-loader). To author custom cars, paint, liveries
 and HUD placement, see the [Riff Racer Customs tutorial](Customs-tutorial).
 
-Keep the original `vfs.dat` and `vfs.zip` beside `Game.exe`. In ReRiff 1.4.0, each mod can have its own immediate subfolder of `mods/`
+Keep the original `vfs.dat` and `vfs.zip` beside `Game.exe`. In ReRiff 1.4.x, each mod can have its own immediate subfolder of `mods/`
 with an unnumbered archive pair:
 
 ```text
@@ -39,7 +39,7 @@ Bundled ReRiff artwork installs in `mods/reriff-assets/`. Updates reuse that
 folder and migrate hash-verified older numbered artwork pairs. The stock
 `vfs.dat` and `vfs.zip` remain untouched.
 
-In 1.4.0: if the entire `mods/` folder was removed,
+In 1.4.x: if the entire `mods/` folder was removed,
 setup recreates it and reinstalls the font packs selected by the existing
 checkboxes. Stale named-font records for unselected packs are cleared; bundled
 artwork is restored. Partial or modified installations still require integrity
@@ -105,4 +105,4 @@ See [override validation](Research-MODS-VFS-OVERRIDES) for evidence and
 reproduction instructions. Earlier research described the secondary loader as
 appending records; that description was incorrect.
 
-Automatic archive consolidation near the volume limit remains an unreleased experiment; stable 1.4.0 does not merge mods to avoid that limit.
+Automatic archive consolidation near the volume limit remains a development feature; stable 1.4.x does not merge mods to avoid that limit.

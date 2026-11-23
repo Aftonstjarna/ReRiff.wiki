@@ -1,6 +1,8 @@
 > [Research notes](Research) · Mods, cars and saves
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Shipped in 1.4.x. The precedence and native-read findings below remain the evidence; current behavior is in the Mod loader guide.
 
 # Native VFS override precedence: corrected evidence
 

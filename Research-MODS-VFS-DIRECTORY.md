@@ -1,6 +1,8 @@
 > [Research notes](Research) · Mods, cars and saves
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Named mod folders shipped in 1.4.0-beta.11 and are in stable 1.4.9. Live rendering caveats below remain; the Mod loader guide is the current user reference.
 
 # Loading additional VFS pairs from mods
 

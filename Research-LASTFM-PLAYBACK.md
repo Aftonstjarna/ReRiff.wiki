@@ -1,6 +1,8 @@
 > [Research notes](Research) · Audio, fonts and rendering
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Last.fm playback and scrobbling shipped in 1.4.0. Current setup is in the Scrobbling guide.
 
 # Last.fm race playback observation
 

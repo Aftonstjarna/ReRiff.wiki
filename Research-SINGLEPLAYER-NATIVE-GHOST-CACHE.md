@@ -1,6 +1,8 @@
 > [Research notes](Research) · Progression and prestige
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Missing-own-ghost restoration shipped in 1.4.1-beta.2 and later. The live queue/selector investigation below is historical evidence.
 
 # Native cached ghost missing from Singleplayer selection
 

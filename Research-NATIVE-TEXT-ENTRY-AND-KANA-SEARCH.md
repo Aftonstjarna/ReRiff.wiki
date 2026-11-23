@@ -1,6 +1,8 @@
 > [Research notes](Research) · Client, menus and input
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Picker search, kana/romaji matching and text entry shipped in 1.4.1-beta.2. The prototype notes below are historical.
 
 # Text-entry prototype and kana search groundwork
 

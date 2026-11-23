@@ -1,6 +1,8 @@
 > [Research notes](Research) · Client, menus and input
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Historical snapshot. The branches are now `reriff/experimental-client` and `reriff/experimental-server`; stable is 1.4.9 and the current beta is 1.5.0-beta.6.
 
 # Experimental client 1.2.0 validation
 

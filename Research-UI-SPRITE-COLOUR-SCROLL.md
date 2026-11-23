@@ -1,6 +1,8 @@
 > [Research notes](Research) · Client, menus and input
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Shipped. Current launcher and menu behavior is in the launcher guide.
 
 # Standalone toggle artwork and scroll focus resets
 

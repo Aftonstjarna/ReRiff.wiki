@@ -3,6 +3,10 @@
 Investigation notes, original-byte evidence and implementation limits from
 ReRiff work. These are evidence and observations, not release guarantees.
 
+> **Current status:** stable 1.4.9; current beta 1.5.0-beta.6. Notes are
+> evidence snapshots and may lag the current guides; use the linked feature
+> guides and release notes for current behavior.
+
 Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
 
 New notes are published from the ReRiff checkout with `scripts/publish-research.sh NOTE.md`.

@@ -1,6 +1,8 @@
 > [Research notes](Research) · Audio, fonts and rendering
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** The 44.1 kHz resampling fix shipped in 1.4.1-beta.2 (stable 1.4.9). Regenerate old cached analysis; the evidence below is historical.
 
 # High-rate FLAC analysis duration mismatch
 

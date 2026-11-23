@@ -1,6 +1,8 @@
 > [Research notes](Research) · Multiplayer, server and upstream
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Shipped with opt-in multiplayer progression in 1.4.0. Current setup is in the progression guide.
 
 # Fresh multiplayer save allocation before native serialization
 

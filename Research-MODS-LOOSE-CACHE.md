@@ -1,6 +1,8 @@
 > [Research notes](Research) · Mods, cars and saves
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Loose `assets/` packages and cache generation shipped in 1.4.1-beta.2. Automatic overflow merging remains a development feature.
 
 # Loose mod cache paths through original native VFS
 

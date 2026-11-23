@@ -1,6 +1,8 @@
 > [Research notes](Research) · Progression and prestige
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** First Prestige remains in the originally hidden local achievement slot. The logo-bearing achievement-list row is still pending; no release has shipped it.
 
 # First Prestige native achievement-list observation
 

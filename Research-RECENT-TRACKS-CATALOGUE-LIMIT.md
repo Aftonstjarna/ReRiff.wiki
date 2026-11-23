@@ -1,6 +1,8 @@
 > [Research notes](Research) · Client, menus and input
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Shipped in 1.4.1-beta.2. Current behavior is in the Graphics guide.
 
 # Recent Tracks catalogue limit (2026-11-18)
 

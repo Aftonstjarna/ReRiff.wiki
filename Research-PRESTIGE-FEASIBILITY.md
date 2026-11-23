@@ -1,6 +1,8 @@
 > [Research notes](Research) · Progression and prestige
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Historical feasibility research; opt-in singleplayer prestige shipped in 1.4.0. Current behavior is in the Progression and balance guide.
 
 # Prestige using original progression and garage systems
 

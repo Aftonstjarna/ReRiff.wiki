@@ -1,6 +1,6 @@
 # How the ReRiff mod loader works
 
-This describes the loader shipped in **ReRiff 1.4.0**. For installing the bundled
+This describes the loader shipped in **ReRiff 1.4.x**. For installing the bundled
 font and artwork packs, see [Mods](Mods) and [Language fonts](Language-fonts).
 
 ## What it loads
@@ -112,8 +112,8 @@ volumes have consumed some slots, named folders are assigned in order until no
 slot remains; the remaining folders are skipped and logged.
 
 The artwork pack and each installed font archive consume slots too. Stable
-1.4.0 does **not** automatically merge archives when slots run low. Archive
-consolidation is an unreleased experiment, not a shipped workaround.
+Stable 1.4.x does **not** automatically merge archives when slots run low.
+Archive consolidation remains a development feature, not a shipped workaround.
 
 ## Bundled mods and installer ownership
 
@@ -167,9 +167,9 @@ These links are pinned to 1.4.0 so the implementation matches this page:
 
 ## Development loose assets and overflow merge
 
-The development loader also accepts an `assets/` directory inside an immediate
-mod folder and builds the native archive cache in place. This is not part of
-stable 1.4.0. Customs exports use this layout; see the
+The loader also accepts an `assets/` directory inside an immediate mod folder
+and builds the native archive cache in place. Loose packages shipped in 1.4.1;
+Customs exports use this layout. See the
 [Riff Racer Customs tutorial](Customs-tutorial). Package a loose tree with:
 
 ```sh

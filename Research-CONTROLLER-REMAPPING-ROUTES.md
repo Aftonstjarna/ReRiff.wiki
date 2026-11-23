@@ -1,6 +1,8 @@
 > [Research notes](Research) · Client, menus and input
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** ReRiff controller remapping and the virtual keyboard ship through the XInput proxy. The native graphical remapping routes described here are not used; current bindings are in the launcher Controls guide.
 
 # Controller input and graphical remapping routes
 

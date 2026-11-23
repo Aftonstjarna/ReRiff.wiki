@@ -1,6 +1,8 @@
 > [Research notes](Research) · Mods, cars and saves
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Shipped in 1.4.x. The identity and registry observations below remain the native evidence; current user behavior is in the Modding guide.
 
 # Car slot identity and native save lifecycle
 

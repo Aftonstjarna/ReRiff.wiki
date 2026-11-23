@@ -1,6 +1,8 @@
 > [Research notes](Research) · Multiplayer, server and upstream
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Historical upstream contribution. Current container deployment and storage behavior are in the Server administration guide.
 
 # Fix Docker reachability and preserve data across container recreation
 

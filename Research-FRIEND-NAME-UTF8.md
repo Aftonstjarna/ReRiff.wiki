@@ -1,6 +1,8 @@
 > [Research notes](Research) · Client, menus and input
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** Shipped. Current text and friend-list behavior is unchanged unless a later release note says otherwise.
 
 # Friend-list UTF-8 decoding
 

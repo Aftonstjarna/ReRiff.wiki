@@ -1,6 +1,8 @@
 > [Research notes](Research) · Audio, fonts and rendering
 >
 > Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
+>
+> **Current status (2026-11-23):** M4A playback remains unsupported. This is a historical decoder comparison for the supported original; it is not a current feature.
 
 # Original M4A support: older versus current Game.exe
 
