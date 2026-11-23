@@ -40,5 +40,5 @@ on ReRiff. Player-facing setup and usage live in the other wiki guides.
 Repository code and scripts are referenced by path; use
 `https://github.com/Aftonstjarna/ReRiff/tree/reriff/main` as the source tree.
 
-Machine-specific paths, local commands and security triage notes are kept in the
-private `ReRiff-dev` developer notes repository.
+Public commands use placeholders such as `$REPO` and `$GAME_DIR`; set them for
+your environment.

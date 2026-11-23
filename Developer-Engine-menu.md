@@ -2,7 +2,7 @@
 
 # Native Settings > Servers integration
 
-Public commands use `$REPO` and `$GAME_DIR`. The local values are in the private `ReRiff-dev` developer notes.
+Set `$REPO` and `$GAME_DIR` for your environment before running these commands.
 
 The experimental client hooks the original `gaOptionsMenu` callbacks, adding
 Servers before its existing options. It does not patch the main-menu vtable,

@@ -2,7 +2,7 @@
 
 # dotnet452 and the original generator
 
-The local Proton prefix is `$PROTON_PREFIX`; see the private `ReRiff-dev` developer notes.
+`$PROTON_PREFIX` is the game’s Proton prefix for app 351990.
 
 
 Investigated 2026-10-30. The Mono crash is a reason to test Microsoft's .NET

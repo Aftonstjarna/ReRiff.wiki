@@ -2,7 +2,7 @@
 
 # Native recovery with the supplied Ghidra
 
-Public commands use `$REPO`, `$GHIDRA_HOME` and `$GAME_DIR`. The local values are in the private `ReRiff-dev` developer notes.
+Set `$REPO`, `$GHIDRA_HOME` and `$GAME_DIR` for your environment before running these commands.
 
 Use `$GHIDRA_HOME` inside Distrobox `development`.
 This build requires Java 25. The user's supplied
