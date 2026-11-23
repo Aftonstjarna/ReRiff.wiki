@@ -5,7 +5,7 @@ Start with the [README](https://github.com/Aftonstjarna/ReRiff#readme) for downl
 - [Music search and current features](https://github.com/Aftonstjarna/ReRiff/wiki/Music-search-and-beta-features)
 - [Installation](https://github.com/Aftonstjarna/ReRiff/wiki/Installation)
 - [Language fonts](https://github.com/Aftonstjarna/ReRiff/wiki/Language-fonts)
-- [Last.fm](https://github.com/Aftonstjarna/ReRiff/wiki/Last.fm)
+- [Scrobbling (Last.fm, ListenBrainz, Libre.fm)](https://github.com/Aftonstjarna/ReRiff/wiki/Last.fm)
 - [Updates](https://github.com/Aftonstjarna/ReRiff/wiki/Updates)
 - [Launcher and in game settings](https://github.com/Aftonstjarna/ReRiff/wiki/Launcher-and-in-game-settings)
 - [Steam launch options](https://github.com/Aftonstjarna/ReRiff/wiki/Steam-launch-options)

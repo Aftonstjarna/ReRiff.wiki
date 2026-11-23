@@ -14,3 +14,23 @@ settings that do not fit on screen.
 Choose **Apply** to save changes. Display changes show a Keep/Revert confirmation
 and revert after **10 seconds** unless accepted. Backing out with unsaved edits
 prompts to apply or discard them.
+
+## Recent Tracks limit
+
+The launcher's **Recent Tracks limit** controls the recent-song list across its
+sort tabs: **All tracks** (default), **20** (original), **50** or **100**. It
+changes the displayed list, not saved song history; bundled tracks are
+unaffected. The in-game **Graphics** menu also has a **Recent Tracks** row after
+UI scale. Use its native arrows and **Apply**, then restart the game.
+
+Hover over a launcher control for its explanation. Settings share the existing
+`client.ini` `[graphics]` keys: `render_width`, `render_height`, `fullscreen`,
+`antialiasing`, `ui_scale` and `recent_tracks_limit`. A limit of `0` means All
+tracks; supported finite limits are 20, 50 and 100, and unsupported values fall
+back to All tracks.
+
+`fullscreen=0` selects Windowed, `fullscreen=1` Borderless and `fullscreen=2`
+Exclusive fullscreen. Existing `borderless` and `exclusive_fullscreen` values
+remain readable for compatibility; saving removes those old keys. With no
+fullscreen override, the native game setting applies. **Current game
+resolution** and **Current game mode** keep the native startup setting.

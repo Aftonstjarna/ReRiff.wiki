@@ -164,3 +164,40 @@ These links are pinned to 1.4.0 so the implementation matches this page:
 - [Installer migration and ownership](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/Patcher/ModsVfs.cs)
 - [Original scanner and archive-loading evidence](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/reports/MODS-VFS-DIRECTORY.md)
 - [Override priority and native read validation](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/reports/MODS-VFS-OVERRIDES.md)
+
+## Development loose assets and overflow merge
+
+The development loader also accepts an `assets/` directory inside an immediate
+mod folder and builds the native archive cache in place. This is not part of
+stable 1.4.0. Package a loose tree with:
+
+```sh
+python scripts/package-loose-mod.py /path/to/assets my-mod.zip --name my-mod
+```
+
+The ZIP contains `my-mod/assets/...` and no nested archive. A mod uses either
+`assets/` or `vfs.dat`/`vfs.zip`, not both. Caches are disposable; close the
+game before removing `.reriff-cache-*` or `.reriff-merged-*` files.
+
+When active named mods exceed the 31 native slots, the development loader merges
+later folders into one cache directly in `mods/`, preserving later-folder-wins
+order. Stable releases do not merge. Native per-archive limits still apply, so
+merging does not make archive capacity unlimited. The cache implementation and
+native fixture coverage are recorded in the
+[loose mod cache research](https://github.com/Aftonstjarna/ReRiff/blob/main/reports/MODS-LOOSE-CACHE.md).
+
+## Disabling mods
+
+Installers create `mods/.disabled/`. Move a mod folder into it to disable that
+mod, and back into `mods/` to enable it. The loader skips the directory and its
+contents, so disabled archives use no volume slots. Restart the game after
+changing mods. Modified or conflicting files are preserved and reported rather
+than overwritten.
+
+## Car donors and missing-car fallback
+
+A loose car package may include `origin.txt` beside `assets/` to declare its
+stock donor and an optional missing-car fallback. See
+[car donors and missing-car fallback](https://github.com/Aftonstjarna/ReRiff/blob/main/docs/CAR-ORIGINS.md)
+for the format and generated `car-origins.ini`. Packages without `origin.txt`
+keep their authored layout and are not given a fallback.

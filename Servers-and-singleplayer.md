@@ -15,7 +15,7 @@ The launcher edits `server.ini` beside `Game.exe`:
 Shared graphics, language, launcher and logging preferences live in `client.ini`.
 Singleplayer progression and balance live in `singleplayer.ini`. The optional
 LAN service uses `localserver/server.ini`. Existing combined configurations
-migrate automatically; see [configuration files](https://github.com/Aftonstjarna/ReRiff/blob/main/docs/CONFIGURATION.md).
+migrate automatically; see [configuration files](#configuration-files).
 
 ### Quick deploy a local or LAN server
 
@@ -109,4 +109,52 @@ and account UUID. Original saves are preserved; importing one into an empty
 server account requires an explicit action. Back up account credentials and
 checkpoint banks together. This trusts client reports and is not anticheat.
 Automatic verified Steam account reuse across installations is not implemented.
-See the [progression guide](https://github.com/Aftonstjarna/ReRiff/blob/main/docs/PRESTIGE.md).
+See the [progression guide](Progression-and-balance).
+
+
+## Configuration files
+
+| File | Purpose |
+| --- | --- |
+| `server.ini` | Dedicated/public server connections, fallback and networking mode. |
+| `client.ini` | Graphics, languages, launcher preferences and diagnostics. |
+| `singleplayer.ini` | Isolated Singleplayer progression and balance. |
+| `localserver/server.ini` | Launcher-managed LAN service port and data directory. |
+
+The game migrates the former combined `server.ini` automatically. Explicit
+values already in the new files win. Unknown sections remain in the original
+file. Exact pre-migration configurations are kept under `.bak/configs`, with at
+most two snapshots per filename. Legacy values remain readable until migration
+finishes. Existing saves, race records, font files and server data stay in place.
+The LAN helper also accepts its old `native/config.json`; an explicit LAN INI
+wins and a new installation writes the INI.
+
+Restart the game after editing its settings. Restart the local server after
+editing its service INI. The client INI never overrides a multiplayer server's
+balance. Multiplayer progression and enforced balance remain separate server
+integration work.
+
+## LAN service
+
+```ini
+[server]
+port = 5144
+data_dir = data
+```
+
+The port must be 1024–65535. `data_dir` is `data`, or `podman/data` for a
+retained legacy installation. Service configuration is independent of connection
+fields in the game root's `server.ini` and of Singleplayer's economy.
+
+## In-game server address editing
+
+In **Settings → Servers**, select Primary Server or Secondary Server to edit its
+address. Typing, arrow keys, Home/End, Shift selection, Ctrl+A and Ctrl+V work
+in the editor. Ctrl+Z undoes an edit; Ctrl+Y or Ctrl+Shift+Z redoes it.
+Consecutive typing is grouped, and each newly opened field starts a separate
+history.
+
+Enter accepts the pending edit; Esc cancels it. Use the Servers save actions to
+persist accepted changes. HTTP/HTTPS addresses with a host are accepted; an
+empty address clears that endpoint. Leaving without saving preserves the
+previously saved settings. There is no on-screen keyboard.
