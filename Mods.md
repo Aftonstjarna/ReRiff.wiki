@@ -1,7 +1,8 @@
 # Additional VFS archives
 
 For discovery rules, load order, limits and diagnostics, see
-[How the mod loader works](Mod-loader).
+[How the mod loader works](Mod-loader). To author custom cars, paint, liveries
+and HUD placement, see the [Riff Racer Customs tutorial](Customs-tutorial).
 
 Keep the original `vfs.dat` and `vfs.zip` beside `Game.exe`. In ReRiff 1.4.0, each mod can have its own immediate subfolder of `mods/`
 with an unnumbered archive pair:

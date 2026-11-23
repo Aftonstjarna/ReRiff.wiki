@@ -169,7 +169,8 @@ These links are pinned to 1.4.0 so the implementation matches this page:
 
 The development loader also accepts an `assets/` directory inside an immediate
 mod folder and builds the native archive cache in place. This is not part of
-stable 1.4.0. Package a loose tree with:
+stable 1.4.0. Customs exports use this layout; see the
+[Riff Racer Customs tutorial](Customs-tutorial). Package a loose tree with:
 
 ```sh
 python scripts/package-loose-mod.py /path/to/assets my-mod.zip --name my-mod
@@ -232,7 +233,8 @@ has seven spare slots (15–21). ReRiff combines car configurations and assigns
 runtime IDs `r00`–`r06`; those IDs are not permanent package identities.
 
 Customs defaults new exports to `overwrite=1` with a generated stable package ID.
-Change it to `0` to add the car. Re-exporting an existing package preserves its
+Change it to `0` to add the car; the
+[Customs tutorial](Customs-tutorial) covers the editor flow. Re-exporting an existing package preserves its
 `origin.txt`, including policy and ID. Legacy files without `overwrite` retain
 their authored layout and do not opt into automatic allocation.
 

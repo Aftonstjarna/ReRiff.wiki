@@ -21,6 +21,7 @@ Start with the [README](https://github.com/Aftonstjarna/ReRiff#readme) for downl
 The current stable release is [1.4.0](https://github.com/Aftonstjarna/ReRiff/releases/tag/v1.4.0). Library search, Last.fm, named mods and opt-in prestige are included in stable. Unreleased research is identified separately; it is not enabled by choosing the beta channel. See [release notes](https://github.com/Aftonstjarna/ReRiff/releases) for validation and limitations.
 
 - [Mods and asset overrides](https://github.com/Aftonstjarna/ReRiff/wiki/Mods)
+- [Riff Racer Customs tutorial](https://github.com/Aftonstjarna/ReRiff/wiki/Customs-tutorial)
 - [Audio analysis and M4A research](https://github.com/Aftonstjarna/ReRiff/wiki/Audio-analysis-and-M4A)
 
 - [How the mod loader works](https://github.com/Aftonstjarna/ReRiff/wiki/Mod-loader)

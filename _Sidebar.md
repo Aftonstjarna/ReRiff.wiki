@@ -17,6 +17,7 @@
 - [Original game research](https://github.com/Aftonstjarna/ReRiff/wiki/Original-game-research)
 
 - [Mods and asset overrides](https://github.com/Aftonstjarna/ReRiff/wiki/Mods)
+- [Riff Racer Customs tutorial](https://github.com/Aftonstjarna/ReRiff/wiki/Customs-tutorial)
 - [Audio analysis and M4A research](https://github.com/Aftonstjarna/ReRiff/wiki/Audio-analysis-and-M4A)
 
 - [How the mod loader works](https://github.com/Aftonstjarna/ReRiff/wiki/Mod-loader)
