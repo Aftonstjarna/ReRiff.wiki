@@ -22,3 +22,9 @@
 - [How the mod loader works](https://github.com/Aftonstjarna/ReRiff/wiki/Mod-loader)
 
 - [Progression and balance](https://github.com/Aftonstjarna/ReRiff/wiki/Progression-and-balance)
+
+- **Developer**
+  - [Developer guides](https://github.com/Aftonstjarna/ReRiff/wiki/Developers)
+  - [Component workflows](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Component-workflows)
+  - [Native Linux port](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Native-Linux)
+  - [Original-game reconstruction](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Decomp)

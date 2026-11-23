@@ -26,3 +26,5 @@ The current stable release is [1.4.0](https://github.com/Aftonstjarna/ReRiff/rel
 - [How the mod loader works](https://github.com/Aftonstjarna/ReRiff/wiki/Mod-loader)
 
 - [Progression and balance](https://github.com/Aftonstjarna/ReRiff/wiki/Progression-and-balance)
+
+- [Developer guides](https://github.com/Aftonstjarna/ReRiff/wiki/Developers)

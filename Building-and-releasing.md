@@ -51,7 +51,7 @@ python3 packaging/build_release.py --local-patching
 ```
 
 Launcher, client mod and server have independent checks and can be developed
-in separate worktrees. See [parallel component development](https://github.com/Aftonstjarna/ReRiff/blob/main/docs/COMPONENT-WORKFLOWS.md)
+in separate worktrees. See [parallel component development](Developer-Component-workflows)
 for source ownership, build commands and integration boundaries.
 
 Updating `VERSION` on `main` triggers a stable client release. The
