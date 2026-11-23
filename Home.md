@@ -1,31 +1,62 @@
 # ReRiff guides
 
-Start with the [README](https://github.com/Aftonstjarna/ReRiff#readme) for downloads and quick installation. These guides contain detailed player instructions, troubleshooting, server administration and developer reference.
+Start with the [README](https://github.com/Aftonstjarna/ReRiff#readme) for
+downloads and quick installation. These guides cover player features, modding,
+setup, server hosting and development.
 
-- [Music search and current features](https://github.com/Aftonstjarna/ReRiff/wiki/Music-search-and-beta-features)
-- [Installation](https://github.com/Aftonstjarna/ReRiff/wiki/Installation)
-- [Language fonts](https://github.com/Aftonstjarna/ReRiff/wiki/Language-fonts)
-- [Scrobbling (Last.fm, ListenBrainz, Libre.fm)](https://github.com/Aftonstjarna/ReRiff/wiki/Last.fm)
-- [Updates](https://github.com/Aftonstjarna/ReRiff/wiki/Updates)
-- [Launcher and in game settings](https://github.com/Aftonstjarna/ReRiff/wiki/Launcher-and-in-game-settings)
-- [Steam launch options](https://github.com/Aftonstjarna/ReRiff/wiki/Steam-launch-options)
-- [Servers and singleplayer](https://github.com/Aftonstjarna/ReRiff/wiki/Servers-and-singleplayer)
-- [Graphics](https://github.com/Aftonstjarna/ReRiff/wiki/Graphics)
-- [Leaderboards and ghosts](https://github.com/Aftonstjarna/ReRiff/wiki/Leaderboards-and-ghosts)
-- [Restoring original files](https://github.com/Aftonstjarna/ReRiff/wiki/Restoring-original-files)
-- [Troubleshooting](https://github.com/Aftonstjarna/ReRiff/wiki/Troubleshooting)
-- [Server administration](https://github.com/Aftonstjarna/ReRiff/wiki/Server-administration)
-- [Building and releasing](https://github.com/Aftonstjarna/ReRiff/wiki/Building-and-releasing)
-- [Original game research](https://github.com/Aftonstjarna/ReRiff/wiki/Original-game-research)
+## ReRiff additions
 
-The current stable release is [1.4.0](https://github.com/Aftonstjarna/ReRiff/releases/tag/v1.4.0). Library search, Last.fm, named mods and opt-in prestige are included in stable. Unreleased research is identified separately; it is not enabled by choosing the beta channel. See [release notes](https://github.com/Aftonstjarna/ReRiff/releases) for validation and limitations.
+[ReRiff additions](ReRiff-additions) indexes the features ReRiff adds while
+keeping the original game intact.
 
-- [Mods and asset overrides](https://github.com/Aftonstjarna/ReRiff/wiki/Mods)
-- [Riff Racer Customs tutorial](https://github.com/Aftonstjarna/ReRiff/wiki/Customs-tutorial)
-- [Audio analysis and M4A research](https://github.com/Aftonstjarna/ReRiff/wiki/Audio-analysis-and-M4A)
+- [Music search and current features](Music-search-and-beta-features)
+- [Progression and balance](Progression-and-balance)
+- [Scrobbling (Last.fm, ListenBrainz, Libre.fm)](Last.fm)
+- [Graphics](Graphics)
+- [Leaderboards and ghosts](Leaderboards-and-ghosts)
+- [Launcher and in-game settings](Launcher-and-in-game-settings)
+- [Updates](Updates)
 
-- [How the mod loader works](https://github.com/Aftonstjarna/ReRiff/wiki/Mod-loader)
+## Modding
 
-- [Progression and balance](https://github.com/Aftonstjarna/ReRiff/wiki/Progression-and-balance)
+[Modding](Modding) covers additional asset archives, custom cars, liveries and
+the loader.
 
-- [Developer guides](https://github.com/Aftonstjarna/ReRiff/wiki/Developers)
+- [Mods and asset overrides](Mods)
+- [How the mod loader works](Mod-loader)
+- [Riff Racer Customs tutorial](Customs-tutorial)
+- [Language fonts](Language-fonts)
+
+The current stable release is
+[1.4.9](https://github.com/Aftonstjarna/ReRiff/releases/tag/v1.4.9). Library
+search, Last.fm, named mods and opt-in prestige are included in stable. The
+1.5.0 betas are optional prereleases; unreleased research is identified
+separately and is not enabled by choosing the beta channel. See
+[release notes](https://github.com/Aftonstjarna/ReRiff/releases) for validation
+and limitations.
+
+## Setup and help
+
+- [Installation](Installation)
+- [Steam launch options](Steam-launch-options)
+- [Servers and singleplayer](Servers-and-singleplayer)
+- [Restoring original files](Restoring-original-files)
+- [Troubleshooting](Troubleshooting)
+
+## Server and release
+
+- [Server administration](Server-administration)
+- [Building and releasing](Building-and-releasing)
+
+## Research
+
+- [Original game research](Original-game-research)
+- [Audio analysis and M4A research](Audio-analysis-and-M4A)
+- [Proton runtime tests](Proton-runtime-tests)
+
+## Developer
+
+- [Developer guides](Developers)
+- [Component workflows](Developer-Component-workflows)
+- [Native Linux port](Developer-Native-Linux)
+- [Original-game reconstruction](Developer-Decomp)
