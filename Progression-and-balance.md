@@ -48,15 +48,15 @@ prestige_multiplier_growth = 1
 prestige_multiplier_cap = 0
 paint_price_scale = 1
 ; Example: 0.5 halves base prices; a 1000-coin pack with 20% discount costs 400.
-discount_mode = legacy
+discount_mode = interval
 discount_start_level = 10
-discount_start = 0.10
+discount_start = 0.20
 discount_increase = 0.05
 discount_level_10 = 0.10
 discount_level_20 = 0.20
 discount_level_30 = 0.25
-discount_maximum = 0.30
-discount_interval = 10
+discount_maximum = 0.50
+discount_interval = 5
 discount_remaining_gap_factor = 0.5
 main_level_cap = 0
 main_level_xp_step = 0
@@ -69,11 +69,14 @@ A cap of `0` is uncapped; any other cap must be at least `1`. Purchases retain
 their original debit; only earned awards are multiplied. Results display and
 saved credits use the same amount, and credits saturate at the native limit.
 
-Discounts are fractions. Levels 10, 20 and 30 use their corresponding values;
-after level 30, each `discount_interval` levels multiplies the remaining gap to
-`discount_maximum` by `discount_remaining_gap_factor`. Native coin-pack prices
-are multiplied by `paint_price_scale`, then discounted and rounded down. Paid
-packs still cost at least one coin. Native IAP identifiers are unaffected.
+Discounts are fractions. The default interval policy gives 20% at level 10,
+then another five percentage points every five levels, capped at 50% from level
+40. Selecting `legacy` instead uses the 10/20/30 milestones and, after level 30,
+multiplies the remaining gap to `discount_maximum` by
+`discount_remaining_gap_factor` every `discount_interval` levels. Native
+coin-pack prices are multiplied by `paint_price_scale`, then discounted and
+rounded down. Paid packs still cost at least one coin. Native IAP identifiers
+are unaffected.
 
 Rates and price scale accept 0–1,000,000. Discounts must increase monotonically
 and stay below 1 (maximum 0.99); the gap factor is 0–1. The interval must be a
@@ -81,27 +84,13 @@ positive whole number. An invalid policy is rejected as a whole, logged when
 enabled, and the default policy is used. Loading a new policy never prestiges or
 resets a save. The next save records the effective balance revision.
 
-### Discounts every X levels
+### Changing the discount curve
 
-This example matches the maintainer's local `singleplayer.ini`; it is a custom
-policy, not the Singleplayer fallback default. Choose `interval` mode to set the
-starting level and increase the discount by a fixed number of percentage points
-every `discount_interval` levels:
-
-```ini
-[balance]
-discount_mode = interval
-discount_start_level = 10
-discount_start = 0.20
-discount_interval = 5
-discount_increase = 0.05
-discount_maximum = 0.50
-```
-
-This gives 0% below level 10, 20% at 10, 25% at 15, 30% at 20,
-35% at 25, 40% at 30, 45% at 35 and 50% from 40 onward. Increases happen
-only at each interval; the final discount stays capped. `0.05` means five
-percentage points, not five percent of the previous discount.
+The default interval policy gives 0% below level 10, 20% at 10, 25% at 15,
+30% at 20, 35% at 25, 40% at 30, 45% at 35 and 50% from 40 onward. Increases
+happen only at each interval; the final discount stays capped. `0.05` means five
+percentage points, not five percent of the previous discount. Set
+`discount_mode = legacy` to use the original 10/20/30 milestones instead.
 
 The starting level must be a nonnegative whole number and the interval a
 positive whole number. Discounts use fractions from 0 to 0.99; the starting
@@ -151,9 +140,10 @@ Creator and race coin awards use **prestige count + 1**: ×1 initially, ×2 afte
 one prestige, ×3 after two. Quoted and credited amounts follow the same scoped
 reward path. Purchases and unrelated credits are not multiplied.
 
-Non-IAP paint packs use permanent-level discounts: 10% at level 10, 20% at 20,
-25% at 30, then diminishing increases toward 30%. Free packs remain free and
-paid packs cost at least one coin. Native signed counters are bounded.
+Non-IAP paint packs use permanent-level discounts: 20% at level 10, then another
+five percentage points every five levels, capped at 50% from level 40. Free
+packs remain free and paid packs cost at least one coin. Native signed counters
+are bounded.
 
 ### Rank achievements
 
