@@ -41,6 +41,7 @@
 
 ### Developer
 
+- [Agent use](https://github.com/Aftonstjarna/ReRiff/wiki/Agent-use)
 - [Developer guides](https://github.com/Aftonstjarna/ReRiff/wiki/Developers)
 - [Component workflows](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Component-workflows)
 - [Native Linux port](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Native-Linux)

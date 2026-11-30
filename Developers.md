@@ -5,6 +5,7 @@ on ReRiff. Player-facing setup and usage live in the other wiki guides.
 
 ## Workflow and release
 
+- [Agent use](Agent-use)
 - [Component workflows](Developer-Component-workflows)
 - [Launcher performance](Developer-Launcher-performance)
 - [Server and launcher handoff](Developer-Server-launcher-handoff)
