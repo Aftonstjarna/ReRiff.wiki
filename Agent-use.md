@@ -15,7 +15,7 @@ client and server do not call these services.
 | OpenAI Codex | `gpt-6-luna` | Log, grep and build-output triage lane | Codex agent-lane configuration |
 | OpenCode | `deepseek/deepseek-flash` (DeepSeek V4.1 Flash) | Primary implementation, review and release work | 2026-11-19 to 2026-11-30 |
 | OpenCode | `opencode/deepseek-v4.1-flash-free` | Earlier implementation and review | 2026-11-14 to 2026-11-20 |
-| OpenCode | `google/gemini-4-neon` | Research, audits and subagent lanes | 2026-11-20 to 2026-11-30 |
+| OpenCode | `google/gemini-4-neon` | Research, audits and subagent lanes | Starting 2026-11-30 |
 | OpenCode + Ollama | `ollama/qwen3-coder:30b` | Local coding session | 2026-11-14 |
 | OpenCode + Ollama | `ollama/huihui_ai/qwen2.5-coder-abliterate:14b-16k` | Local coding session | 2026-11-14 |
 
