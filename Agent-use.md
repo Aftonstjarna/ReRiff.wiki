@@ -9,8 +9,8 @@ client and server do not call these services.
 
 | Harness | Model | Role | Recorded use |
 | --- | --- | --- | --- |
-| OpenAI Codex | `gpt-6-astra` (Astra) | Initial implementation and protocol review | Initial project work; the repository description records Astra and Sol |
-| OpenAI Codex | `gpt-6.1-sol` (Sol) | Initial implementation and protocol review | Initial project work; the repository description records Astra and Sol |
+| OpenAI Codex | `gpt-6-astra` (Astra) | Protocol reviewer and initial project work | Initial project work; the repository description records Astra and Sol |
+| OpenAI Codex | `gpt-6.1-sol` (Sol) | Implementation agent and initial project work | Initial project work; the repository description records Astra and Sol |
 | OpenAI Codex | `gpt-6.1-terra` | Build, packaging, installer and release lane | Codex agent-lane configuration |
 | OpenAI Codex | `gpt-6-luna` | Log, grep and build-output triage lane | Codex agent-lane configuration |
 | OpenCode | `deepseek/deepseek-flash` (DeepSeek V4.1 Flash) | Primary implementation, review and release work | 2026-11-19 to 2026-11-30 |
@@ -20,8 +20,9 @@ client and server do not call these services.
 | OpenCode + Ollama | `ollama/huihui_ai/qwen2.5-coder-abliterate:14b-16k` | Local coding session | 2026-11-14 |
 
 Ollama is the local runtime for those two models; the coding harness was
-OpenCode. The Codex models were used through the Codex harness and its scoped
-agent lanes, not through OpenCode.
+OpenCode. Codex was the initial coding harness; OpenCode is the current one.
+The Codex models were used through Codex and its scoped agent lanes, not through
+OpenCode.
 
 ## Scope
 
