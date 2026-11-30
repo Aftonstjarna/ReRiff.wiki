@@ -11,7 +11,6 @@ scanning; up to 200 matches are displayed, with a 100,000-audio-file scan limit.
 
 ![Music picker filtering library files for the search term caress](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/main/docs/images/reriff-music-search.png)
 
-Steam virtual-keyboard input works but only in Steam Gaming Mode / Gamescope
-closed. M4A files may appear in search, but M4A playback is not supported.
+Steam virtual-keyboard input works but only in Steam Gaming Mode / Gamescope. M4A files may appear in search, but M4A playback is not supported.
 
 Use **LT/RT** to jump between available A–Z groups in the picker.
