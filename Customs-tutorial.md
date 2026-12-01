@@ -7,7 +7,7 @@ ReRiff loads the mod folders that Customs exports.
 
 This page is the task path from install to an installed mod. The
 [Customs editor guide](https://github.com/Aftonstjarna/RiffRacer-Customs/blob/rr-customs/main/LiveryMaker/README.md)
-has the detailed controls and reference. The examples use Customs **0.3.4**.
+has the detailed controls and reference. The examples use Customs **0.3.7**.
 
 ## Install
 
@@ -142,3 +142,4 @@ decal shaders or HUD animation.
 - [Mods and asset overrides](Mods)
 - [Customs editor guide](https://github.com/Aftonstjarna/RiffRacer-Customs/blob/rr-customs/main/LiveryMaker/README.md)
 - [Customs release notes](https://github.com/Aftonstjarna/RiffRacer-Customs/releases)
+- [Reproducible asset pipelines](Developer-Reproducible-assets) — the Astra-to-Customs history and the general body, clothing and hair template pattern

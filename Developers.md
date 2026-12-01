@@ -7,6 +7,7 @@ on ReRiff. Player-facing setup and usage live in the other wiki guides.
 
 - [Agent use](Agent-use)
 - [Component workflows](Developer-Component-workflows)
+- [Reproducible asset pipelines](Developer-Reproducible-assets)
 - [Launcher performance](Developer-Launcher-performance)
 - [Server and launcher handoff](Developer-Server-launcher-handoff)
 - [Upstream reverse-engineering tutorial](Developer-Upstream-tutorial)
