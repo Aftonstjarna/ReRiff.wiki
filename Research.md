@@ -16,20 +16,11 @@ New notes are published from the ReRiff checkout with `scripts/publish-research.
 ## Client, menus and input
 
 - [Controller input and graphical remapping routes](Research-CONTROLLER-REMAPPING-ROUTES)
-- [1.2.4-beta.1 display/input investigation](Research-DISPLAY-INPUT-1.2.4)
-- [Experimental client 1.2.0 validation](Research-EXPERIMENTAL-CLIENT-1.2.0)
-- [Music-picker alphabet triggers](Research-FILE-PICKER-ALPHABET-TRIGGERS)
 - [Native music file-picker boundary navigation](Research-FILE-PICKER-WRAPAROUND)
 - [Friend-list UTF-8 decoding](Research-FRIEND-NAME-UTF8)
 - [In-game menu consistency audit](Research-MENU-CONSISTENCY-AUDIT-2026-11-11)
 - [Original manual-speed trigger path](Research-NATIVE-MANUAL-SPEED-TRIGGERS)
 - [Text-entry prototype and kana search groundwork](Research-NATIVE-TEXT-ENTRY-AND-KANA-SEARCH)
-- [Servers visibility in race-pause Settings](Research-PAUSE-SERVERS-VISIBILITY)
-- [Search selection and post-race picker folder](Research-PICKER-SEARCH-LAST-FOLDER)
-- [Recent Tracks catalogue limit (2026-11-18)](Research-RECENT-TRACKS-CATALOGUE-LIMIT)
-- [Recent Tracks difficulty stars (2026-11-18)](Research-RECENT-TRACKS-DIFFICULTY-STARS)
-- [Recent Tracks scroll acceleration (2026-11-18)](Research-RECENT-TRACKS-SCROLL-ACCELERATION)
-- [Manual UI scale and native menu fitting](Research-UI-MANUAL-SCALE-REFRESH)
 - [Standalone toggle artwork and scroll focus resets](Research-UI-SPRITE-COLOUR-SCROLL)
 - [Unicode metadata transport probe](Research-UNICODE-METADATA-TRANSPORT)
 - [Shared Unicode text and glyph tracing](Research-UNICODE-TEXT-TRACE)
@@ -78,8 +69,6 @@ New notes are published from the ReRiff checkout with `scripts/publish-research.
 
 - [Fresh multiplayer save allocation before native serialization](Research-MULTIPLAYER-FRESH-SAVE-CREATION)
 - [ReRiff fixes and additions compared with riffapi-local-extended](Research-UPSTREAM-COMPARISON-2026-10-31)
-- [Fix Docker reachability and preserve data across container recreation](Research-UPSTREAM-DOCKER-PR)
-
 ## New notes
 
 - [ReDAT and track-generation recovery context (2026-12-01)](Research-redat-trackgen-context)
