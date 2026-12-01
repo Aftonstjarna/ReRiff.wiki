@@ -50,3 +50,7 @@ The beta channel (**1.5.0-beta** and later) adds:
   work while the race is unpaused — not while photo mode is active.
 - **Visual retention 0–10** — keeps more road, wall, prop, ramp and building
   scenery loaded across long tracks; restart required and experimental.
+
+![Photo mode with the HUD hidden and a free camera](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/reriff-photo-mode.png)
+
+![Visual retention keeps more road, wall and scenery loaded](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/reriff-retention.png)
