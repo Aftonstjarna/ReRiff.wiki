@@ -77,3 +77,7 @@ New notes are published from the ReRiff checkout with `scripts/publish-research.
 - [Fresh multiplayer save allocation before native serialization](Research-MULTIPLAYER-FRESH-SAVE-CREATION)
 - [ReRiff fixes and additions compared with riffapi-local-extended](Research-UPSTREAM-COMPARISON-2026-10-31)
 - [Fix Docker reachability and preserve data across container recreation](Research-UPSTREAM-DOCKER-PR)
+
+## New notes
+
+- [Tier 1 — Compiler-built matching source (byte-identical functions)](Research-tier1-compiler-built-matching-source)
