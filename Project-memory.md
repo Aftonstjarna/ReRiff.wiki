@@ -75,3 +75,5 @@ analysis values.
   and the operational runbook.
 - [Project audits 2026-11-30](Developer-Project-audits-2026-11-30) — the ReRiff,
   Customs and ReRiff-DAT audit findings, landed fixes, and open items.
+- [Decomp progress log](Decomp-progress-log) — rolling ledger snapshots of the
+  three recovery tiers, appended by an unattended job.
