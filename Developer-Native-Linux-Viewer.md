@@ -134,5 +134,5 @@ lets the native renderer advance independently of the original archive decoders.
 Track mode adds the RRMESH2 textured vertex layout and RRTEX1 texture array;
 see [the track format description](Developer-Native-Linux-Track-scene).
 
-The placeholder driving mode has been removed. Song playback is an inspection
+Driving is not implemented; song playback is an inspection
 animation, with recovered track timing and assets. See [original physics recovery](Developer-Native-Linux-Driving).

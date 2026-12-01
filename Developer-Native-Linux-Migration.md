@@ -75,7 +75,8 @@ unaffected. Vehicle glTF, body/wheel inspection glTF, DDS, decoded PNG/cube face
 and runtime meshes are preserved. The previous Python contact-sheet and software
 preview images are replaced by the native viewer and its screenshot option.
 
-The placeholder driving integrator has been removed. See [original physics recovery](Developer-Native-Linux-Driving)
+Driving is not implemented; whether it is built depends on how quickly source
+recovery reaches the needed level. See [original physics recovery](Developer-Native-Linux-Driving)
 for located routines and retained scalar parity checks. Original rigid-body
 integration, animated shaders and hardware audio latency remain unfinished.
 

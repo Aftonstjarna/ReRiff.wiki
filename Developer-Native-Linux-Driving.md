@@ -1,30 +1,16 @@
 > [Developer guides](Developers) · Native Linux port
 
-# Original vehicle physics recovery
+# Original vehicle physics
 
-The guessed driving integrator has been removed at the user's request.
-There is no replacement bicycle model, guessed acceleration curve, spring-body
-integrator, chassis clamp, wall speed penalty, or approximate wheel animation.
-The `--drive` and `--drive-demo` options now fail explicitly until the original
-physics integration is ported. The song preview remains an inspection animation;
-it is not a vehicle simulation.
+Driving is not implemented yet. Whether it is built depends on how quickly the
+original-source recovery reaches the level needed to port the vehicle
+force/contact integration faithfully. It is not being recreated from scratch.
 
-The original vehicle mesh, textures, song analysis, generated nodes, spline
-evaluation, road orientation and audio preview remain available:
+The song preview is an inspection animation, not a vehicle simulation:
 
 ```sh
 build/native-linux/reriff --song 'Rolling On' --play
 ```
-
-The next recovery stage is now implemented in `vehicle_behavior.hpp`: original
-pace/auto/manual control, drift-input transitions, steering angle, drive impulses,
-grip, surface friction, track adhesion, skid state, skid forces and yaw damping.
-The native body force boundary is in `vehicle_body.hpp`; suspension forces are
-in `vehicle_suspension.hpp`; combined tire forces are in `vehicle_tires.hpp`.
-The 21,447 original-executable cases compare 126,703 outputs with zero observed
-numerical error. These are reusable behavior ports; steered wheel transforms,
-whole-frame force orchestration and body/contact integration remain
-pending. See [port scope, source evidence and tests](Developer-Native-Linux-Physics-recovery).
 
 ## Located original code
 
@@ -55,29 +41,26 @@ Its source executable SHA-256 is
 | gaSpring.tick | 238576 | Original spring integrator |
 
 The physics path calls `elPhysBody` and `elPhysWorld` native functions.
-The decompilation identifies Bullet world/importer types, and declares engine
-body functions as external methods (e.g. `elPhysBody.phys_moveCallback` at
-line 318730). Native velocity access and its body-state offsets have now been
-recovered from disassembly and used in the comparison host. The remaining
-body/contact operations still need recovery or a validated integration. Finding the managed
-force routines alone does not complete that work. Some ILSpy expressions in the
-tire-force routine also have unresolved stack types; verify them against IL or
-disassembly rather than guessing.
+The decompilation identifies Bullet world/importer types and declares engine
+body functions as external methods (for example `elPhysBody.phys_moveCallback`
+at line 318730). Locating the managed force routines alone does not complete
+the body/contact integration, which still needs recovery or a validated
+integration. Some ILSpy expressions in the tire-force routine also have
+unresolved stack types; verify them against IL or disassembly rather than
+guessing.
 
 ## Retained, independently checked ports
 
 `driving.hpp` contains the steering-limit and signed brake-decision scalar
-ports. `gameplay.hpp` retains the recovered gearbox torque curve.
-The isolated original executable reference host supplies 108 steering and
-90 brake evaluations. Native outputs match numerically, with zero maximum
-steering error. These results establish helper parity only.
+ports; `gameplay.hpp` retains the recovered gearbox torque curve. The isolated
+original-executable reference host supplies 108 steering and 90 brake
+evaluations, and native outputs match with zero maximum steering error. These
+results establish helper parity only.
 
 ```sh
 make -C NativeLinux all test
 build/native-linux/test-driving analysis/native-port/driving-reference
 ```
 
-Next integration must use original vehicle tuning, contact geometry, force and
-torque routines, gearbox and pace controller together. Compare captured original
-state and force outputs before enabling driving again. No placeholder dynamics
-should be introduced to fill missing dependencies.
+See [port scope, source evidence and tests](Developer-Native-Linux-Physics-recovery)
+for the wider physics recovery.

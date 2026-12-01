@@ -143,8 +143,8 @@ The prerequisite byte-for-byte original source rebuild is not complete.
 See [matching decompilation status](Developer-Decomp); the comparisons below
 validate sampled behavior, not executable identity.
 
-The placeholder driving integrator has been removed. Original vehicle routines
-have been located. Pace control, manual drive impulses, drift-input transitions,
-steering, grip, friction, adhesion, skid state, skid forces, yaw damping, body force accumulation, suspension and tire forces are now ported and checked against 21,447
-original-executable cases. Steered wheel transforms and body/contact integration remain unported.
-Use the recovered song/asset preview above. See [source map and validation](Developer-Native-Linux-Driving).
+Driving is not implemented. Whether it is built depends on how quickly the
+original-source recovery reaches the level needed for the vehicle force/contact
+integration; it is not recreated from scratch. Located routines and the
+independently checked helper ports are on
+[Original vehicle physics](Developer-Native-Linux-Driving).
