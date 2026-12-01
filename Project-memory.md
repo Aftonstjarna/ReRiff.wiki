@@ -67,3 +67,11 @@ MP3/Ogg decoder/resampler parity, `estimateBarGrid` phase, and procedural
 The client-side capture hooks (`TempoTrace` / `SectionTrace`) live on the
 `codex/analysis-dump` branch and are opt-in, off by default; they do not change
 analysis values.
+
+## Recovery operations
+
+- [Decomp recovery coordinator](Developer-Decomp-recovery-coordinator) — the
+  `agent-coordinator` harness: cycle state machine, per-role transports, pins,
+  and the operational runbook.
+- [Project audits 2026-11-30](Developer-Project-audits-2026-11-30) — the ReRiff,
+  Customs and ReRiff-DAT audit findings, landed fixes, and open items.
