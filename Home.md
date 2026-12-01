@@ -2,7 +2,8 @@
 
 Start with the [README](https://github.com/Aftonstjarna/ReRiff#readme) for
 downloads and quick installation. These guides cover player features, modding,
-setup, server hosting and development.
+setup, server hosting and development. [Project memory](Project-memory) records
+the durable context, repositories and release state.
 
 ## ReRiff additions
 
