@@ -34,3 +34,18 @@ Exclusive fullscreen. Existing `borderless` and `exclusive_fullscreen` values
 remain readable for compatibility; saving removes those old keys. With no
 fullscreen override, the native game setting applies. **Current game
 resolution** and **Current game mode** keep the native startup setting.
+
+## Beta camera, photo mode and retention
+
+The beta channel (**1.5.0-beta** and later) adds:
+
+- **Free-look chase camera** — press **R3** to look around with the right stick
+  or mouse (right button held); configurable FOV offset, distance and look
+  inversion in the Controls tab.
+- **Photo mode** — press **L3+R3** or **F9** to pause the race and music without
+  opening the pause menu, hide the full HUD and detach a free camera.
+- **Full HUD / DOF / Bloom** — **Select/View** hides the complete HUD,
+  **L3+A** / **F10** toggles depth of field and **L3+X** / **F11** toggles
+  bloom; launcher defaults are on the Graphics tab.
+- **Visual retention 0–10** — keeps more road, wall, prop, ramp and building
+  scenery loaded across long tracks; restart required and experimental.

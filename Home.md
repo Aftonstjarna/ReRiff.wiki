@@ -28,10 +28,14 @@ the loader.
 - [Language fonts](Language-fonts)
 
 The current stable release is
-[1.4.9](https://github.com/Aftonstjarna/ReRiff/releases/tag/v1.4.9). Library
-search, Last.fm, named mods and opt-in prestige are included in stable. The
-1.5.0 betas are optional prereleases; unreleased research is identified
-separately and is not enabled by choosing the beta channel. See
+[1.4.9](https://github.com/Aftonstjarna/ReRiff/releases/tag/v1.4.9); the latest
+beta is
+[1.5.0-beta.10](https://github.com/Aftonstjarna/ReRiff/releases/tag/v1.5.0-beta.10).
+Library search, Last.fm, named mods and opt-in prestige are included in stable.
+The 1.5.0 betas are optional prereleases and add free look, photo mode, visual
+retention, no-repeat shuffle, multi-livery merging, the Controls tab and the
+popout Updates window. Unreleased research is identified separately and is not
+enabled by choosing the beta channel. See
 [release notes](https://github.com/Aftonstjarna/ReRiff/releases) for validation
 and limitations.
 

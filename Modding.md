@@ -21,6 +21,10 @@ arbitrary DLLs.
 - [RiffRacer-Customs](https://github.com/Aftonstjarna/RiffRacer-Customs) — the
   editor source and releases.
 
+Multi-livery merging (several livery mods for different paints of the same car
+at once, each with its own paint name) is a beta-channel feature
+(`1.5.0-beta` and later).
+
 ## Authoring
 
 - [Development loose assets and overflow merge](Mod-loader#development-loose-assets-and-overflow-merge)

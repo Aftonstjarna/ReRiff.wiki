@@ -14,11 +14,13 @@ in-game, then confirm or cancel the text entry.
 
 **Skip launcher** takes effect on the next start. Fresh installs show the launcher.
 
-In the launcher, **Auto-update when skipping launcher** checks the selected
-release channel before starting the game. It starts Off. A progress window shows
-the check and installation. **Cancel** starts the installed game; cancellation
-is disabled during file replacement and rollback. A failed check starts the
-installed version and records details in `logs/ReRiff-launcher.log`.
+In the launcher, **Auto-update when skipped** checks the selected release
+channel before starting the game, and only on an unattended skipped launch. It
+starts Off, and opening the launcher window normally never checks for updates.
+A progress window shows the check and installation. **Cancel** starts the
+installed game; cancellation is disabled during file replacement and rollback.
+A failed check starts the installed version and records details in
+`logs/ReRiff-launcher.log`.
 
 To test an unattended update, close the game and run
 `ReRiff-Launcher.exe --skip-launcher --test-auto-update`. This reinstalls the
@@ -36,3 +38,8 @@ Use `--show-launcher` to open the launcher even when this preference is on.
 `--skip-launcher`, `--launcher-skip`, and `--skip` explicitly skip it. Launcher
 flags override the saved preference, so remove a forced skip flag from Steam's
 launch options if you want the in-game toggle to control the next start.
+
+The beta channel (**1.5.0-beta** and later) adds a **Controls** tab
+(controller, keyboard and hotkey remapping), an **Close launcher** checkbox that
+hides the launcher on game start and exits it when the game closes, and a popout
+**Updates…** window — see [Updates](Updates).

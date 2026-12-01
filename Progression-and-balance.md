@@ -5,6 +5,11 @@ default; balance settings below apply after you enable the isolated profile.
 Existing custom settings are retained, so an upgraded installation may differ
 from these fallback defaults.
 
+Discount default differs by channel: stable `1.4.9` uses `legacy`
+(10/20/25%, capped at 30%), while `1.5.0-beta.8` and later default to
+`interval` (20% at level 10, then +5 percentage points every five levels,
+capped at 50% from level 40).
+
 ## Enable Singleplayer progression
 
 Close the game and back up your original save and any isolated profile. Select
