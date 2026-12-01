@@ -1,3 +1,5 @@
+> [Home](Home) · Server and release
+
 # Server administration and technical details
 
 Hosting, diagnostics and source build instructions follow.

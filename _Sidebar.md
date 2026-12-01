@@ -39,7 +39,7 @@
 ### Research
 
 - [Research notes](https://github.com/Aftonstjarna/ReRiff/wiki/Research)
-- [Original game research](https://github.com/Aftonstjarna/ReRiff/wiki/Original-game-research)
+- [Original game reconstruction](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Decomp)
 - [Audio analysis and M4A research](https://github.com/Aftonstjarna/ReRiff/wiki/Audio-analysis-and-M4A)
 - [Proton runtime tests](https://github.com/Aftonstjarna/ReRiff/wiki/Proton-runtime-tests)
 

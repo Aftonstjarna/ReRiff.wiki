@@ -1,3 +1,5 @@
+> [Home](Home) · Setup and help
+
 # Server settings
 
 The launcher edits `server.ini` beside `Game.exe`:

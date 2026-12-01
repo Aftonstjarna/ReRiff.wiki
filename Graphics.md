@@ -1,3 +1,5 @@
+> [Home](Home) · ReRiff additions
+
 # Graphics settings
 
 ![Graphics settings with resolution, fullscreen mode, antialiasing and UI scale](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/main/docs/images/reriff-graphics.png)

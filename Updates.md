@@ -1,3 +1,5 @@
+> [Home](Home) · ReRiff additions
+
 # Automatic client updates
 
 Setup includes a link to the GitHub repository.

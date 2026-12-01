@@ -1,3 +1,5 @@
+> [Home](Home) · ReRiff additions
+
 # Progression and balance
 
 Available in stable 1.4.0. Modified Singleplayer progression is disabled by

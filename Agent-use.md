@@ -1,3 +1,5 @@
+> [Developer guides](Developers) · Workflow and release
+
 # Agent use
 
 ReRiff is built and maintained with AI coding agents. This page records the

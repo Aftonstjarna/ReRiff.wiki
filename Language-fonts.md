@@ -1,3 +1,5 @@
+> [Home](Home) · Modding
+
 # Optional language fonts
 
 ![Launcher Languages tab with separate CJK and Latin/European font options](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/main/docs/images/reriff-languages.png)

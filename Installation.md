@@ -1,3 +1,5 @@
+> [Home](Home) · Setup and help
+
 # Install or update
 
 Install into an unmodified game or an existing ReRiff installation. Close the

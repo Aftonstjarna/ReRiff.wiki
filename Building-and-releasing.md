@@ -1,3 +1,5 @@
+> [Home](Home) · Server and release
+
 # Build and release
 
 Client source builds use .NET SDK 8 and Zig 0.14.1.

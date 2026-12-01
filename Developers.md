@@ -1,3 +1,5 @@
+> [Home](Home) · Developer
+
 # Developer guides
 
 Architecture, internals, build workflows and research notes for people working
@@ -9,7 +11,6 @@ on ReRiff. Player-facing setup and usage live in the other wiki guides.
 - [Component workflows](Developer-Component-workflows)
 - [Reproducible asset pipelines](Developer-Reproducible-assets)
 - [Launcher performance](Developer-Launcher-performance)
-- [Server and launcher handoff](Developer-Server-launcher-handoff)
 - [Upstream reverse-engineering tutorial](Developer-Upstream-tutorial)
 
 ## Client internals
@@ -38,6 +39,9 @@ on ReRiff. Player-facing setup and usage live in the other wiki guides.
 - [Frame and device recovery](Developer-Decomp-Native-frame)
 - [Startup](Developer-Decomp-Native-startup)
 - [Worker](Developer-Decomp-Native-worker)
+- [Recovery coordinator](Developer-Decomp-recovery-coordinator)
+- [Project audits 2026-11-30](Developer-Project-audits-2026-11-30)
+- [Progress log](Decomp-progress-log)
 
 Repository code and scripts are referenced by path; use
 `https://github.com/Aftonstjarna/ReRiff/tree/reriff/main` as the source tree.

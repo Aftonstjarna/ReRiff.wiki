@@ -56,7 +56,9 @@ and limitations.
 ## Research
 
 - [Research notes](Research)
-- [Original game research](Original-game-research)
+- [Original-game reconstruction](Developer-Decomp)
+- [Recovery coordinator](Developer-Decomp-recovery-coordinator)
+- [Project audits 2026-11-30](Developer-Project-audits-2026-11-30)
 - [Audio analysis and M4A research](Audio-analysis-and-M4A)
 - [Proton runtime tests](Proton-runtime-tests)
 

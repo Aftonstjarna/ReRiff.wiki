@@ -1,3 +1,5 @@
+> [Home](Home) · ReRiff additions
+
 # Shared leaderboards and ghosts
 
 Use the same server on each client and update both the clients and server.

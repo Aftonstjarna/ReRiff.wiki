@@ -1,3 +1,5 @@
+> [Home](Home) · ReRiff additions
+
 # In-game Servers menu and launcher skipping
 
 ![In-game server preferences with launcher skipping, Primary-only and Singleplayer switches](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/main/docs/images/reriff-in-game-menu.png)

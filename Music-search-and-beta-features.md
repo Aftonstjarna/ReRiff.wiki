@@ -1,3 +1,5 @@
+> [Home](Home) · ReRiff additions
+
 # Music search and current features
 
 [ReRiff 1.4.9](https://github.com/Aftonstjarna/ReRiff/releases/tag/v1.4.9) is stable. It includes library search, editable server addresses, opt-in prestige, Last.fm, grouped diagnostics and repaired post-race picker navigation. The page URL is retained for existing links.

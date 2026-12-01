@@ -1,3 +1,5 @@
+> [Home](Home) · Setup and help
+
 # Uninstall ReRiff or restore original DLLs
 
 ## Launcher uninstall (1.4.0 and later)

@@ -1,3 +1,5 @@
+> [Home](Home) · ReRiff additions
+
 # Last.fm, ListenBrainz and Libre.fm scrobbling
 
 ![Launcher Last.fm tab with masked credentials and scrobbling controls](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/main/docs/images/reriff-lastfm.png)

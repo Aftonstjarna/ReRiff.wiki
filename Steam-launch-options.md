@@ -1,3 +1,5 @@
+> [Home](Home) · Setup and help
+
 # Launch through Steam
 
 On Windows, run `ReRiff-Launcher.exe` beside `Game.exe`. Add `--skip-launcher`

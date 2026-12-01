@@ -1,3 +1,5 @@
+> [Home](Home) · Modding
+
 # How the ReRiff mod loader works
 
 This describes the loader shipped in **ReRiff 1.4.x**. For installing the bundled

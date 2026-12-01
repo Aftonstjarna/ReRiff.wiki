@@ -1,3 +1,5 @@
+> [Home](Home) · Modding
+
 # Modding ReRiff
 
 ReRiff extends Riff Racer's original virtual file system. It loads additional

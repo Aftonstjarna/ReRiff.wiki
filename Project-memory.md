@@ -1,3 +1,5 @@
+> [Home](Home) · Project memory
+
 # Project memory
 
 This wiki is the durable brain for ReRiff and its sister projects. Long-term

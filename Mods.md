@@ -1,3 +1,5 @@
+> [Home](Home) · Modding
+
 # Additional VFS archives
 
 For discovery rules, load order, limits and diagnostics, see

@@ -1,3 +1,5 @@
+> [Home](Home) · Modding
+
 # Riff Racer Customs tutorial
 
 [Riff Racer Customs](https://github.com/Aftonstjarna/RiffRacer-Customs) is a

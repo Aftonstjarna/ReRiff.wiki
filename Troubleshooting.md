@@ -1,3 +1,5 @@
+> [Home](Home) · Setup and help
+
 # Troubleshooting
 
 ![Launcher Diagnostics tab with nine grouped logging categories and View update details](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/main/docs/images/reriff-diagnostics.png)

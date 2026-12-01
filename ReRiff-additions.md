@@ -1,3 +1,5 @@
+> [Home](Home)
+
 # ReRiff additions
 
 ReRiff keeps the original Riff Racer and adds optional features around it. This
