@@ -48,8 +48,22 @@ linked pages). Session-only state stays in the code repository's
 - Singleplayer progression and prestige are opt-in and preserve the original
   save.
 
-## Analysis-dump instrumentation
+## ReDAT and track-generation recovery
 
-ReRiff-DAT models the game's track-generation pipeline. Its client-side capture
-hooks (`TempoTrace` / `SectionTrace`) live on the `codex/analysis-dump` branch
-and are opt-in, off by default; they do not change analysis values.
+ReRiff-DAT models the game's track-generation pipeline. The durable evidence,
+exact commits and open gaps are on
+[ReDAT and track-generation recovery context](Research-redat-trackgen-context).
+
+Tracked status (`reriff-dat status`):
+- **Byte exactness:** 0 / 25 stock DAT whole-file; DAT codec round-trip
+  425 / 425. The codec is byte-exact even when analysis values differ.
+- **Behavior-validated:** 6 validated, 4 partial of 10 defined stages
+  (60% strict, 80% weighted with `partial = 0.5`).
+
+Highest-value remaining gaps: native Degara/onset tracker and beat phase,
+MP3/Ogg decoder/resampler parity, `estimateBarGrid` phase, and procedural
+`gaTrackGen`/entity placement (currently IL evidence only).
+
+The client-side capture hooks (`TempoTrace` / `SectionTrace`) live on the
+`codex/analysis-dump` branch and are opt-in, off by default; they do not change
+analysis values.
