@@ -80,4 +80,5 @@ New notes are published from the ReRiff checkout with `scripts/publish-research.
 
 ## New notes
 
+- [Tier 2 — Matching assembly (assembly reference evidence)](Research-tier2-matching-assembly)
 - [Tier 1 — Compiler-built matching source (byte-identical functions)](Research-tier1-compiler-built-matching-source)
