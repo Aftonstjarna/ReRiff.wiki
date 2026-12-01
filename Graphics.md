@@ -46,6 +46,7 @@ The beta channel (**1.5.0-beta** and later) adds:
   opening the pause menu, hide the full HUD and detach a free camera.
 - **Full HUD / DOF / Bloom** — **Select/View** hides the complete HUD,
   **L3+A** / **F10** toggles depth of field and **L3+X** / **F11** toggles
-  bloom; launcher defaults are on the Graphics tab.
+  bloom; launcher defaults are on the Graphics tab. These quick toggles only
+  work while the race is unpaused — not while photo mode is active.
 - **Visual retention 0–10** — keeps more road, wall, prop, ramp and building
   scenery loaded across long tracks; restart required and experimental.
