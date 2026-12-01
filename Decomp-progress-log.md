@@ -9,3 +9,4 @@ the whole-file fraction, then the `.text` fraction.
 
 | Snapshot (UTC) | decomp HEAD | certified funcs | certified bytes | asm spans | asm bytes | behavior units |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2026-12-01T18:41Z | `1464a04` (+45) | 105 | 5,374 (0.06223% / 0.09913%) | 812 | 179,851 (2.08272% / 3.31712%) | 392 |
