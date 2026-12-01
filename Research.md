@@ -39,6 +39,10 @@ New notes are published from the ReRiff checkout with `scripts/publish-research.
 - [Last.fm race playback observation](Research-LASTFM-PLAYBACK)
 - [Original M4A support: older versus current Game.exe](Research-M4A-DECODER-COMPARISON)
 - [Polish character coverage through the existing language fallback](Research-POLISH-LATIN-FONT-COVERAGE)
+- [Half-time correction explains a possible 199-to-200 BPM star discontinuity](Research-BPM-200-DIFFICULTY-DISCONTINUITY)
+- [Extending confirmed high-tempo tracks to six stars](Research-EXTENDED-SIX-STAR-FEASIBILITY)
+- [Does reducing mastered audio volume fix Riff Racer BPM detection?](Research-LOUDNESS-AND-TEMPO-CLAIM)
+- [gaTrackStrip constructor and visual pool](Research-TRACK-STRIP-VISUAL-POOL)
 
 ## Mods, cars and saves
 
@@ -47,6 +51,13 @@ New notes are published from the ReRiff checkout with `scripts/publish-research.
 - [Loose mod cache paths through original native VFS](Research-MODS-LOOSE-CACHE)
 - [Loading additional VFS pairs from mods](Research-MODS-VFS-DIRECTORY)
 - [Native VFS override precedence: corrected evidence](Research-MODS-VFS-OVERRIDES)
+- [Assigning new decal textures to existing paints](Research-LIVERY-ADDED-DECALS)
+- [Impala EADB geometry authoring experiment](Research-IMPALA-GEOMETRY-TEST)
+- [Imported car appearance and native default paint](Research-CUSTOMS-IMPORTED-APPEARANCE-DEFAULT)
+- [Native car unlock rules and paint prices — 2026-11-19](Research-CUSTOMS-CAR-UNLOCKS-AND-PRICES)
+- [Native paint colors and authoring export](Research-LIVERY-PAINT-COLORS)
+- [Original multiplier bracket atlas variants](Research-CUSTOMS-MULTIPLIER-BRACKET-STYLES)
+- [Replacement livery maker: pre-build research](Research-LIVERY-MAKER-REQUIREMENTS)
 
 ## Progression and prestige
 
