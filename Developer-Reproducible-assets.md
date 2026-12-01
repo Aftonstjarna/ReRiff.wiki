@@ -168,11 +168,59 @@ Skinning is not converted. Dense models lose detail when reduced to the native
 vertex budget. The preview approximates lighting and materials. Package signing
 is not included.
 
-## General pattern: body templates and swappable clothing and hair
+## General tool-design takeaways: body templates and swappable clothing and hair
+
+This section is not Riff Racer-specific. It is a tool-design checklist for
+developers who previously used generative AI to produce whole assets and want
+deterministic tools instead.
+
+A wholesale AI asset pipeline hides its decisions inside a prompt and a model
+output. A useful authoring tool does the opposite: it takes human-authored
+source art, exposes the fit and compatibility decisions, automates the
+repeatable transformations, validates the result and records provenance. The
+tool should not pretend to be the artist. It should make the artist's work
+compatible, measurable and reproducible.
 
 The same architecture applies to character assets. Replace "donor car" with
 "body template", "car part" with "body region" and "paint pack" with "outfit
 layer".
+
+### Tool-design takeaways
+
+1. **Compile, do not conjure.** The input is a human-authored mesh, texture,
+   cloth simulation or kitbash. The tool normalizes, fits, bakes, validates and
+   packages it. It does not invent the silhouette.
+2. **Make decisions explicit.** Store body template, slot, layer, hide masks,
+   supported morphs, material slots, anchors and fit corrections in a manifest.
+   A prompt that only exists in a chat log cannot be reviewed or rebuilt.
+3. **Automate the repetitive middle.** Name normalization, scale/orientation,
+   bone mapping, weight transfer, shrinkwrap/fit, LOD generation, texture
+   packing, manifest generation, hashing and compatibility checks are the jobs
+   worth automating.
+4. **Keep the human in the loop.** Provide previews, side-by-side variants,
+   manual overrides and clear diffs. Automatic fitting gets close; authored
+   corrective shapes and clipping fixes make it shippable.
+5. **Validate contracts, not just files.** Check skeleton names, weight sums,
+   material slots, UVs, texture channels, bounds, anchors, budgets, LOD parity,
+   body-template version and licence metadata. Fail closed with an actionable
+   error.
+6. **Test a matrix, not a demo.** Test every body type, morph extreme, pose,
+   clothing layer combination, hat/hair combination and LOD transition. A
+   single beauty render is not evidence that a swappable system works.
+7. **Version and package.** Give each asset a stable ID, body-template
+   dependency, version, fallback and compatibility range. Treat an asset as a
+   module, not a loose folder.
+8. **Preserve provenance.** Keep source files, hashes, licences, author credits
+   and the build recipe. Record what changed between source and runtime asset.
+9. **Make it usable by artists.** Put a clear GUI or batch workflow around the
+   scripts. Show what will be changed, what conflicts, what is missing and what
+   will be baked before the artist commits.
+10. **Design for reuse.** Prefer shared body templates, palettes, masks, decals,
+    procedural materials and kit pieces over one-off assets. Reuse is what makes
+    a library manageable without generating everything wholesale.
+
+The practical rule is: **humans make the art; tools make it fit, validate,
+package and reproduce.**
 
 ### Make the body template a contract
 
