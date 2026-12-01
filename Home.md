@@ -67,5 +67,4 @@ and limitations.
 - [Agent use](Agent-use)
 - [Developer guides](Developers)
 - [Component workflows](Developer-Component-workflows)
-- [Native Linux port](Developer-Native-Linux)
 - [Original-game reconstruction](Developer-Decomp)

@@ -49,5 +49,4 @@
 - [Developer guides](https://github.com/Aftonstjarna/ReRiff/wiki/Developers)
 - [Reproducible asset pipelines](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Reproducible-assets)
 - [Component workflows](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Component-workflows)
-- [Native Linux port](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Native-Linux)
 - [Original-game reconstruction](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Decomp)

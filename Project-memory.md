@@ -49,6 +49,8 @@ linked pages). Session-only state stays in the code repository's
   HTTPS redirect allowlists and private crypto-random staging directories.
 - Singleplayer progression and prestige are opt-in and preserve the original
   save.
+- The full native Linux port is not planned for the near term; the supported
+  Linux play method is the installer plus Proton.
 
 ## ReDAT and track-generation recovery
 

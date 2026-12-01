@@ -17,19 +17,6 @@ on ReRiff. Player-facing setup and usage live in the other wiki guides.
 
 - [Engine menu](Developer-Engine-menu)
 
-## Native Linux port
-
-- [Native Linux overview](Developer-Native-Linux)
-- [Migration](Developer-Native-Linux-Migration)
-- [Asset formats](Developer-Native-Linux-Asset-formats)
-- [Viewer](Developer-Native-Linux-Viewer)
-- [Track scene](Developer-Native-Linux-Track-scene)
-- [Splines](Developer-Native-Linux-Splines)
-- [Song tracks](Developer-Native-Linux-Song-tracks)
-- [Driving](Developer-Native-Linux-Driving)
-- [Physics recovery](Developer-Native-Linux-Physics-recovery)
-- [.NET 4.5.2 investigation](Developer-Native-Linux-Dotnet452-investigation)
-
 ## Original-game reconstruction
 
 - [Decomp overview](Developer-Decomp)
