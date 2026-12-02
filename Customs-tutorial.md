@@ -7,6 +7,8 @@ separate Windows/Linux authoring tool for paint and livery edits, HUD and
 booster placement, and importing complete 3D cars. It does not replace ReRiff:
 ReRiff loads the mod folders that Customs exports.
 
+![Riff Racer Customs editor: Pulse car in the Arctic paint with a livery preview](images/customs-current.png)
+
 This page is the task path from install to an installed mod. The
 [Customs editor guide](https://github.com/Aftonstjarna/RiffRacer-Customs/blob/rr-customs/main/LiveryMaker/README.md)
 has the detailed controls and reference. The examples use Customs **0.3.7**.
