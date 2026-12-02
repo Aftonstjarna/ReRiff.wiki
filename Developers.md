@@ -1,13 +1,15 @@
-> [Home](Home) · Developer
+> [Home](Home) · Development and research · For contributors
 
-# Developer guides
+# Contributor guide
 
-Architecture, internals, build workflows and research notes for people working
-on ReRiff. Player-facing setup and usage live in the other wiki guides.
+Architecture, build and release workflows for people building and maintaining
+ReRiff. Player-facing setup and usage live in the other wiki guides. Agents
+performing reverse engineering start from the [research notes](Research) and the
+repository routing in `docs/agents/README.md`.
 
 ## Workflow and release
 
-- [Agent use](Agent-use)
+- [Agent use](Agent-use) — coding harnesses and models that have contributed.
 - [Component workflows](Developer-Component-workflows)
 - [Reproducible asset pipelines](Developer-Reproducible-assets)
 - [Launcher performance](Developer-Launcher-performance)
@@ -19,16 +21,11 @@ on ReRiff. Player-facing setup and usage live in the other wiki guides.
 
 ## Original-game reconstruction
 
-- [Decomp overview](Developer-Decomp)
-- [Drafting](Developer-Decomp-Drafting)
-- [Ghidra workflow](Developer-Decomp-Ghidra)
-- [Application entry](Developer-Decomp-Native-application-entry)
-- [Frame and device recovery](Developer-Decomp-Native-frame)
-- [Startup](Developer-Decomp-Native-startup)
-- [Worker](Developer-Decomp-Native-worker)
-- [Recovery coordinator](Developer-Decomp-recovery-coordinator)
-- [Project audits 2026-11-30](Developer-Project-audits-2026-11-30)
-- [Progress log](Decomp-progress-log)
+- [Decomp overview](Developer-Decomp) — the byte-for-byte objective and current
+  evidence status.
+
+The reverse-engineering playbook (drafting, Ghidra, native recovery, coordinator
+and progress log) lives in the [research notes](Research) agent lane.
 
 Repository code and scripts are referenced by path; use
 `https://github.com/Aftonstjarna/ReRiff/tree/reriff/main` as the source tree.

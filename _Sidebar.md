@@ -36,17 +36,18 @@
 - [Server administration](https://github.com/Aftonstjarna/ReRiff/wiki/Server-administration)
 - [Building and releasing](https://github.com/Aftonstjarna/ReRiff/wiki/Building-and-releasing)
 
-### Research
+### Development and research
+
+**For contributors**
+
+- [Contributor guide](https://github.com/Aftonstjarna/ReRiff/wiki/Developers)
+- [Agent use (provenance)](https://github.com/Aftonstjarna/ReRiff/wiki/Agent-use)
+- [Component workflows](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Component-workflows)
+- [Reproducible asset pipelines](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Reproducible-assets)
+- [Original-game reconstruction](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Decomp)
+
+**For agents**
 
 - [Research notes](https://github.com/Aftonstjarna/ReRiff/wiki/Research)
-- [Original game reconstruction](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Decomp)
 - [Audio analysis and M4A research](https://github.com/Aftonstjarna/ReRiff/wiki/Audio-analysis-and-M4A)
 - [Proton runtime tests](https://github.com/Aftonstjarna/ReRiff/wiki/Proton-runtime-tests)
-
-### Developer
-
-- [Agent use](https://github.com/Aftonstjarna/ReRiff/wiki/Agent-use)
-- [Developer guides](https://github.com/Aftonstjarna/ReRiff/wiki/Developers)
-- [Reproducible asset pipelines](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Reproducible-assets)
-- [Component workflows](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Component-workflows)
-- [Original-game reconstruction](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Decomp)

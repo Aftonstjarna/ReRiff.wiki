@@ -1,4 +1,4 @@
-> [Home](Home) · Research
+> [Home](Home) · Development and research · For agents
 
 # Research notes
 
@@ -11,7 +11,24 @@ ReRiff work. These are evidence and observations, not release guarantees.
 
 Repository paths refer to `Aftonstjarna/ReRiff` at `reriff/main`.
 
-New notes are published from the ReRiff checkout with `scripts/publish-research.sh NOTE.md`.
+This is the agent lane: routing, contracts and the validation matrix live in the
+repository `docs/agents/README.md` and each component `AGENTS.md`. New notes are
+published from the ReRiff checkout with `scripts/publish-research.sh NOTE.md`.
+
+## Reverse-engineering playbook
+
+How original-game recovery is performed and tracked; see the
+[decomp overview](Developer-Decomp) for the objective and evidence status.
+
+- [Drafting](Developer-Decomp-Drafting)
+- [Ghidra workflow](Developer-Decomp-Ghidra)
+- [Application entry](Developer-Decomp-Native-application-entry)
+- [Frame and device recovery](Developer-Decomp-Native-frame)
+- [Startup](Developer-Decomp-Native-startup)
+- [Worker](Developer-Decomp-Native-worker)
+- [Recovery coordinator](Developer-Decomp-recovery-coordinator)
+- [Project audits 2026-11-30](Developer-Project-audits-2026-11-30)
+- [Progress log](Decomp-progress-log)
 
 ## Client, menus and input
 

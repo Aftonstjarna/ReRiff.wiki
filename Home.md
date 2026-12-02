@@ -53,18 +53,19 @@ and limitations.
 - [Server administration](Server-administration)
 - [Building and releasing](Building-and-releasing)
 
-## Research
+## Development and research
+
+**For contributors**
+
+- [Contributor guide](Developers)
+- [Agent use](Agent-use)
+- [Component workflows](Developer-Component-workflows)
+- [Original-game reconstruction](Developer-Decomp)
+
+**For agents**
 
 - [Research notes](Research)
-- [Original-game reconstruction](Developer-Decomp)
 - [Recovery coordinator](Developer-Decomp-recovery-coordinator)
 - [Project audits 2026-11-30](Developer-Project-audits-2026-11-30)
 - [Audio analysis and M4A research](Audio-analysis-and-M4A)
 - [Proton runtime tests](Proton-runtime-tests)
-
-## Developer
-
-- [Agent use](Agent-use)
-- [Developer guides](Developers)
-- [Component workflows](Developer-Component-workflows)
-- [Original-game reconstruction](Developer-Decomp)
