@@ -29,7 +29,7 @@
 
 > **Reference vault moved (2026-12-01):** the preserved originals now live at
 > `/var/home/afton/.dev/RiffRacerOriginals`; the old
-> `/var/home/afton/RiffRacerOriginals` path no longer exists.
+> `/var/home/afton/.dev/RiffRacerOriginals` path no longer exists.
 
 ## Tier definition
 
