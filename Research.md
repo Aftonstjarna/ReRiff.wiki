@@ -5,7 +5,7 @@
 Investigation notes, original-byte evidence and implementation limits from
 ReRiff work. These are evidence and observations, not release guarantees.
 
-> **Current status:** stable 1.4.9; current beta 1.5.0-beta.10. Notes are
+> **Current status:** stable 1.4.9; current beta 1.5.0-beta.11. Notes are
 > evidence snapshots and may lag the current guides; use the linked feature
 > guides and release notes for current behavior.
 

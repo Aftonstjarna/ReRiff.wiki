@@ -23,7 +23,7 @@ linked pages). Session-only state stays in the code repository's
 ## Release state
 
 - **Stable:** `1.4.9`
-- **Beta:** `1.5.0-beta.10` (client) with the matching
+- **Beta:** `1.5.0-beta.11` (client) with the matching
   `ghcr.io/aftonstjarna/reriff:experimental` container image
 - **Deferred:** `1.4.10` stable security backport (deliberately separate from the
   1.5.0-beta line)
