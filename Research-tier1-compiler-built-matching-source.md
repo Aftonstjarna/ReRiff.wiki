@@ -18,7 +18,7 @@
 > **8,635,392 bytes**, x86 PE32, mixed-mode C++/CLI, image base `0x400000`,
 > `.text` RVA `0x1000`, `.text` raw size **5,421,056** (PE virtual size 5,420,831;
 > ledger uses raw size; denominator includes padding, not proven instruction-only total).
-> Original reference: `/var/home/afton/RiffRacerOriginals/351991/1687655/Game.exe`
+> Original reference: `/var/home/afton/.dev/RiffRacerOriginals/351991/1687655/Game.exe`
 > and unmodified depot `/var/home/afton/Applications/SteamDepotDownloader/depots/351991/1687655/`
 > (Steam app 351990, depot 351991, build 1687655, manifest 8951408038967536554);
 > `ReRiff packaging/vanilla-reference.json`. No `Game.pdb` found; VS2013 toolchain
@@ -26,6 +26,10 @@
 > `MSVCP120.dll`/`MSVCR120.dll`/`mscoree.dll`; RSDS PDB path
 > `I:\Foam352\DAT\Game\ROMWinMemPC12\Game.pdb`); exact original toolchain not required
 > for matching these spans with the pinned compiler below.
+
+> **Reference vault moved (2026-12-01):** the preserved originals now live at
+> `/var/home/afton/.dev/RiffRacerOriginals`; the old
+> `/var/home/afton/RiffRacerOriginals` path no longer exists.
 
 ## Tier definition
 

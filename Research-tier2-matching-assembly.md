@@ -18,10 +18,14 @@
 > Original hash **SHA-256 `2d1af8a01ec6b1e3477ff6dbe4a44895828e2ac71449344fec9d7d99e87a58e2`**,
 > **8,635,392 bytes**, x86 PE32, image base `0x400000`, `.text` RVA `0x1000`,
 > `.text` raw size **5,421,056** (virtual 5,420,831; raw used; includes padding).
-> Reference `/var/home/afton/RiffRacerOriginals/351991/1687655/Game.exe`; depot
+> Reference `/var/home/afton/.dev/RiffRacerOriginals/351991/1687655/Game.exe`; depot
 > `/var/home/afton/Applications/SteamDepotDownloader/depots/351991/1687655/`
 > (app 351990 depot 351991 build 1687655); `ReRiff packaging/vanilla-reference.json`.
 > Original VA = RVA + `0x400000`. Original native symbol names unresolved (no `Game.pdb`).
+
+> **Reference vault moved (2026-12-01):** the preserved originals now live at
+> `/var/home/afton/.dev/RiffRacerOriginals`; the old
+> `/var/home/afton/RiffRacerOriginals` path no longer exists.
 
 ## Tier definition
 
