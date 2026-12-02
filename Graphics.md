@@ -2,7 +2,7 @@
 
 # Graphics settings
 
-![Graphics settings with resolution, fullscreen mode, antialiasing and UI scale](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/main/docs/images/reriff-graphics.png)
+![Launcher Graphics tab with resolution, fullscreen mode, antialiasing, UI scale and Recent Tracks limit](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/Launcher-graphics.png)
 
 Choose **Off (Windowed)**, **Borderless** or **Exclusive** fullscreen. Borderless
 can render above the monitor resolution and scale down to fit the display.

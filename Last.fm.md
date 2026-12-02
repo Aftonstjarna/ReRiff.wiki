@@ -2,7 +2,7 @@
 
 # Last.fm, ListenBrainz and Libre.fm scrobbling
 
-![Launcher Last.fm tab with masked credentials and scrobbling controls](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/main/docs/images/reriff-lastfm.png)
+![Launcher Scrobbling tab with masked credentials and scrobbling controls](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/Launcher-scrobbling.png)
 
 Open the **Last.fm** tab and enter your application's **API key** and
 **Shared secret** (both fields are masked). If you need an application, click

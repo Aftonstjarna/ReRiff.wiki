@@ -6,6 +6,12 @@ For discovery rules, load order, limits and diagnostics, see
 [How the mod loader works](Mod-loader). To author custom cars, paint, liveries
 and HUD placement, see the [Riff Racer Customs tutorial](Customs-tutorial).
 
+![Launcher Mods tab listing mod folders with enable checkboxes](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/Launcher-mods.png)
+
+The beta launcher's **Mods** tab lists the mod folders with an enable checkbox
+for each; **Delete** removes the selected mod. Changes apply on the next game
+start.
+
 Keep the original `vfs.dat` and `vfs.zip` beside `Game.exe`. In ReRiff 1.4.x, each mod can have its own immediate subfolder of `mods/`
 with an unnumbered archive pair:
 

@@ -45,3 +45,9 @@ The beta channel (**1.5.0-beta** and later) adds a **Controls** tab
 (controller, keyboard and hotkey remapping), an **Close launcher** checkbox that
 hides the launcher on game start and exits it when the game closes, and a popout
 **Updates…** window — see [Updates](Updates).
+
+## Launcher screenshots
+
+![ReRiff launcher with server settings](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/Launcher-main.png)
+
+![Launcher Controls tab with controller, keyboard and hotkey remapping](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/Launcher-controls.png)
