@@ -58,6 +58,10 @@ ReRiff-DAT models the game's track-generation pipeline. The durable evidence,
 exact commits and open gaps are on
 [ReDAT and track-generation recovery context](Research-redat-trackgen-context).
 
+Live ReDAT session state: the ReRiff-DAT repository's `STATUS-handoff.md`
+(live objective, decisions, QA, next move) and `MODLOG.md` (completed work).
+These are intentionally not duplicated here.
+
 Tracked status (`reriff-dat status`):
 - **Byte exactness:** 0 / 25 stock DAT whole-file; DAT codec round-trip
   425 / 425. The codec is byte-exact even when analysis values differ.
