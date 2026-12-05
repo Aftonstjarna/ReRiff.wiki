@@ -34,6 +34,7 @@
 ### Server and release
 
 - [Server administration](https://github.com/Aftonstjarna/ReRiff/wiki/Server-administration)
+- [Security](https://github.com/Aftonstjarna/ReRiff/wiki/Security)
 - [Building and releasing](https://github.com/Aftonstjarna/ReRiff/wiki/Building-and-releasing)
 
 ### Development and research

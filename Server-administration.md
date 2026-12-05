@@ -25,9 +25,10 @@ each client's external URL to that address.
 
 Admin access control differs by image tag. The stable `:latest` (`1.4.9`) admin
 API has no hardened access control, so use a trusted network. The
-`:experimental` image (`1.5.0-beta.10` and later) restricts `/admin` to the
-container loopback unless you set credentials, see
-[Admin panel and logs](#admin-panel-and-logs).
+`:experimental` branch (`1.5.0-beta.10`–`1.5.0-beta.11`) restricts `/admin` to
+direct loopback unless credentials are set, and `1.5.0-beta.12` requires
+credentials everywhere by default; see
+[Admin panel and logs](#admin-panel-and-logs) and [Server security](Security).
 
 The persistent `/data` volume contains records, uploaded files, the song catalog,
 and request traces. Keep that volume when updating or recreating the container.
@@ -152,20 +153,25 @@ override it explicitly. Normal stored News announcements are retained.
 For a local server, open `http://127.0.0.1:5144/admin`. For a shared server, use
 its configured address with `/admin`.
 
-In `:experimental` (`1.5.0-beta.10` and later), `/admin` is reachable from the
-container's own loopback by default. From the host or LAN, configure either a
-browser password or a script token and recreate the container:
+In `1.5.0-beta.10`–`1.5.0-beta.11`, `/admin` is reachable from the container's
+own loopback by default (`RERIFF_ADMIN_LOCAL_BYPASS=1`); in `1.5.0-beta.12` and
+later, credentials are required on loopback by default
+(`RERIFF_ADMIN_LOCAL_BYPASS=0`) and proxy forwarding headers never bypass auth.
+From the host or LAN, configure either a browser password or a script token and
+recreate the container:
 
 - `RERIFF_ADMIN_USER` (default `admin`) and `RERIFF_ADMIN_PASSWORD` — the
   browser prompts for these on `/admin`.
 - `RERIFF_ADMIN_TOKEN` — scripts and reverse proxies send it as the
   `X-ReRiff-Admin-Token` header.
-- `RERIFF_ADMIN_LOCAL_BYPASS=0` — also require credentials on loopback (default
-  `1` keeps loopback open).
+- `RERIFF_ADMIN_LOCAL_BYPASS` — `0` requires credentials everywhere (default in
+  `1.5.0-beta.12+`); `1` allows unauthenticated direct loopback without proxy
+  headers (default in `1.5.0-beta.10`–`1.5.0-beta.11`).
 
 Use HTTPS for any public deployment: browser credentials travel on every
 request. The stable `:latest` (`1.4.9`) image has no such gate, so keep it on a
-trusted network.
+trusted network. See [Server security](Security) for the full server hardening
+summary.
 
 In 1.4.0-beta.6 and later, related diagnostics share files and retain component
 labels. The launcher exposes nine categories. Older per-component preferences

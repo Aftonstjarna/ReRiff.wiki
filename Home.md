@@ -51,6 +51,7 @@ and limitations.
 ## Server and release
 
 - [Server administration](Server-administration)
+- [Security](Security)
 - [Building and releasing](Building-and-releasing)
 
 ## Development and research
