@@ -22,11 +22,12 @@ linked pages). Session-only state stays in the code repository's
 
 ## Release state
 
-- **Stable:** `1.4.9`
-- **Beta:** `1.5.0-beta.11` (client) with the matching
-  `ghcr.io/aftonstjarna/reriff:experimental` container image
-- **Deferred:** `1.4.10` stable security backport (deliberately separate from the
-  1.5.0-beta line)
+- **Stable:** `1.4.9` (client) with the hardened `ghcr.io/aftonstjarna/reriff:latest`
+  container image (`27e1389` server security backport on `reriff/main`)
+- **Beta:** `1.5.0-beta.12` (client); `ghcr.io/aftonstjarna/reriff:experimental`
+  currently remains at `1.5.0-beta.10` (`73a8179`) until `reriff/experimental-server` is synced
+- **Deferred:** `1.4.10` stable client security backport (server security
+  hardening is already live on `reriff/main` / `:latest`)
 
 ## Branches
 

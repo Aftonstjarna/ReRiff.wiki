@@ -23,11 +23,12 @@ The default port mapping is local-only. For LAN access, configure
 including port 5144, and allow TCP 5144 through the server firewall. Configure
 each client's external URL to that address.
 
-Admin access control differs by image tag. The stable `:latest` (`1.4.9`) admin
-API has no hardened access control, so use a trusted network. The
-`:experimental` branch (`1.5.0-beta.10`–`1.5.0-beta.11`) restricts `/admin` to
-direct loopback unless credentials are set, and `1.5.0-beta.12` requires
-credentials everywhere by default; see
+Admin access control differs by image tag and build. Current `:latest`
+(`reriff/main` at `27e1389` and later) and `1.5.0-beta.12+` require `/admin`
+credentials everywhere by default (`RERIFF_ADMIN_LOCAL_BYPASS=0`). Earlier
+`:experimental` builds (`1.5.0-beta.10`–`1.5.0-beta.11`) restrict `/admin` to
+direct loopback by default unless credentials are set, while pre-`27e1389`
+`1.4.9` images lacked a hardened gate; see
 [Admin panel and logs](#admin-panel-and-logs) and [Server security](Security).
 
 The persistent `/data` volume contains records, uploaded files, the song catalog,
@@ -153,25 +154,25 @@ override it explicitly. Normal stored News announcements are retained.
 For a local server, open `http://127.0.0.1:5144/admin`. For a shared server, use
 its configured address with `/admin`.
 
-In `1.5.0-beta.10`–`1.5.0-beta.11`, `/admin` is reachable from the container's
-own loopback by default (`RERIFF_ADMIN_LOCAL_BYPASS=1`); in `1.5.0-beta.12` and
-later, credentials are required on loopback by default
-(`RERIFF_ADMIN_LOCAL_BYPASS=0`) and proxy forwarding headers never bypass auth.
-From the host or LAN, configure either a browser password or a script token and
-recreate the container:
+In current `:latest` (`reriff/main` `27e1389+`) and `1.5.0-beta.12+`, `/admin`
+requires credentials everywhere by default (`RERIFF_ADMIN_LOCAL_BYPASS=0`), and
+proxy forwarding headers never bypass authentication. In `1.5.0-beta.10`–`1.5.0-beta.11`
+(including `:experimental` at `1.5.0-beta.10`), direct container loopback is open
+by default (`RERIFF_ADMIN_LOCAL_BYPASS=1`). From the host or LAN, configure either
+a browser password or a script token and recreate the container:
 
 - `RERIFF_ADMIN_USER` (default `admin`) and `RERIFF_ADMIN_PASSWORD` — the
   browser prompts for these on `/admin`.
 - `RERIFF_ADMIN_TOKEN` — scripts and reverse proxies send it as the
   `X-ReRiff-Admin-Token` header.
 - `RERIFF_ADMIN_LOCAL_BYPASS` — `0` requires credentials everywhere (default in
-  `1.5.0-beta.12+`); `1` allows unauthenticated direct loopback without proxy
-  headers (default in `1.5.0-beta.10`–`1.5.0-beta.11`).
+  `:latest` `27e1389+` and `1.5.0-beta.12+`); `1` allows unauthenticated direct
+  loopback without proxy headers (default in `1.5.0-beta.10`–`1.5.0-beta.11`).
 
 Use HTTPS for any public deployment: browser credentials travel on every
-request. The stable `:latest` (`1.4.9`) image has no such gate, so keep it on a
-trusted network. See [Server security](Security) for the full server hardening
-summary.
+request. Older pre-`27e1389` `1.4.9` images lack this gate, so upgrade or keep
+them on a trusted network. See [Server security](Security) for the full server
+hardening summary.
 
 In 1.4.0-beta.6 and later, related diagnostics share files and retain component
 labels. The launcher exposes nine categories. Older per-component preferences

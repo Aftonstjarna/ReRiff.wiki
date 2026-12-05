@@ -45,8 +45,8 @@ This page summarizes the server security hardening applied since forking [`rumba
 
 | Channel / branch | Version | Hardening included |
 | --- | --- | --- |
-| `reriff/main` (`:latest` container) | `1.4.9` | Original path containment (`d99739b` is not yet backported), read-only/non-root Compose defaults; no hardened `/admin` gate or PBKDF2 password hashing yet |
-| `reriff/experimental-server` (`:experimental` container) | `1.5.0-beta.10` | `beta.9` + `beta.10` hardening (`d99739b`, `b330ace`, `3a5a099`, `51d4100`, `d9cbc4b`, `40a61c2`, `cefbfe9`, `0285a6e`, `b6d9b1c`), with `RERIFF_ADMIN_LOCAL_BYPASS=1` default |
-| `reriff/experimental-client` | `1.5.0-beta.12` | All of the above plus `5f779c4`: `RERIFF_ADMIN_LOCAL_BYPASS=0` default, proxy-header rejection, ReDoS guard, strict `_User` authorization, query-string redaction, and admin delete safety |
+| `reriff/main` (`:latest` container) | `1.4.9` (`27e1389+`) | Full server hardening set backported from `1.5.0-beta.12`: path containment, `/admin` gate with `RERIFF_ADMIN_LOCAL_BYPASS=0` default & proxy-header checks, PBKDF2-SHA256 hashing & secret redaction, strict `_User` authorization, DoS/ReDoS limits, streaming ZIP cap, non-root `read_only` Compose defaults, and digest-pinned/SHA-pinned container CI |
+| `reriff/experimental-server` (`:experimental` container) | `1.5.0-beta.10` (`73a8179`) | `beta.9` + `beta.10` hardening (`d99739b`, `b330ace`, `3a5a099`, `51d4100`, `d9cbc4b`, `40a61c2`, `cefbfe9`, `0285a6e`, `b6d9b1c`), with `RERIFF_ADMIN_LOCAL_BYPASS=1` default until synced |
+| `reriff/experimental-client` (`v1.5.0-beta.12`) | `1.5.0-beta.12` | Full hardening set including `5f779c4` (`RERIFF_ADMIN_LOCAL_BYPASS=0` default, proxy-header rejection, ReDoS guard, strict `_User` authorization, query-string redaction, and admin delete safety) |
 
 See also [Server administration](Server-administration) and [Building and releasing](Building-and-releasing).

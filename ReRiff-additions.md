@@ -6,7 +6,7 @@ ReRiff keeps the original Riff Racer and adds optional features around it. This
 page indexes the player-facing additions. Installation, troubleshooting, server
 hosting and development notes are in the other guides.
 
-Current releases: **stable `1.4.9`** and **beta `1.5.0-beta.11`**. Items marked
+Current releases: **stable `1.4.9`** and **beta `1.5.0-beta.12`**. Items marked
 *(Beta)* require the beta channel (opt-in from the launcher's **Updates…**
 window); everything else is in stable.
 
