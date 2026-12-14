@@ -1,11 +1,21 @@
-> [Recovery operations](Project-memory) · Developer
+> [Home](Home) · [Development and Decomp](Home#development-and-decomp) · Decomp Progress Log
 
 # Decomp progress log
 
-Rolling snapshot of the three recovery tiers from
-`Aftonstjarna/RiffRacerDecomp` (`decomp`) ledgers. Rows are appended by an
-unattended job; the tiers are distinct and are never summed. Bytes denote
-the whole-file fraction, then the `.text` fraction.
+Rolling snapshot ledger of the three recovery tiers from [RiffRacerDecomp](https://github.com/Aftonstjarna/RiffRacerDecomp) (`decomp` branch). Each tier is counted independently and never summed; byte percentages show whole-EXE share followed by `.text` share.
+
+| At a Glance | Details |
+| --- | --- |
+| **Category** | [Development and Decomp](Home#development-and-decomp) |
+| **Source Repo** | `RiffRacerDecomp` (`decomp`) |
+| **Tiers Tracked** | Certified C/C++ functions (Tier 1), matching assembly spans (Tier 2), C++17 behavior units (Tier 3) |
+| **Update Mechanism** | Rows appended automatically at the bottom of `Snapshot ledger` |
+
+**Contents:** [Snapshot ledger](#snapshot-ledger)
+
+---
+
+## Snapshot ledger
 
 | Snapshot (UTC) | decomp HEAD | certified funcs | certified bytes | asm spans | asm bytes | behavior units |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |

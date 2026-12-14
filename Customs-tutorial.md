@@ -1,149 +1,122 @@
-> [Home](Home) · Modding
+> [Home](Home) · [Modding and Custom Cars](Home#modding-and-custom-cars) · Customs Tutorial
 
 # Riff Racer Customs tutorial
 
-[Riff Racer Customs](https://github.com/Aftonstjarna/RiffRacer-Customs) is a
-separate Windows/Linux authoring tool for paint and livery edits, HUD and
-booster placement, and importing complete 3D cars. It does not replace ReRiff:
-ReRiff loads the mod folders that Customs exports.
+[Riff Racer Customs](https://github.com/Aftonstjarna/RiffRacer-Customs) is a standalone Windows and Linux editor for paint and livery customization, HUD and booster attachment placement, and importing static 3D glTF 2.0 cars into ReRiff. Examples below reference Customs **0.3.7**; see the [Customs editor guide](https://github.com/Aftonstjarna/RiffRacer-Customs/blob/rr-customs/main/LiveryMaker/README.md) for the full control reference.
+
+| At a Glance | Details |
+| --- | --- |
+| **Category** | Custom Cars & Liveries |
+| **Applies To** | Riff Racer Customs `0.3.7` with ReRiff `1.4.9` / `1.5.0-beta.12` |
+| **Key Config / Tabs / Files** | `assets/`, `origin.txt`, `model-import.json`, `livery-maker.json` |
+| **Status** | Shipped (Customs `0.3.7`) |
+
+**Contents:** [Install](#install) · [Open the game](#open-the-game) · [Paint, livery and HUD](#paint-livery-and-hud) · [Import a complete car](#import-a-complete-car) · [Templates and livery merging](#templates-and-livery-merging) · [Install in ReRiff](#install-in-reriff) · [Troubleshooting](#troubleshooting) · [Notes and quirks](#notes-and-quirks) · [See also](#see-also)
+
+---
 
 ![Riff Racer Customs editor: Pulse car in the Arctic paint with a livery preview](images/customs-current.png)
 
-This page is the task path from install to an installed mod. The
-[Customs editor guide](https://github.com/Aftonstjarna/RiffRacer-Customs/blob/rr-customs/main/LiveryMaker/README.md)
-has the detailed controls and reference. The examples use Customs **0.3.7**.
-
 ## Install
 
-Download the current stable release from
-[Customs releases](https://github.com/Aftonstjarna/RiffRacer-Customs/releases).
+Download the latest stable release from [Customs releases](https://github.com/Aftonstjarna/RiffRacer-Customs/releases):
 
-- **Windows:** extract the whole ZIP and run `RiffRacer-Customs.exe`. Keep the
-  DLLs, `lib` and `share` folders beside it.
-- **Linux:** make the `anylinux-x86_64.AppImage` executable and open it. It
-  supports glibc and musl desktops and can extract and run when FUSE is not
-  available.
+- **Linux:** make `anylinux-x86_64.AppImage` executable and launch it (supports glibc and musl desktops and can extract and run without FUSE).
+- **Windows:** extract the entire ZIP archive and run `RiffRacer-Customs.exe`, keeping the DLLs, `lib`, and `share` folders beside it.
 
-**Updates…** follows **Stable** by default; **Beta** is opt-in. Export pending
-edits before installing an update.
+**Updates…** tracks **Stable** by default, with **Beta** opt-in. Export any pending edits before updating.
+
+---
 
 ## Open the game
 
-Click **Open game folder** and choose the folder containing `vfs.zip`. Later
-starts reuse the remembered folder.
+Click **Open game folder** and select the directory containing `vfs.zip`; future launches remember that folder. Use **Stock cars / new mod** to return to stock sources, or **Import mod folder** / **Import mod ZIP** to edit an existing package.
 
-**Stock cars / new mod** returns to the stock source. **Import mod folder** and
-**Import mod ZIP** open an existing package for editing.
+---
 
 ## Paint, livery and HUD
 
-Select a car and paint in the toolbar.
+Select a car and paint slot in the toolbar:
 
-- **Paint** edits the body, highlight and wheel colors, pack name, price and
-  default pack. Changes apply to the selected paint only.
-- **Livery** imports a PNG decal, creates a blank livery template, saves the UV
-  template, makes a test livery, or removes the decoration.
-- **Export paint/livery mod** writes a standalone package containing `assets/`
-  and `livery-maker.json`, with no `origin.txt`. Include the paint
-  configuration when colors, names or prices changed; uncheck it for a
-  texture-only livery.
+- **Paint** edits body, highlight, and wheel colors, pack name, price, and default pack for the selected paint only.
+- **Livery** imports a PNG decal, generates a blank livery template, saves the UV template, builds a test livery, or clears decoration.
+- **Export paint/livery mod** writes a standalone package with `assets/` and `livery-maker.json` (no `origin.txt`). Include paint configuration when colors, names, or prices changed; uncheck it for texture-only liveries.
 
-The preview selector offers painted + livery, car, texture, original artwork
-and UV views.
+The preview selector switches between painted + livery, car, texture, original artwork, and UV views.
 
-The **HUD** tab chooses the multiplier and boost meter artwork, and places the
-Multiplier, Boost meter and boost outlets on the car. Drag or use **G/R/S**,
-constrain with **X/Y/Z**, and press **Space** to snap to the body.
-**Ctrl+Space** follows the local curvature. **Ctrl+Z** undoes; **Ctrl+Shift+Z**
-resets the element. Linked booster movement keeps the selected outlets together,
-and snapping moves the linked group by the same offset. Imported custom cars use
-their donor's HUD artwork until a style is chosen.
+The **HUD** tab selects multiplier and boost meter artwork and positions the Multiplier, Boost meter, and boost outlets on the car. Imported custom cars inherit their donor's HUD artwork until a style is selected.
 
-Check the [editor guide](https://github.com/Aftonstjarna/RiffRacer-Customs/blob/rr-customs/main/LiveryMaker/README.md)
-for the full control list and the HUD preview limits.
+| Hotkey / Input | Action in HUD Tab |
+| --- | --- |
+| **Ctrl+Space** | Snap element while following local body curvature |
+| **Ctrl+Shift+Z** | Reset selected HUD/booster element |
+| **Ctrl+Z** | Undo last edit |
+| **G** / **R** / **S** | Grab (move), rotate, or scale (or drag directly) |
+| **Space** | Snap element to the car body |
+| **X** / **Y** / **Z** | Constrain transform to a single axis |
+
+Linked booster movement keeps selected outlets together, moving the linked group by the same snap offset.
+
+---
 
 ## Import a complete car
 
-**Import 3D model** accepts a static glTF 2.0 binary with an embedded buffer
-and embedded PNG textures, no skins or animations, and no required extensions.
-The file limit is 256 MiB.
+**Import 3D model** accepts a static glTF 2.0 binary (`.glb`) up to **256 MiB** with an embedded buffer, embedded PNG textures, no skins or animations, and no required extensions.
 
-Choose the car name, donor, export mode and detail level. **Add as a new car**
-leaves the stock car unchanged; **Replace donor car** keeps the donor's ID.
-Advanced options expose scale, orientation, fitting, collision and effect
-rebuilds, the neutral paint mask, shadow, and every part role.
+Choose the car name, donor, export mode (**Add as a new car** leaves the stock donor unchanged; **Replace donor car** keeps the donor's ID), and detail level. Advanced options expose scale, orientation, fitting, collision and effect rebuilds, neutral paint mask, shadow, and part roles.
 
-Roles are suggested from source materials before names: wheel and tire
-materials roll, chrome and metal wheel-arch trim stays on the body, and glass
-and window names keep priority. Wheels must cover all four corners when fitted.
-Review unusual roles in Advanced.
+Role assignment inspects source materials before part names: wheel and tire materials roll, chrome and metal wheel-arch trim remains on the body, and glass/window names keep priority. Fitted wheels must cover all four corners; review unusual parts in Advanced.
 
-**Import and edit** opens an unsaved working copy; importing does not prompt for
-a folder. Edit paint, HUD and attachments, then use **Export mod** to save the
-final folder. Include the source model's attribution and license when sharing
-the mod.
+**Import and edit** opens an unsaved working copy without prompting for an export folder. Adjust paint, HUD, and attachments, then run **Export mod** to write the package. Include the source model's attribution and license when distributing mods.
+
+---
 
 ## Templates and livery merging
 
-**Save car template…** stores the import recipe and appearance changes without
-the source path or GLB. **Apply appearance template…** reapplies paint, livery,
-unlocks, names, HUD and attachment changes to the same authored car.
-**Rebuild car from template** asks for the source GLB, verifies its SHA-256,
-lets you choose a new detail level, and reapplies the saved appearance.
-Templates are same-car-ID only.
+- **Save car template…** exports the import recipe and appearance tweaks without the source path or `.glb` binary.
+- **Apply appearance template…** reapplies paint, livery, unlocks, names, HUD, and attachment edits onto the same authored car ID.
+- **Rebuild car from template** prompts for the source `.glb`, verifies its SHA-256 hash, lets you pick a new detail level, and reapplies saved appearance edits.
+- **Merge livery mods** combines selected paints, decals, and names from two conflicting livery-only packages for the same car into one package (install only the merged package and disable the originals).
 
-Two livery-only mods for the same car normally conflict because each contains a
-full paint configuration. **Merge livery mods** combines their selected paints,
-decals and names into one package. Install only the merged package and disable
-the originals.
+---
 
 ## Install in ReRiff
 
-A complete car export contains `assets/`, `origin.txt` and
-`model-import.json`. A paint/livery export contains `assets/` and
-`livery-maker.json`, with no `origin.txt`.
+- Complete car exports contain `assets/`, `origin.txt`, and `model-import.json` (defaulting to **Add as a new car**, `overwrite=0`).
+- Paint/livery exports contain `assets/` and `livery-maker.json` with no `origin.txt` (stock-car editor exports default to `overwrite=1`).
 
-Loose `assets/` loading requires a ReRiff build with the development loader
-(the current development/beta line). For stable ReRiff 1.4.0, pack the loose
-tree into a named VFS pair from a ReRiff checkout:
+Loose `assets/` folders load directly in `1.4.1` and current development/beta builds. For ReRiff `1.4.0` or manual VFS packing, pack the loose tree from a ReRiff checkout:
 
 ```sh
 python scripts/package-loose-mod.py /path/to/assets my-mod.zip --name my-mod
 ```
 
-Copy the folder into the game's `mods` directory, use either `assets/` or a
-`vfs.dat`/`vfs.zip` pair in one folder, and fully restart the game. Disable old
-copies in `mods/.disabled/`; do not keep two packages claiming the same donor or
-authored car.
+Copy the mod folder into `mods/` (using either `assets/` or `vfs.dat`/`vfs.zip`, never both), move superseded copies into `mods/.disabled/`, avoid having two enabled packages claim the same donor or authored car, and restart the game completely. Keep the package `id` in `origin.txt` stable across updates.
 
-Complete-car imports default to **Add as a new car** (`overwrite=0`). Stock-car
-editor exports default to replacing the donor (`overwrite=1`). Keep the package
-ID stable across updates. See [How the mod loader works](Mod-loader) and
-[Mods and asset overrides](Mods) for load order, slot limits and fallback
-donors.
+---
 
 ## Troubleshooting
 
-- **The mod does not appear:** confirm ReRiff is installed, the folder is an
-  immediate child of `mods/`, and the game was fully restarted. Stable 1.4.0
-  needs a VFS pair, not loose `assets/`.
-- **HUD options are greyed out:** update Customs to 0.3.4 or newer and reopen
-  the working copy so the donor HUD fallback applies.
-- **Plain paints show UV-island patches, keep an old decal, or chrome spins with
-  the wheels:** the package predates the 0.3.4 fixes. Rebuild or re-export it.
-- **An old car stays visible after a rebuild:** replace the installed package,
-  disable the old folder, and restart.
-- **A custom car disappeared after disabling its mod:** declare a `[fallbacks]`
-  donor in `origin.txt` or re-enable the package.
+| Symptom | Resolution |
+| --- | --- |
+| Custom car vanished after disabling its mod | Re-enable the package or declare a `[fallbacks]` donor in `origin.txt` |
+| HUD options are greyed out | Update Customs to `0.3.4` or newer and reopen the working copy so donor HUD fallback applies |
+| Mod does not appear in-game | Confirm ReRiff is installed, the mod is an immediate child of `mods/`, and the game was fully restarted (`1.4.0` requires a VFS pair rather than loose `assets/`) |
+| Old car remains visible after rebuild | Replace the installed package, move the old folder to `mods/.disabled/`, and restart |
+| Plain paints show UV patches, old decals, or spinning chrome | Package predates `0.3.4` fixes; rebuild or re-export it in current Customs |
 
-Always test the final package in game. The editor validates structure, textures,
-configuration and reimport; it does not simulate driving, collision handling,
-decal shaders or HUD animation.
+---
+
+## Notes and quirks
+
+- Always test exported packages in the actual game: the editor validates structure, textures, configuration, and reimport, while driving, collision handling, decal shaders, and HUD animations require an in-game check.
+- Reference links: [Customs editor guide](https://github.com/Aftonstjarna/RiffRacer-Customs/blob/rr-customs/main/LiveryMaker/README.md) and [Customs release notes](https://github.com/Aftonstjarna/RiffRacer-Customs/releases).
+
+---
 
 ## See also
 
+- [Modding](Modding)
 - [How the mod loader works](Mod-loader)
 - [Mods and asset overrides](Mods)
-- [Customs editor guide](https://github.com/Aftonstjarna/RiffRacer-Customs/blob/rr-customs/main/LiveryMaker/README.md)
-- [Customs release notes](https://github.com/Aftonstjarna/RiffRacer-Customs/releases)
-- [Reproducible asset pipelines](Developer-Reproducible-assets) — the Astra-to-Customs history and the general body, clothing and hair template pattern
+- [Car geometry, liveries and paint research](Research-Car-Geometry-Liveries-and-Paint)

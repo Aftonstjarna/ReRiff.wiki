@@ -1,107 +1,87 @@
-> [Home](Home) · ReRiff additions
+> [Home](Home) · [ReRiff Features](Home#reriff-features) · Scrobbling
 
 # Last.fm, ListenBrainz and Libre.fm scrobbling
 
+ReRiff supports scrobbling Now Playing updates and completed listens independently to Last.fm, ListenBrainz, and Libre.fm from the launcher's **Scrobbling** tab. Credentials are encrypted locally with Windows DPAPI and pending plays are stored in per-provider offline queues.
+
+| At a Glance | Details |
+| --- | --- |
+| **Category** | Scrobbling |
+| **Applies To** | Stable `1.4.9` and Beta `1.5.0-beta.12` |
+| **Key Config / Tabs / Files** | `client.ini`, `lastfm-queue.json`, `listenbrainz-queue.json`, `librefm-queue.json` |
+| **Status** | Last.fm verified in Proton; ListenBrainz & Libre.fm automated checks pass (live testing pending) |
+
+**Contents:** [Provider overview](#provider-overview) · [Last.fm](#lastfm) · [ListenBrainz](#listenbrainz) · [Libre.fm](#librefm) · [Credential storage and queues](#credential-storage-and-queues) · [Notes and quirks](#notes-and-quirks) · [See also](#see-also)
+
+---
+
 ![Launcher Scrobbling tab with masked credentials and scrobbling controls](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/Launcher-scrobbling.png)
 
-Open the **Last.fm** tab and enter your application's **API key** and
-**Shared secret** (both fields are masked). If you need an application, click
-**Get API key** to open Last.fm registration. Click **Save settings**, then
-**Link account** and approve access in your browser. Keep the Last.fm tab open:
-linking finishes automatically. Enable scrobbling, save, and restart the game.
-ReRiff never asks for your Last.fm password.
+## Provider overview
 
-A completed race or the configured listening percentage qualifies a tagged song.
-Pauses and playback jumps do not count. Last.fm additionally requires a track
-longer than 30 seconds and listening for half its duration or four minutes,
-whichever is shorter. Tracks without usable artist/title metadata are skipped;
-ReRiff does not guess tags from filenames. Now Playing is sent when racing starts.
+| Provider | Auth Method | `client.ini` Section | Queue File (Max 500) | Verification Status |
+| --- | --- | --- | --- | --- |
+| **Last.fm** | API key + shared secret + browser approval | Last.fm settings | `lastfm-queue.json` | Account linking and race scrobble verified in tested Proton setup |
+| **Libre.fm** | Optional API key + browser approval (`https://libre.fm/2.0/`) | `[librefm]` | `librefm-queue.json` | Automated tests pass; live linking unverified (public endpoint returned HTTP 500 on November 18, 2026) |
+| **ListenBrainz** | User token (default 80% threshold) | `[listenbrainz]` | `listenbrainz-queue.json` | Automated tests pass; live account submission unverified |
 
-Temporary failures retry with backoff. Up to 500 pending scrobbles are stored in
-`lastfm-queue.json`, tied to the linked session. Disabling or disconnecting stops
-sending; reconnecting to a different session does not replay the old queue.
-`client.ini` contains application credentials and the linked account session:
-keep it private. The queue contains listening history, but no credentials.
+All three providers can run independently or simultaneously without blocking the game thread. Tracks of 30 seconds or shorter and tracks lacking usable artist/title metadata are skipped; ReRiff does not guess tags from filenames.
 
-Account linking and a race scrobble have been verified in the tested Proton
-setup. An abrupt game termination can lose a newly qualified track before it reaches the queue;
-a lost API acknowledgement can cause a retry of the same timestamp.
+Each provider supports its own listening percentage. A completed race or the configured percentage qualifies a song, provided actual playback reaches at least half the track duration or four minutes, whichever is shorter. Pauses, playback jumps, and skipped time do not count, and each play qualifies at most once. Now Playing updates are transient and sent when racing begins.
 
-**Link account** becomes **Reopen authorization** while waiting. Waiting times
-out after ten minutes, and temporary failures retry.
+---
 
-**Save settings** encrypts the key, secret and existing linked session
-in `client.ini` using user-scoped Windows DPAPI. Existing plaintext credentials
-remain readable for compatibility and are migrated when you save settings.
-Changing the application credentials clears the old link and disables scrobbling
-until you link again. The launcher never falls back to plaintext if protection
-fails. Install the matching client helper alongside the launcher; beta.9 cannot
-read protected credentials.
+## Last.fm
 
-Protection is tied to your Windows profile or Proton/Wine environment. Copying
-only the INI to another machine or prefix may require entering credentials and
-linking again. Keep that profile/prefix private: this does not protect against
-programs running as your user, and Proton is not guaranteed to provide Windows'
-security boundary. Existing backups containing plaintext are not rewritten.
+1. Open the **Last.fm** subtab and enter your application's masked **API key** and **Shared secret** (click **Get API key** to open Last.fm registration if needed).
+2. Click **Save settings**, then **Link account**, and approve access in your browser. ReRiff never asks for your Last.fm password.
+3. Keep the Last.fm tab open while linking finishes automatically (**Link account** changes to **Reopen authorization** while waiting; waiting times out after 10 minutes).
+4. Enable scrobbling, click **Save settings**, and restart the game.
+
+Changing the application credentials clears the existing account link and disables scrobbling until linked again.
+
+---
 
 ## ListenBrainz
 
-Riff Racer can submit Now Playing and completed listens to ListenBrainz
-independently of Last.fm. Either provider or both can be enabled.
+1. Open **Scrobbling → ListenBrainz** and click **Get user token**.
+2. Sign in to ListenBrainz and copy your user token from its settings page.
+3. Paste it into the masked **User token** field, check **Enable ListenBrainz scrobbling**, pick a listening percentage (default 80%), and click **Save settings**.
+4. Restart Riff Racer. No Last.fm API key or shared secret is required.
 
-1. Open **Scrobbling → ListenBrainz** and choose **Get user token**.
-2. Sign in to ListenBrainz and copy the user token from its settings page.
-3. Paste it into the masked **User token** field, check **Enable ListenBrainz
-   scrobbling**, choose the listening percentage, and click **Save settings**.
-4. Restart Riff Racer. No Last.fm application key or shared secret is required.
+Settings are stored in `[listenbrainz]` in `client.ini`: `enabled`, `user_token`, and `scrobble_percent`. Saving validates the token format rather than server-side validity. Uncheck the box to pause submissions, or uncheck and clear the token to remove the saved credential. Restart the game after changing the token or listening percentage.
 
-Save checks the token format, not its server-side validity. Disable the checkbox
-to stop submissions; disable it and clear the token to remove the saved
-credential. Restart after changing the token or listening percentage.
-
-Each provider has its own listening percentage, defaulting to 80%. A completed
-race can qualify earlier, but actual listening must reach half the track or four
-minutes, whichever is less. Pauses, seeks and skipped time do not count, and each
-play qualifies at most once. Tracks of 30 seconds or less and tracks without
-usable artist/title metadata are skipped.
-
-Settings live in `[listenbrainz]` in `client.ini`: `enabled`, `user_token` and
-`scrobble_percent`. The token is encrypted with user-scoped Windows DPAPI and is
-tied to the Windows profile or Proton prefix, not protection from programs
-running as the same user. `listenbrainz-queue.json` retains up to 500 pending
-listens, bound to a hash of the token; it contains listening history but no
-token. Another token cannot replay that queue. Temporary failures back off and
-retry. Invalid credentials stop submissions until corrected and the game
-restarted. Network work never runs on the game thread.
-
-Automated checks cover payloads, timestamps, independent configuration, playback
-thresholds, durable queues, account separation, rate limits and encrypted token
-handoff. Live account submission still needs verification.
+---
 
 ## Libre.fm
 
-Open **Scrobbling → Libre.fm**. If Libre.fm issued you an API key, paste it into
-the masked **API key** field and **Save settings** first. Choose **Link account**
-and approve ReRiff in your browser. Keep the subtab open; it checks for approval
-automatically. Enable scrobbling, choose the listening percentage, and **Save
-settings**. Restart the game after changing settings.
+1. Open **Scrobbling → Libre.fm**. If Libre.fm issued you an API key, paste it into the masked **API key** field and click **Save settings** first.
+2. Click **Link account** and approve ReRiff in your browser while keeping the subtab open for automatic polling.
+3. Enable scrobbling, choose the listening percentage, click **Save settings**, and restart the game.
 
-Libre.fm, Last.fm and ListenBrainz can run independently or together. The same
-race playback policy applies. The `[librefm]` section of `client.ini` stores
-`enabled`, `scrobble_percent`, `username`, an optional `api_key`, and a
-user-scoped DPAPI-protected `session_key`. Changing the API key clears the old
-link; link again before enabling scrobbling. Disconnect clears the local session
-and disables only Libre.fm.
+The `[librefm]` section in `client.ini` stores `enabled`, `scrobble_percent`, `username`, an optional `api_key`, and a DPAPI-protected `session_key`. Libre.fm uses the Last.fm-compatible HTTPS API at `https://libre.fm/2.0/` (`auth.getToken`, `auth.getSession`, `track.updateNowPlaying`, `track.scrobble`). Changing the API key clears the old link, while **Disconnect** clears only the local Libre.fm session and disables Libre.fm.
 
-`librefm-queue.json` persists pending listens with their original playback time.
-Temporary failures back off and retry. Invalid sessions stop submission without
-removing queued listens. Queues are scoped to the linked session; a newly linked
-session does not submit the previous session's pending history. Now Playing is
-transient and does not replace a completed scrobble.
+---
 
-Libre.fm uses the Last.fm-compatible HTTPS API at `https://libre.fm/2.0/`
-(`auth.getToken`, `auth.getSession`, `track.updateNowPlaying`,
-`track.scrobble`). Automated tests cover configuration, encrypted session
-storage, queue routing, timestamps, linking polling and layout. Live account
-linking still needs testing; the public authorization endpoint returned HTTP 500
-on November 18, 2026.
+## Credential storage and queues
+
+- **DPAPI encryption:** **Save settings** encrypts API keys, shared secrets, user tokens, and session keys in `client.ini` using user-scoped Windows DPAPI. Plaintext credentials from older versions remain readable for compatibility and migrate on save. The launcher never falls back to plaintext if protection fails.
+- **Client compatibility:** Install the matching client helper alongside the launcher; `beta.9` cannot read protected credentials.
+- **Profile and prefix scope:** DPAPI protection is bound to your Windows user profile or Proton/Wine prefix, so copying `client.ini` alone to another machine or prefix can require re-entering credentials and re-linking. Keep your Windows profile or Proton prefix private: DPAPI does not isolate credentials from other programs running as your user, and Proton does not guarantee a Windows security boundary. Existing backup files containing plaintext are not rewritten.
+- **Offline queues:** Each provider retains up to **500 pending listens** in its JSON queue (`lastfm-queue.json`, `listenbrainz-queue.json`, `librefm-queue.json`) with original playback timestamps. Queues contain listening history with no credentials and are scoped to the linked session or token hash; reconnecting a different account or token will not replay an older account's queue. Temporary errors retry with backoff, while invalid credentials halt submissions without discarding queued listens until fixed and restarted.
+
+---
+
+## Notes and quirks
+
+- An abrupt game termination can lose a newly qualified listen before it reaches the queue, and a dropped API acknowledgement can cause a retry with the same timestamp.
+- Automated checks cover payloads, timestamps, independent configuration, playback thresholds, durable queues, account separation, rate limits, linking polling, layout, and encrypted token handoff; live account testing remains pending for ListenBrainz and Libre.fm.
+
+---
+
+## See also
+
+- [Launcher and in-game settings](Launcher-and-in-game-settings)
+- [ReRiff additions](ReRiff-additions)
+- [Security](Security)
+- [Troubleshooting](Troubleshooting)

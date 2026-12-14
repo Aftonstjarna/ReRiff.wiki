@@ -1,78 +1,30 @@
-> [Home](Home) · Setup and help
+> [Home](Home) · [Setup, Servers, and Releases](Home#setup-servers-and-releases) · Servers and singleplayer
 
-# Server settings
+# Servers and singleplayer
+
+How ReRiff selects between primary, secondary, and built-in singleplayer databases, deploys the optional LAN server, and structures configuration files.
+
+| At a Glance | Details |
+| --- | --- |
+| **Category** | Setup, Servers, and Releases |
+| **Applies To** | ReRiff `1.4.9` (stable) and `1.5.0-beta.12` (beta client) |
+| **Key Files / Config** | `server.ini`, `client.ini`, `singleplayer.ini`, `localserver/server.ini`, `singleplayer/` |
+| **Status** | Current client networking and storage model |
+
+**Contents:** [Primary, secondary, and singleplayer modes](#primary-secondary-and-singleplayer-modes) · [Quick deploy a local or LAN server](#quick-deploy-a-local-or-lan-server) · [Configuration files](#configuration-files) · [LAN service and progression isolation](#lan-service-and-progression-isolation) · [In-game server address editing](#in-game-server-address-editing) · [See also](#see-also)
+
+---
+
+## Primary, secondary, and singleplayer modes
 
 The launcher edits `server.ini` beside `Game.exe`:
 
-- **Primary server:** preferred shared server address, including its port.
-  The public ReRiff service is `https://official-na-east.reriff.online`.
-- **Secondary server:** optional fallback, such as another shared server or
-  the launcher-managed server at `http://127.0.0.1:5144` on this PC.
-- **Primary server only:** skips the secondary server; singleplayer remains available.
-- **Force singleplayer:** skips server connections and selects local play while
-  retaining both saved server addresses. When unchecked, the game tries Primary,
-  then Secondary, and automatically uses singleplayer if neither is configured
-  or available. The preference applies on the next game start.
+- **Primary server:** preferred shared server address including port (the public ReRiff service is `https://official-na-east.reriff.online`).
+- **Secondary server:** optional fallback such as another shared server or the launcher-managed server at `http://127.0.0.1:5144`.
+- **Primary server only:** skips the secondary server while keeping singleplayer fallback available.
+- **Force singleplayer:** skips server probes and runs locally while retaining saved server addresses.
 
-Shared graphics, language, launcher and logging preferences live in `client.ini`.
-Singleplayer progression and balance live in `singleplayer.ini`. The optional
-LAN service uses `localserver/server.ini`. Existing combined configurations
-migrate automatically; see [configuration files](#configuration-files).
-
-### Quick deploy a local or LAN server
-
-1. Click **Install local server** in the launcher. It downloads and verifies the
-   optional server and its dependencies.
-2. Click **Start local server**. The button becomes **Stop local server**.
-
-No separate Python installation or container engine is needed. Windows uses a
-private Python runtime and bundled Flask dependencies; Linux/Proton uses a
-self-contained server AppImage. The server is downloaded on demand rather than
-included in the client installer.
-
-On the host PC, enter `http://127.0.0.1:5144` in **Secondary server**, leave
-**Force singleplayer** and **Primary server only** unchecked, and save. Primary is
-tried first. To use only your local server, leave Primary empty.
-
-**LAN access:** other PCs can use `http://<host-LAN-IP>:5144` in
-Primary or Secondary. Start reports the detected LAN address in the launcher.
-Allow inbound TCP port **5144** on the host's private-network firewall. All
-clients use the same saved data. The host's launcher controls and admin page
-remain localhost-only.
-
-**Upgrading an existing local server:** stop it, click **Update local server**,
-then **Start local server**. This downloads the server matching your client
-release and preserves its configuration, scores and ghosts. Client updates
-alone do not replace the optional server application.
-
-An installed server starts with **Play** when its exact localhost address is
-configured and networking is enabled. A server started by that launch stops
-when the game closes; one already running is left running. Start it manually
-to keep it available to other players. Stop preserves data. An unrelated
-service on its port is never adopted or stopped.
-
-Configuration lives in `localserver/native/config.json`, saved data in
-`localserver/data`, and optional logs in `logs/ReRiff-localserver.log`.
-Back up the data folder to preserve server progress. The admin page is
-`http://127.0.0.1:5144/admin` on the host PC.
-
-Stable installs retain original game files in `.bak/originals/` and the two
-most recent backups per configuration file in `.bak/configs/`. Replaced ReRiff
-binaries and font packs are not retained after a successful update.
-
-Backing out of Servers or Graphics with unsaved changes prompts you to apply
-or discard them. Press Back inside the prompt to keep editing.
-
-The Servers menu offers **Save settings**, **Reload saved settings**, then
-**Return without saving**, **Save and return**, **Save and restart**, and
-**Save and exit**. The last two save your preferences before restarting or closing
-the game. The main menu shows the client version. Startup notifications show the
-selected server or singleplayer and announce successful unattended updates.
-
-Both addresses blank selects singleplayer. The game probes each configured server's
-`/classes/Version` endpoint in order. If neither responds, it starts singleplayer
-inside the game process. Use **Settings → Servers → Singleplayer** to select
-local play directly.
+When **Force singleplayer** is unchecked, the game probes `/classes/Version` on Primary, then Secondary, and enters built-in singleplayer if neither responds or both are blank. URL credentials, query strings, and fragments are rejected. Selection stays fixed for the session (failed writes are never replayed to another database), and singleplayer, primary, and secondary databases remain separate without automatic score sync.
 
 ```ini
 [server]
@@ -84,59 +36,40 @@ external_only = false
 networking_enabled = true
 ```
 
-Set `networking_enabled = false` to force singleplayer without probing either
-server. Saved addresses remain intact. Save settings, then restart the game to
-apply a selection. The optional startup notification displays Singleplayer or
-the chosen server.
+Singleplayer stores scores, profiles, track metadata, and ghosts in `singleplayer/`. On first singleplayer launch, existing `localserver/server/data/classes` and `files` are copied into `singleplayer/` without altering the old data (stop the old backend first for a clean snapshot). See [Docker server](Server-administration#docker-server) for shared hosting.
 
-Selection stays fixed for the game session. Failed writes are never replayed to
-another database. Singleplayer, primary and secondary databases remain separate;
-remote scores are not automatically synchronized into singleplayer. Missing or
-invalid configuration selects singleplayer. URL credentials, query strings and
-fragments are not accepted.
+---
 
-Singleplayer keeps scores, profiles, track metadata and ghost files in the game's
-`singleplayer/` folder. On first use, existing `localserver/server/data/classes` and `files` are copied
-into singleplayer without moving or modifying the old data. Stop the old backend
-before this first import to get a consistent snapshot. Existing server addresses
-are preserved; choose Singleplayer to replace a previously configured localhost
-backend. See the [dedicated server instructions](https://github.com/Aftonstjarna/ReRiff/wiki/Server-administration#docker-server) for shared hosting.
+## Quick deploy a local or LAN server
 
-## Optional isolated progression in 1.4.0
+1. Click **Install local server** in the launcher to download and verify the optional server (Windows uses a private Python runtime + Flask; Linux/Proton uses a self-contained AppImage—neither needs host Python or Docker).
+2. Click **Start local server** (the button changes to **Stop local server**).
+3. On the host PC, set **Secondary server** to `http://127.0.0.1:5144`, leave **Force singleplayer** and **Primary server only** unchecked, and save. Leave Primary blank to use only your local server.
 
-Singleplayer prestige and multiplayer progression are opt-in. Multiplayer servers
-must enable `RERIFF_PROGRESSION_MODE=trusted` and clients need matching support.
-Accounts are created automatically and progression saves are isolated by server
-and account UUID. Original saves are preserved; importing one into an empty
-server account requires an explicit action. Back up account credentials and
-checkpoint banks together. This trusts client reports and is not anticheat.
-Automatic verified Steam account reuse across installations is not implemented.
-See the [progression guide](Progression-and-balance).
+For **LAN access**, other PCs enter `http://<host-LAN-IP>:5144` (shown by the launcher on start) and the host opens inbound TCP port **5144** on its private-network firewall. Launcher controls and `http://127.0.0.1:5144/admin` remain localhost-only on the host PC.
 
+To **upgrade** an existing local server, stop it, click **Update local server**, and click **Start local server** again (client updates alone do not replace the optional local server). If an installed local server is configured at `http://127.0.0.1:5144` with networking enabled, clicking **Play** starts it automatically and stops it when the game exits; starting it manually leaves it running after exit. An unrelated service already using port `5144` is never adopted or stopped.
+
+Local server configuration is stored in `localserver/server.ini` (or legacy `localserver/native/config.json`), data in `localserver/data`, and optional logs in `logs/ReRiff-localserver.log`.
+
+---
 
 ## Configuration files
 
 | File | Purpose |
 | --- | --- |
-| `server.ini` | Dedicated/public server connections, fallback and networking mode. |
-| `client.ini` | Graphics, languages, launcher preferences and diagnostics. |
-| `singleplayer.ini` | Isolated Singleplayer progression and balance. |
-| `localserver/server.ini` | Launcher-managed LAN service port and data directory. |
+| `client.ini` | Graphics, languages, launcher preferences, and diagnostics |
+| `localserver/server.ini` | Launcher-managed LAN service port and data directory |
+| `server.ini` | Dedicated/public server connections, fallback, and networking mode |
+| `singleplayer.ini` | Isolated Singleplayer progression and balance |
 
-The game migrates the former combined `server.ini` automatically. Explicit
-values already in the new files win. Unknown sections remain in the original
-file. Exact pre-migration configurations are kept under `.bak/configs`, with at
-most two snapshots per filename. Legacy values remain readable until migration
-finishes. Existing saves, race records, font files and server data stay in place.
-The LAN helper also accepts its old `native/config.json`; an explicit LAN INI
-wins and a new installation writes the INI.
+ReRiff migrates older combined `server.ini` layouts automatically: explicit values already present in split files win, unknown sections stay in `server.ini`, and up to two pre-migration snapshots per filename are saved in `.bak/configs/` (original game files stay in `.bak/originals/`). Restart the game after editing client/game INIs, and restart the local server after editing `localserver/server.ini`. Client INIs never override a multiplayer server's balance.
 
-Restart the game after editing its settings. Restart the local server after
-editing its service INI. The client INI never overrides a multiplayer server's
-balance. Multiplayer progression and enforced balance remain separate server
-integration work.
+---
 
-## LAN service
+## LAN service and progression isolation
+
+`localserver/server.ini` configures the local/LAN server independently of `server.ini` and Singleplayer's economy:
 
 ```ini
 [server]
@@ -144,19 +77,25 @@ port = 5144
 data_dir = data
 ```
 
-The port must be 1024–65535. `data_dir` is `data`, or `podman/data` for a
-retained legacy installation. Service configuration is independent of connection
-fields in the game root's `server.ini` and of Singleplayer's economy.
+Valid ports are `1024–65535`; `data_dir` is `data` (or `podman/data` for retained legacy setups).
+
+Singleplayer prestige and multiplayer progression (`1.4.0`+) are opt-in. Multiplayer servers must set `RERIFF_PROGRESSION_MODE=trusted` with matching client support; accounts are created automatically and progression saves are isolated per server and account UUID. Importing an original save into an empty server account requires an explicit action (automatic verified Steam account reuse across installs is not implemented, and server progression trusts client reports rather than enforcing anticheat). See [Progression and balance](Progression-and-balance).
+
+---
 
 ## In-game server address editing
 
-In **Settings → Servers**, select Primary Server or Secondary Server to edit its
-address. Typing, arrow keys, Home/End, Shift selection, Ctrl+A and Ctrl+V work
-in the editor. Ctrl+Z undoes an edit; Ctrl+Y or Ctrl+Shift+Z redoes it.
-Consecutive typing is grouped, and each newly opened field starts a separate
-history.
+In **Settings → Servers**, select **Primary Server** or **Secondary Server** to edit its address directly (no on-screen keyboard is provided):
 
-Enter accepts the pending edit; Esc cancels it. Use the Servers save actions to
-persist accepted changes. HTTP/HTTPS addresses with a host are accepted; an
-empty address clears that endpoint. Leaving without saving preserves the
-previously saved settings. There is no on-screen keyboard.
+- Supports typing, arrow keys, `Home`/`End`, `Shift` selection, `Ctrl+A`, `Ctrl+V`, `Ctrl+Z` (undo), and `Ctrl+Y` / `Ctrl+Shift+Z` (redo).
+- `Enter` accepts the pending edit; `Esc` cancels it. HTTP and HTTPS URLs with a host are accepted; an empty string clears the endpoint.
+- The Servers menu provides **Save settings**, **Reload saved settings**, **Return without saving**, **Save and return**, **Save and restart**, and **Save and exit**. Backing out with unsaved changes prompts to apply or discard.
+
+---
+
+## See also
+
+- [Server administration](Server-administration)
+- [Server security](Security)
+- [Progression and balance](Progression-and-balance)
+- [Installation](Installation)

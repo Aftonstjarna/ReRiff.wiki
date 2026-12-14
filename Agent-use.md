@@ -1,44 +1,53 @@
-> [Developer guides](Developers) · Workflow and release
+> [Home](Home) · [Development and Decomp](Home#development-and-decomp) · Agent Use
 
-# Agent use
+# Agent use and provenance
 
-ReRiff is built and maintained with AI coding agents. This page records the
-harnesses and models that have made material contributions, so the provenance is
-not lost when a session ends. It is not a runtime dependency list: the shipped
-client and server do not call these services.
+Transparent ledger of AI coding harnesses and models that have made material contributions to ReRiff, sister repositories, and reverse-engineering research. This is provenance documentation, not a runtime dependency list; shipped client and server builds never call external AI services.
 
-## Coding harnesses
+| At a Glance | Details |
+| --- | --- |
+| **Category** | [Development and Decomp](Home#development-and-decomp) |
+| **Applies To** | `ReRiff`, `RiffRacer-Customs`, `RiffRacerDecomp`, `ReRiff-DAT`, and wiki research |
+| **Verification Policy** | Maintainer reviews, builds, and playtests agent output before release |
+| **Status** | Current provenance log |
 
-| Harness | Model | Role | Recorded use |
+**Contents:** [Recorded coding harnesses](#recorded-coding-harnesses) · [Recording scope and conventions](#recording-scope-and-conventions) · [Related provenance](#related-provenance) · [See also](#see-also)
+
+---
+
+## Recorded coding harnesses
+
+| Harness | Model | Role | Recorded Use |
 | --- | --- | --- | --- |
-| OpenAI Codex | `gpt-6-astra` (Astra) | Protocol reviewer and initial project work | Initial project work; the repository description records Astra and Sol |
-| OpenAI Codex | `gpt-6.1-sol` (Sol) | Implementation agent and initial project work | Initial project work; the repository description records Astra and Sol |
-| OpenAI Codex | `gpt-6.1-terra` | Build, packaging, installer and release lane | Codex agent-lane configuration |
-| OpenAI Codex | `gpt-6-luna` | Log, grep and build-output triage lane | Codex agent-lane configuration |
-| OpenCode | `deepseek/deepseek-flash` (DeepSeek V4.1 Flash) | Primary implementation, review and release work | 2026-11-19 to 2026-11-30 |
-| OpenCode | `opencode/deepseek-v4.1-flash-free` | Earlier implementation and review | 2026-11-14 to 2026-11-20 |
-| OpenCode | `google/gemini-4-neon` | Research, audits and subagent lanes | Starting 2026-11-30 |
-| OpenCode + Ollama | `ollama/qwen3-coder:30b` | Local coding session | 2026-11-14 |
-| OpenCode + Ollama | `ollama/huihui_ai/qwen2.5-coder-abliterate:14b-16k` | Local coding session | 2026-11-14 |
+| OpenAI Codex | `gpt-6-astra` (Astra) | Protocol review and early implementation | Initial project work |
+| OpenAI Codex | `gpt-6.1-sol` (Sol) | Implementation agent and early architecture | Initial project work |
+| OpenAI Codex | `gpt-6.1-terra` | Build, packaging, installer, and release workflows | Scoped agent lane |
+| OpenAI Codex | `gpt-6-luna` | Log triage, search, and build diagnostics | Scoped agent lane |
+| OpenCode | `deepseek/deepseek-flash` (DeepSeek V4.1 Flash) | Primary implementation, code review, and releases | `2026-11-19` to `2026-11-30` |
+| OpenCode | `opencode/deepseek-v4.1-flash-free` | Earlier implementation and code review | `2026-11-14` to `2026-11-20` |
+| OpenCode | `google/gemini-4-neon` | Reverse-engineering research, audits, and subagents | Starting `2026-11-30` |
+| OpenCode + Ollama | `ollama/qwen3-coder:30b` | Local coding session | `2026-11-14` |
+| OpenCode + Ollama | `ollama/huihui_ai/qwen2.5-coder-abliterate:14b-16k` | Local coding session | `2026-11-14` |
 
-Ollama is the local runtime for those two models; the coding harness was
-OpenCode. Codex was the initial coding harness; OpenCode is the current one.
-The Codex models were used through Codex and its scoped agent lanes, not through
-OpenCode.
+---
 
-## Scope
+## Recording scope and conventions
 
-- Dates are the recorded range of material use, not a complete session ledger.
-- Transient connection tests and models used outside ReRiff are not listed.
-- Add a row when a new harness or model makes a material contribution: harness,
-  exact model ID, role and month.
-- The maintainer reviews and playtests agent output. A model name here does not
-  claim that its output passed release validation.
+- Recorded ranges track material contributions across development sessions, excluding transient connection checks or unrelated projects.
+- Add a row with harness, exact model ID, role, and date when a new coding model makes a substantial contribution.
+- Listing a model does not constitute a validation claim; release readiness is established solely by automated tests and maintainer playtesting.
+
+---
 
 ## Related provenance
 
-The repository description records that ReRiff was **"Made with Astra and Sol
-initially, now DeepSeek"**. That matches the Codex lanes above and the current
-DeepSeek/OpenCode work. The upstream server tutorial credits **ox-alpha** (an AI
-assistant) for that earlier upstream work; it is not a recorded ReRiff coding
-harness.
+- Early ReRiff client/protocol architecture was built with **Astra** and **Sol** before transitioning to **DeepSeek** under OpenCode and **Gemini** research/subagent tooling.
+- Upstream server history documented in [Multiplayer, singleplayer, and upstream](Research-Multiplayer-Singleplayer-and-Upstream) additionally credits **ox-alpha** for initial upstream backend reconstruction work.
+
+---
+
+## See also
+
+- [Contributor guide](Developers)
+- [Project memory](Project-memory)
+- [Original-game decompilation](Developer-Decomp)

@@ -1,19 +1,27 @@
-> [Home](Home) · Modding
+> [Home](Home) · [Modding and Custom Cars](Home#modding-and-custom-cars) · Mods & Overrides
 
 # Additional VFS archives
 
-For discovery rules, load order, limits and diagnostics, see
-[How the mod loader works](Mod-loader). To author custom cars, paint, liveries
-and HUD placement, see the [Riff Racer Customs tutorial](Customs-tutorial).
+ReRiff discovers named mod subfolders inside `mods/` and mounts their native VFS archives at runtime without modifying the stock `vfs.dat` and `vfs.zip` beside `Game.exe`. For full discovery rules and limits, see [How the mod loader works](Mod-loader); to author cars and liveries, see the [Riff Racer Customs tutorial](Customs-tutorial).
+
+| At a Glance | Details |
+| --- | --- |
+| **Category** | Modding & Overrides |
+| **Applies To** | Stable `1.4.9` and Beta `1.5.0-beta.12` (Launcher **Mods** tab in Beta) |
+| **Key Config / Tabs / Files** | `mods/<mod-name>/vfs.dat`, `mods/<mod-name>/vfs.zip`, `.reriff-vfs` |
+| **Status** | Shipped (`1.4.x`+ named folders; beta launcher **Mods** tab) |
+
+**Contents:** [Folder layout and bundled packs](#folder-layout-and-bundled-packs) · [Discovery and slot assignment](#discovery-and-slot-assignment) · [Replacing original assets](#replacing-original-assets) · [Notes and quirks](#notes-and-quirks) · [See also](#see-also)
+
+---
+
+## Folder layout and bundled packs
 
 ![Launcher Mods tab listing mod folders with enable checkboxes](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/Launcher-mods.png)
 
-The beta launcher's **Mods** tab lists the mod folders with an enable checkbox
-for each; **Delete** removes the selected mod. Changes apply on the next game
-start.
+The beta launcher's **Mods** tab lists discovered mod folders with an enable checkbox for each; **Delete** removes the selected mod. Changes apply on the next game start.
 
-Keep the original `vfs.dat` and `vfs.zip` beside `Game.exe`. In ReRiff 1.4.x, each mod can have its own immediate subfolder of `mods/`
-with an unnumbered archive pair:
+Keep the original `vfs.dat` and `vfs.zip` beside `Game.exe`. Each mod goes in its own immediate subfolder under `mods/`:
 
 ```text
 Riff Racer/
@@ -43,74 +51,58 @@ Riff Racer/
         latin96.rrcf
 ```
 
-Bundled ReRiff artwork installs in `mods/reriff-assets/`. Updates reuse that
-folder and migrate hash-verified older numbered artwork pairs. The stock
-`vfs.dat` and `vfs.zip` remain untouched.
+| Bundled Folder | Contents | Installer Behavior |
+| --- | --- | --- |
+| `mods/noto-cjk-font/` | Noto CJK font archive, metrics, license, and ownership record | Installed independently; disabling keeps files on disk |
+| `mods/noto-latin-font/` | Noto Latin/European font archive, metrics, license, and ownership record | Installed independently; updating leaves CJK unchanged |
+| `mods/reriff-assets/` | Bundled ReRiff artwork | Updates reuse this folder and migrate hash-verified older numbered artwork pairs |
 
-In 1.4.x: if the entire `mods/` folder was removed,
-setup recreates it and reinstalls the font packs selected by the existing
-checkboxes. Stale named-font records for unselected packs are cleared; bundled
-artwork is restored. Partial or modified installations still require integrity
-checks and are not silently overwritten.
+If the entire `mods/` directory is removed, setup recreates it and reinstalls any font packs selected by existing checkboxes, clears stale records for unselected packs, and restores bundled artwork. Partial or modified installations still undergo integrity checks and are not overwritten without confirmation. The installer also splits older shared font archives after verifying ownership hashes, preserving and reporting modified or conflicting files instead of overwriting them.
 
-CJK and Latin install independently. Each has its own textures, metrics, license
-and ownership record. Disabling a language retains its files. Updating a font
-pack leaves the other pack's archive unchanged. The installer splits older
-shared font archives after verifying their ownership hashes; changed or
-conflicting files are retained and reported instead of overwritten.
+---
 
-ReRiff discovers immediate mod folders in ordinal name order and assigns unused
-native volume IDs at runtime. No numbering or rewriting the archive contents is
-needed. Resource paths inside each archive remain the game's original lookup
-paths. The game's original index parsing, ZIP opening, checksums and resource
-lookup handle the archives.
+## Discovery and slot assignment
 
-Each folder must contain exactly one `vfs.dat`/`vfs.zip` pair. Linked folders and
-files are skipped. Deeper nested mod folders are not discovered. The original
-engine supports IDs 1–31 for extra volumes; existing numbered volumes reserve
-their IDs before named folders are assigned the remaining slots. When there are
-more than 31 eligible named folders, none of those folders are loaded. If the
-remaining slots run out, later folders are skipped and logged.
+ReRiff discovers immediate mod subfolders in ordinal name order and assigns unused native volume IDs (`1`–`31`) at runtime without renumbering or rewriting archive contents. Resource paths inside each archive remain the game's original lookup paths, handled by the game's index parser, ZIP reader, checksums, and resource lookup.
 
-Legacy numbered pairs in `mods/` are still supported. The `.reriff-vfs` marker
-records that numbered component files have moved there, so keep it when using
-that older layout. Stock archives stay at the game root.
+- Each folder must contain a `vfs.dat` and `vfs.zip` pair (or an `assets/` folder in supported builds).
+- Linked folders, linked files, and deeper nested folders are skipped.
+- Existing numbered volumes reserve their IDs before named folders receive remaining slots.
+- When more than 31 eligible named folders exist, none of those named folders load; if remaining free slots run out mid-scan, later folders are skipped and logged.
+- Legacy numbered pairs in `mods/` remain supported; keep the `.reriff-vfs` marker when using that older layout.
 
-This support is not in beta.10 or earlier. Older loaders will not discover these
-folders; retain the migration backup when reverting. Native mount tests do not
-replace a live rendering check in the game.
+Native evidence and test scope are documented in [Mods VFS and loose cache research](Research-Mods-VFS-and-Loose-Cache).
 
-Native evidence and test scope: [mods VFS research](Research-MODS-VFS-DIRECTORY).
+---
 
 ## Replacing original assets
 
-Named mods already override duplicate stock resource paths in beta.11 and
-beta.12. Put a valid native index/archive pair in `mods/<your-mod>/vfs.dat` and
-`vfs.zip`, containing the original resource path. No extra override flag or
-manifest is needed. For example, ALF livery 1 uses
-`graphics/vehicles/decals/alf_01/batchtextures.brres` in the native lookup.
-Use the existing archive writer's lowercase resource names; its native index
-must agree with the ZIP. An archive pair is required, not just loose textures.
+Named mods override duplicate stock resource paths (`beta.11` and later, including `1.4.9`). Place a valid `vfs.dat` and `vfs.zip` pair in `mods/<your-mod>/` containing the target original resource path; no extra override flag or manifest is required.
 
-The original secondary loader inserts archives by descending volume ID, and
-lookup returns the first match. Named folders receive increasing free IDs in
-ordinal folder-name order, so the **later folder wins** when named mods contain
-the same path. Numbered archives retain their native ID priority; a higher-ID
-legacy archive can beat a named mod. Paths absent from higher-priority archives
-fall back to lower-priority archives, including stock volume 0.
+For example, ALF livery 1 uses `graphics/vehicles/decals/alf_01/batchtextures.brres`. Use the archive writer's lowercase resource names and make sure the native index matches the ZIP contents (an archive pair is required rather than loose textures alone unless using the loose `assets/` format).
 
-Fully restart after adding, changing or removing an asset mod. Already loaded
-textures are not hot-reloaded. Stock archives remain untouched. Native read
-regressions verify the actual original ALF resource is replaced and original
-bytes remain available without the test mods; garage/race rendering and decal
-shader semantics still require visual validation.
+The secondary loader inserts archives in descending volume-ID order and returns the first matching path:
 
-Development fix: discovery now refreshes the file-manager pointer at scan time,
-so hooks installed before manager creation reserve already mounted IDs correctly.
-This startup timing fix is included in 1.4.0.
+- Named folders receive increasing free IDs in ordinal folder-name order, so the **later folder wins** when two named mods supply the same path.
+- Numbered archives retain their native ID priority, so a higher-ID legacy archive can override a named mod.
+- Missing paths fall back to lower-priority volumes, down to stock volume `0`.
 
-See [override validation](Research-MODS-VFS-OVERRIDES) for evidence and
-reproduction instructions. Earlier research described the secondary loader as
-appending records; that description was incorrect.
+Fully restart the game after adding, changing, or removing any asset mod; already-loaded textures do not hot-reload.
 
-Automatic archive consolidation near the volume limit remains a development feature; stable 1.4.x does not merge mods to avoid that limit.
+---
+
+## Notes and quirks
+
+- Named-folder support is absent in `beta.10` and earlier; keep migration backups if reverting to older builds.
+- Native mount and read regressions verify bytes against original ALF assets, though garage/race rendering and decal shader semantics still require visual testing in-game.
+- Discovery refreshes the file-manager pointer at scan time (shipped in `1.4.0`), reserving already-mounted volume IDs accurately.
+- Automatic archive consolidation near the 31-volume limit remains a development feature; stable `1.4.x` does not merge mods automatically.
+
+---
+
+## See also
+
+- [Modding](Modding)
+- [How the mod loader works](Mod-loader)
+- [Language fonts](Language-fonts)
+- [Mods VFS and loose cache research](Research-Mods-VFS-and-Loose-Cache)

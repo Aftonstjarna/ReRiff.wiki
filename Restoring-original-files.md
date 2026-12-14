@@ -1,43 +1,67 @@
-> [Home](Home) · Setup and help
+> [Home](Home) · [Setup, Servers, and Releases](Home#setup-servers-and-releases) · Restoring original files
 
 # Uninstall ReRiff or restore original DLLs
 
-## Launcher uninstall (1.4.0 and later)
+Instructions for cleanly removing ReRiff through the launcher or restoring verified original game DLLs using an installer.
 
-Close the game, open **Diagnostics → Uninstall ReRiff**, and confirm. Afterwards,
-remove ReRiff's command from Steam launch options to launch the original game.
+| At a Glance | Details |
+| --- | --- |
+| **Category** | Setup, Servers, and Releases |
+| **Applies To** | ReRiff `1.4.0`+ (launcher uninstall) and all releases (`--restore`) |
+| **Key Files / Config** | `localserver/uninstall-state.json`, `.bak/originals/`, `.bak/uninstall-*` |
+| **Status** | Current rollback and uninstall procedure |
 
-The uninstaller restores the two game DLLs from verified original backups and
-removes recorded ReRiff helpers and owned font/artwork mods. It keeps localserver
-data, Singleplayer saves, INI settings, logs, unrelated mods and recovery backups.
-Removed files are retained under `.bak/uninstall-*`; unrecorded files are left alone.
+**Contents:** [Launcher uninstall](#launcher-uninstall) · [Restore original DLLs from an installer](#restore-original-dlls-from-an-installer) · [See also](#see-also)
 
-Modified owned files or missing/invalid original backups stop removal. Do not
-delete ownership records to bypass this protection. An older installation without
-`localserver/uninstall-state.json` needs the current installer run first.
-Uninstall does not remove Proton/.NET, remote server accounts or Steam launch options.
+---
 
-## Restore DLLs only from an installer
+## Launcher uninstall
 
-This restores the original DLLs; it is not the full launcher uninstall.
+Available in ReRiff `1.4.0` and later:
 
-Use a current installer and its verified backups with `--restore --game-dir '...'` to
-restore original DLLs while retaining the server, settings, and saved data.
-Keep the recorded backup folder. Original game runtime dependencies still apply.
+1. Close the game.
+2. In the launcher, open **Diagnostics → Uninstall ReRiff** and confirm.
+3. Remove ReRiff's command from Steam launch options to launch the unmodified game directly.
 
-On Linux/Proton:
+| Action / Asset | Result During Launcher Uninstall |
+| --- | --- |
+| Modified game DLLs | Restored from verified original backups |
+| Recorded ReRiff helpers & owned font/artwork mods | Removed (retained under `.bak/uninstall-*`) |
+| `localserver` data, Singleplayer saves, INI settings, logs, unrelated mods, recovery backups | Preserved untouched |
+| Proton / `.NET`, remote server accounts, Steam launch options | Left unchanged |
+
+If owned files were modified externally or verified original backups are missing or invalid, uninstall stops to protect data. Do not delete ownership records to bypass this check. Older installations lacking `localserver/uninstall-state.json` require running a current installer once before using launcher uninstall.
+
+---
+
+## Restore original DLLs from an installer
+
+Running `--restore` restores the original game DLLs without performing a full launcher uninstall, keeping server data, settings, and saves intact. Keep the recorded backup folder and ensure original game runtime dependencies remain in place.
+
+**Linux/Proton:**
 
 ```sh
 sh ReRiff-<version>-linux.run --restore --game-dir '/path/to/Riff Racer'
 ```
 
-On Windows:
+**Windows:**
 
 ```text
 ReRiff-Setup.exe --restore --game-dir "C:\path\to\Riff Racer"
 ```
 
-`--dry-run` validates a manual
-installation without writing files; `--backup-dir` selects an explicit backup
-location. By default, verified originals from the previously recorded backup
-directory are copied into the game's `.bak` folder; the previous copies are kept.
+| Flag | Purpose |
+| --- | --- |
+| `--backup-dir` | Select an explicit backup directory |
+| `--dry-run` | Validate a manual restoration without writing files |
+| `--restore --game-dir '...'` | Restore verified original DLLs into the target game folder |
+
+By default, verified originals from the previously recorded backup directory are copied into the game's `.bak` folder while existing copies are retained.
+
+---
+
+## See also
+
+- [Installation](Installation)
+- [Steam launch options](Steam-launch-options)
+- [Troubleshooting](Troubleshooting)

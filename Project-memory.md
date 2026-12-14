@@ -1,88 +1,76 @@
-> [Home](Home) · Project memory
+> [Home](Home) · [Development and Decomp](Home#development-and-decomp) · Project Memory
 
 # Project memory
 
-This wiki is the durable brain for ReRiff and its sister projects. Long-term
-context that would otherwise be lost between sessions lives here (or on the
-linked pages). Session-only state stays in the code repository's
-`STATUS-handoff.md` (live objective, decisions, QA and next move) and
-`MODLOG.md` (completed-work log), which are intentionally not duplicated here.
+Durable cross-session state for ReRiff and its sister repositories: repository layout, active release/container channels, branch conventions, and architectural decisions.
+
+| At a Glance | Details |
+| --- | --- |
+| **Category** | [Development and Decomp](Home#development-and-decomp) |
+| **Repositories** | `ReRiff`, `RiffRacer-Customs`, `ReRiff-Fonts`, `RiffRacerDecomp`, `ReRiff-DAT` |
+| **Release Channels** | Stable `1.4.9` / `:latest` (`27e1389`) · Beta `1.5.0-beta.12` (client) / `1.5.0-beta.10` `:experimental` |
+| **Status** | Current as of `2026-12-14` |
+
+**Contents:** [Repositories](#repositories) · [Release and container state](#release-and-container-state) · [Branch workflow](#branch-workflow) · [Durable decisions](#durable-decisions) · [Track generation and decomp status](#track-generation-and-decomp-status) · [See also](#see-also)
+
+---
 
 ## Repositories
 
 | Repository | Visibility | Role |
 | --- | --- | --- |
-| [ReRiff](https://github.com/Aftonstjarna/ReRiff) | public | Client and server (this wiki) |
-| [RiffRacer-Customs](https://github.com/Aftonstjarna/RiffRacer-Customs) | public | Custom car, paint and livery editor |
-| [ReRiff-Fonts](https://github.com/Aftonstjarna/ReRiff-Fonts) | public | Independently versioned CJK and Latin font packs |
-| [RiffRacerDecomp](https://github.com/Aftonstjarna/RiffRacerDecomp) | public | Original-game decompilation |
-| ReRiff-DAT | private | Audio analysis and DAT cache engine (Rust) |
-| ReRiff-dev | private | Developer paths and notes |
-| ReRiff-test | private | Legacy test repository |
+| [ReRiff](https://github.com/Aftonstjarna/ReRiff) | Public | Native hook DLL, Windows launcher, managed client helper, and server backend |
+| [RiffRacer-Customs](https://github.com/Aftonstjarna/RiffRacer-Customs) | Public | Standalone custom car, paint, and livery authoring tool |
+| [ReRiff-Fonts](https://github.com/Aftonstjarna/ReRiff-Fonts) | Public | Independently versioned CJK and Latin/European font archive releases |
+| [RiffRacerDecomp](https://github.com/Aftonstjarna/RiffRacerDecomp) | Public | Original `Game.exe` reconstruction (`decomp` branch, 11 integrated C++17 subsystems) |
+| ReRiff-DAT | Private | Clean-room Rust audio analysis and `.dat` track cache engine |
 
-## Release state
+---
 
-- **Stable:** `1.4.9` (client) with the hardened `ghcr.io/aftonstjarna/reriff:latest`
-  container image (`27e1389` server security backport on `reriff/main`)
-- **Beta:** `1.5.0-beta.12` (client); `ghcr.io/aftonstjarna/reriff:experimental`
-  currently remains at `1.5.0-beta.10` (`73a8179`) until `reriff/experimental-server` is synced
-- **Deferred:** `1.4.10` stable client security backport (server security
-  hardening is already live on `reriff/main` / `:latest`)
+## Release and container state
 
-## Branches
+- **Stable client:** `1.4.9` (includes library search, scrobbling, named mods, and opt-in prestige).
+- **Stable server image:** `ghcr.io/aftonstjarna/reriff:latest` built from hardened `reriff/main` (`27e1389`).
+- **Beta client:** `1.5.0-beta.12` (adds free look, photo mode, visual retention, no-repeat shuffle, multi-livery merging, **Controls** tab, popout **Updates** dialog, and **Framerate** limiter selector).
+- **Experimental server image:** `ghcr.io/aftonstjarna/reriff:experimental` currently tracks `1.5.0-beta.10` (`73a8179`) pending sync with `reriff/experimental-server`.
+- **Deferred:** `1.4.10` stable client security backport (server hardening is already live on `reriff/main` / `:latest`).
 
-- `reriff/main` — default branch, latest stable.
-- `reriff/experimental-client` — beta client line.
-- `reriff/experimental-server` — beta server/container line (tree mirrors the
-  client branch).
-- `codex/*` — working branches (`codex/stabilization`, `codex/analysis-dump`,
-  `codex/server-security`, …) that feed the `reriff/*` lines.
+---
+
+## Branch workflow
+
+| Branch | Purpose |
+| --- | --- |
+| `reriff/main` | Default stable branch and `:latest` container source |
+| `reriff/experimental-client` | Prerelease client line (`1.5.0-beta.*`) |
+| `reriff/experimental-server` | Prerelease server/container line (kept aligned with `experimental-client`) |
+| `codex/*` | Feature and stabilization working branches feeding `reriff/*` lines |
+
+- Fleet synchronization (`scripts/sync_repos.py`, pre-push hooks, and `scripts/backport-to-main.sh`) enforces repo-rule checks across `ReRiff`, `RiffRacer-Customs`, `ReRiff-DAT`, and `RiffRacerDecomp`.
+
+---
 
 ## Durable decisions
 
-- The track occluder tests exact 3D model bounds (the game's own
-  `getModelExtents`), not the visual origin, so buildings that cross the road
-  are hidden without side pop-in or road-surface culling.
-- Multiplayer progression is trusted-client; it is not anticheat.
-- Documentation is wiki-first; repository Markdown is reserved for agent
-  instructions and validation policy.
-- Server security: PBKDF2-hashed passwords, admin token/password gating,
-  HTTPS redirect allowlists and private crypto-random staging directories.
-- Singleplayer progression and prestige are opt-in and preserve the original
-  save.
-- The full native Linux port is not planned for the near term; the supported
-  Linux play method is the installer plus Proton.
+- **Exact occlusion bounds:** The track occluder evaluates full model bounds (`getModelExtents`) instead of visual origins so buildings crossing the road remain visible without road-surface popping.
+- **Trusted-client progression:** Multiplayer progression uses a trusted client model rather than server-side anticheat; saves and prestige remain opt-in and preserve original save data.
+- **Wiki-first documentation:** End-user guides, architecture records, and reverse-engineering tables are consolidated in this wiki, while repository Markdown files hold only concise agent instructions, changelogs, and `README.md`.
+- **Server hardening baseline:** PBKDF2-SHA256 password hashing, admin bearer/password gating, HTTPS redirect allowlists, and private crypto-random staging directories are required on both stable and experimental server lines.
+- **Linux runtime target:** Supported Linux play uses Steam Proton (tested on Proton 11) rather than an immediate full native Linux game binary port.
 
-## ReDAT and track-generation recovery
+---
 
-ReRiff-DAT models the game's track-generation pipeline. The durable evidence,
-exact commits and open gaps are on
-[ReDAT and track-generation recovery context](Research-redat-trackgen-context).
+## Track generation and decomp status
 
-Live ReDAT session state: the ReRiff-DAT repository's `STATUS-handoff.md`
-(live objective, decisions, QA, next move) and `MODLOG.md` (completed work).
-These are intentionally not duplicated here.
+- **`RiffRacerDecomp` (`decomp` branch):** All 11 Tier-3 subsystems (`core`, `decode_worker`, `input_font`, `network`, `render`, `resource`, `trackgen`, `ui`, `vehicle`, `vfs`, `worker`) build into `libsubsystems.a` cleanly under `g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror`.
+- **`ReRiff-DAT` parity:** `tests/decomp_parity.rs` links against `trackgen-oracle` (`libsubsystems.a`) when `RERIFF_DECOMP_DIR` is configured, showing bit-exact or `<1e-3` agreement across MFCC features (`max_abs_diff = 0.000298`), SBic segmentation, section boundaries, `adjustBpm`, bar grid, loudness, `flac_channel_zero`, and MP3 Q15 resampling counts.
+- **Shared C99 native layouts:** `ExperimentalMenu/game_layouts.h` mirrors verified UI, render, and `DecodeWorkerThread` offsets from `RiffRacerDecomp` with compile-time `_Static_assert` guards and `scripts/check_decomp_layouts.py`.
 
-Tracked status (`reriff-dat status`):
-- **Byte exactness:** 0 / 25 stock DAT whole-file; DAT codec round-trip
-  425 / 425. The codec is byte-exact even when analysis values differ.
-- **Behavior-validated:** 6 validated, 4 partial of 10 defined stages
-  (60% strict, 80% weighted with `partial = 0.5`).
+---
 
-Highest-value remaining gaps: native Degara/onset tracker and beat phase,
-MP3/Ogg decoder/resampler parity, `estimateBarGrid` phase, and procedural
-`gaTrackGen`/entity placement (currently IL evidence only).
+## See also
 
-The client-side capture hooks (`TempoTrace` / `SectionTrace`) live on the
-`codex/analysis-dump` branch and are opt-in, off by default; they do not change
-analysis values.
-
-## Recovery operations
-
-- [Decomp recovery coordinator](Developer-Decomp-recovery-coordinator) — the
-  `agent-coordinator` harness: cycle state machine, per-role transports, pins,
-  and the operational runbook.
-- [Project audits 2026-11-30](Developer-Project-audits-2026-11-30) — the ReRiff,
-  Customs and ReRiff-DAT audit findings, landed fixes, and open items.
-- [Decomp progress log](Decomp-progress-log) — rolling ledger snapshots of the
-  three recovery tiers, appended by an unattended job.
+- [Building and releasing](Building-and-releasing)
+- [Contributor guide](Developers)
+- [Original-game decompilation](Developer-Decomp)
+- [Master Research Index](Research)

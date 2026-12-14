@@ -1,19 +1,25 @@
-> [Home](Home) · Modding
+> [Home](Home) · [Modding and Custom Cars](Home#modding-and-custom-cars) · Mod Loader
 
 # How the ReRiff mod loader works
 
-This describes the loader shipped in **ReRiff 1.4.x**. For installing the bundled
-font and artwork packs, see [Mods](Mods) and [Language fonts](Language-fonts).
+ReRiff hooks Riff Racer's secondary VFS scan in memory to mount immediate subfolders of `mods/`, assign free volume IDs, build loose-asset caches, and manage custom car slots. For bundled pack installation, see [Mods](Mods) and [Language fonts](Language-fonts).
+
+| At a Glance | Details |
+| --- | --- |
+| **Category** | Mod Loader Reference |
+| **Applies To** | Stable `1.4.9` and Beta `1.5.0-beta.12` (overflow merge in development loader) |
+| **Key Config / Tabs / Files** | `mods/`, `vfs.dat`, `vfs.zip`, `assets/`, `origin.txt`, `mods/car-slots.ini`, `client.ini` |
+| **Status** | Shipped (`1.4.x`+); overflow consolidation remains development-only |
+
+**Contents:** [What it loads](#what-it-loads) · [Discovery and mounting](#discovery-and-mounting) · [Overrides and load order](#overrides-and-load-order) · [The 31-volume limit](#the-31-volume-limit) · [Bundled mods and installer ownership](#bundled-mods-and-installer-ownership) · [Development loose assets and overflow merge](#development-loose-assets-and-overflow-merge) · [Disabling mods](#disabling-mods) · [Car donors and missing-car fallback](#car-donors-and-missing-car-fallback) · [Troubleshooting](#troubleshooting) · [Implementation and evidence](#implementation-and-evidence) · [See also](#see-also)
+
+---
 
 ## What it loads
 
-ReRiff extends Riff Racer's original virtual file system (VFS). It discovers
-additional native archives and passes them through the game's existing index
-parser, ZIP reader and resource lookup. This is an **asset archive loader**,
-not a script or arbitrary DLL plugin loader.
+ReRiff extends Riff Racer's original virtual file system (VFS) by discovering additional native archives and routing them through the game's index parser, ZIP reader, and resource lookup. It is an **asset archive loader** rather than a script or arbitrary DLL plugin loader.
 
-The stock `vfs.dat` and `vfs.zip` stay beside `Game.exe`. A named mod uses this
-layout:
+The stock `vfs.dat` and `vfs.zip` stay beside `Game.exe`, with named mods placed in immediate subfolders under `mods/`:
 
 ```text
 Riff Racer/
@@ -29,177 +35,98 @@ Riff Racer/
       vfs.zip
 ```
 
-`vfs.dat` is the native resource index; `vfs.zip` holds its corresponding data.
-Both must agree. Renaming an ordinary ZIP or putting loose textures into a
-folder is insufficient. No manifest or manually assigned volume number is
-required for named mods. Resource paths inside the archive must match the
-paths requested by the game; use the archive writer's lowercase resource names.
-Supporting files such as licenses can also live in the folder.
+`vfs.dat` holds the native resource index and `vfs.zip` holds its data; both must match. Renaming a plain ZIP or dropping loose textures directly into a folder without `assets/` or a VFS pair does not load. Resource paths inside the archive must match the lowercase paths requested by the game, and supporting files such as licenses can also be placed in the folder.
+
+---
 
 ## Discovery and mounting
 
-1. ReRiff locates `mods/` relative to the running game executable. A missing
-   folder means there are no additional mods to discover. A linked/reparse-point
-   `mods/` directory is not used.
-2. It hooks the original secondary archive scan, preserving stock discovery.
-   The original scanner also handles legacy numbered archives in `mods/`.
-3. It collects occupied volume IDs from both discovered entries and already
-   mounted volumes. Stock volume **0** is reserved.
-4. It examines the **immediate subfolders** of `mods/` and collects eligible
-   folders, then sorts their full paths using a case-sensitive ordinal wide-string
-   comparison (`wcscmp`). This is not natural numeric ordering: for example,
-   `10-example` sorts before `2-example`.
-5. Each named folder is scanned using the original scanner. Its unnumbered
-   volume-0 entry is assigned the lowest unused ID from **1 through 31** in
-   memory. The archive files are not renumbered or rewritten.
-6. The game's secondary loader mounts the resulting volumes. If initial mounting
-   already happened before ReRiff initialized, ReRiff invokes that same loader
-   to mount the additions.
+1. ReRiff checks `mods/` relative to the running game executable. A missing folder means no extra mods are scanned, and a linked or reparse-point `mods/` directory is ignored.
+2. It hooks the original secondary archive scan while preserving stock discovery and legacy numbered archives in `mods/`.
+3. It collects occupied volume IDs from discovered entries and already-mounted volumes, reserving stock volume `0`.
+4. It scans **immediate subfolders** of `mods/` and sorts eligible folder paths using case-sensitive ordinal wide-string comparison (`wcscmp`), where `10-example` sorts before `2-example`.
+5. Each named folder receives the lowest unused ID from `1` through `31` in memory without renumbering or rewriting files on disk.
+6. The game's secondary loader mounts the resulting volumes (or invokes the same loader directly if initial mounting ran before ReRiff initialized).
 
-Discovery runs once per process through this hook. Fully close and restart the
-game after adding, editing, renaming or removing a mod; there is no hot reload.
+Discovery runs once per process. Close and restart the game completely after adding, editing, renaming, or removing any mod.
 
 ### Folder eligibility
 
-A named folder must contain regular `vfs.dat` and `vfs.zip` files. Discovery skips:
+| Folder / File Condition | Loader Behavior |
+| --- | --- |
+| Additional `vfs*.dat` index (such as `vfs2.dat`) | Skipped |
+| Deeper nested directories (e.g., `mods/category/my-livery/`) | Not discovered |
+| Directories in place of `vfs.dat` or `vfs.zip` | Skipped |
+| Dot-prefixed, linked, or reparse-point folders/files | Skipped |
+| Missing either `vfs.dat` or `vfs.zip` (when not using `assets/`) | Skipped |
+| Paths exceeding Windows `MAX_PATH` buffers | Skipped |
 
-- Dot-prefixed folders, linked/reparse-point folders and linked archive files.
-- Folders without both files, or with directories in place of those files.
-- Folders containing another `vfs*.dat` index, such as `vfs2.dat`.
-- Paths too long for the loader's fixed Windows `MAX_PATH` buffers.
+Passing discovery checks does not guarantee valid native parsing or resource decoding.
 
-It does not recursively search deeper directories. For example,
-`mods/category/my-livery/vfs.dat` is not discovered as a named mod.
-Passing discovery checks does not prove an archive is valid; native parsing and
-resource decoding still need to succeed.
+---
 
 ## Overrides and load order
 
-The native secondary loader inserts volumes in **descending volume-ID order**.
-Resource lookup takes the first matching path. Thus:
+The secondary loader inserts volumes in **descending volume-ID order**, and resource lookup returns the first matching path:
 
-- A higher-ID volume overrides the same path in a lower-ID volume.
-- Named folders receive increasing free IDs in sorted order, so the **later
-  sorted named folder wins** when named mods contain the same resource.
-- Legacy numbered archives retain their IDs. A high-ID numbered archive can
-  override a named mod regardless of folder naming.
-- A path absent from higher-priority volumes falls back to the remaining
-  volumes, including stock volume 0.
+- Higher-ID volumes override the same path in lower-ID volumes.
+- Named folders receive increasing free IDs in sorted order, so the **later sorted named folder wins** on duplicate paths.
+- Legacy numbered archives retain their numeric IDs and can override named mods if their ID is higher.
+- Any path absent from higher-priority volumes falls back down the stack, including stock volume `0`.
 
-For example, with no numbered archives reserving IDs, `10-base` receives ID 1
-and `20-replacement` receives ID 2. If both contain the same texture path,
-`20-replacement` supplies that texture. Other resources from `10-base` remain
-available. Use consistently padded prefixes if you want to control named-mod
-ordering.
+For example, with no numbered archives reserving slots, `10-base` receives ID `1` and `20-replacement` receives ID `2`. On duplicate paths, `20-replacement` wins while unique assets from `10-base` remain accessible. Use zero-padded prefixes to control named-mod ordering.
 
-For a concrete original resource, ALF's first livery uses:
+For a stock example, ALF's first livery uses:
 
 ```text
 graphics/vehicles/decals/alf_01/batchtextures.brres
 ```
 
-A valid archive entry at that path overrides the original resource without
-changing the stock archive. The loader selects whole resources; it does not
-merge the internal contents of two conflicting textures or other assets.
+The loader selects whole resources and does not merge internal contents across two conflicting files.
+
+---
 
 ## The 31-volume limit
 
-There are **31 extra native volume IDs**, in addition to stock volume 0. Each
-named archive pair uses one. Existing numbered volumes reserve their IDs first,
-so 31 is not a guaranteed allowance for 31 additional named mods.
+The engine provides **31 extra native volume IDs** alongside stock volume `0`. Each named archive pair consumes one slot, and existing numbered volumes reserve their IDs first.
 
-If discovery finds more than 31 eligible named folders, it mounts **none of the
-named folders** and logs the overflow. If there are 31 or fewer but numbered
-volumes have consumed some slots, named folders are assigned in order until no
-slot remains; the remaining folders are skipped and logged.
+If discovery finds more than 31 eligible named folders, it mounts **none of the named folders** and logs the overflow. If 31 or fewer exist after numbered volumes reserve slots, named folders fill remaining slots in sorted order until none remain, skipping and logging the rest.
 
-The artwork pack and each installed font archive consume slots too. Stable
-Stable 1.4.x does **not** automatically merge archives when slots run low.
-Archive consolidation remains a development feature, not a shipped workaround.
+The bundled artwork pack and each installed font archive consume slots as well. Stable `1.4.x` does **not** merge archives automatically when slots run low.
+
+---
 
 ## Bundled mods and installer ownership
 
-ReRiff installs its artwork to `mods/reriff-assets/`, CJK fonts to
-`mods/noto-cjk-font/`, and Latin/European fonts to `mods/noto-latin-font/`.
-The packs are independent and use the same archive-loading mechanism.
-Language checkboxes control font support; disabling a language keeps its files.
+ReRiff installs bundled artwork to `mods/reriff-assets/`, CJK fonts to `mods/noto-cjk-font/`, and Latin/European fonts to `mods/noto-latin-font/`. These packs share the same runtime loader, and disabling a language checkbox keeps its files on disk.
 
-Installer ownership checks are separate from runtime discovery. They protect
-recorded files during updates, migration and uninstall; they are not a manifest
-requirement for third-party mods. Avoid editing installer-owned packs directly:
-put replacements in a separate mod folder instead. Setup recreates a missing
-`mods/` directory, but does not silently overwrite changed owned files.
+Installer ownership checks protect recorded files during updates, migration, and uninstall rather than acting as a manifest requirement for third-party mods. Avoid editing installer-owned packs directly; place replacements in a separate mod folder instead. Setup recreates a missing `mods/` directory without overwriting modified owned files without warning. Keep the `.reriff-vfs` migration marker when using legacy flat numbered packs.
 
-Legacy flat numbered packs remain supported. Keep the `.reriff-vfs` migration
-marker when using that layout. For new mods, prefer one unnumbered pair per
-immediate subfolder.
-
-## Troubleshooting
-
-Enable **Diagnostics → Menus, progression and saves**, restart, and inspect
-`logs/ReRiff-game.log`. Relevant loader messages include:
-
-| Message | Meaning |
-| --- | --- |
-| `Skipped mod folder with multiple VFS indexes.` | The folder contains another `vfs*.dat` index. |
-| `Too many mod folders; named mods were not mounted.` | More than 31 eligible named folders were found. |
-| `No free native VFS slot for remaining mod folders.` | All extra IDs have been reserved or assigned. |
-| `Scanned flat and named mods with original VFS discovery.` | Discovery finished; this does not verify every asset renders correctly. |
-
-If a mod has no visible effect, check its directory depth, archive pair, exact
-internal resource path, competing higher-priority archives and whether the game
-was fully restarted. Some ineligible folders are skipped without a dedicated
-message. Native read tests establish which bytes win; they do not establish
-that every replacement is compatible with the renderer or shader.
-
-## Implementation and evidence
-
-The hook is guarded against the expected original executable code. It changes
-the secondary scan call in process memory; this mechanism does not rewrite
-`Game.exe` on disk. Unsupported original code must not be treated as compatible
-without verification.
-
-These links are pinned to 1.4.0 so the implementation matches this page:
-
-- [Native discovery and hook implementation](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/ExperimentalMenu/mods_vfs.h)
-- [Native loader regressions](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/ExperimentalMenu/test_mods_vfs.c)
-- [Installer migration and ownership](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/Patcher/ModsVfs.cs)
-- [Original scanner and archive-loading evidence](Research-MODS-VFS-DIRECTORY)
-- [Override priority and native read validation](Research-MODS-VFS-OVERRIDES)
+---
 
 ## Development loose assets and overflow merge
 
-The loader also accepts an `assets/` directory inside an immediate mod folder
-and builds the native archive cache in place. Loose packages shipped in 1.4.1;
-Customs exports use this layout. See the
-[Riff Racer Customs tutorial](Customs-tutorial). Package a loose tree with:
+The loader also accepts an `assets/` directory inside an immediate mod folder and builds a native archive cache in place. Loose packages shipped in `1.4.1`, and Customs exports use this layout (see the [Riff Racer Customs tutorial](Customs-tutorial)). To pack a loose tree manually into a VFS archive pair:
 
 ```sh
 python scripts/package-loose-mod.py /path/to/assets my-mod.zip --name my-mod
 ```
 
-The ZIP contains `my-mod/assets/...` and no nested archive. A mod uses either
-`assets/` or `vfs.dat`/`vfs.zip`, not both. Caches are disposable; close the
-game before removing `.reriff-cache-*` or `.reriff-merged-*` files.
+The generated ZIP contains `my-mod/assets/...` with no nested archive. A mod folder uses either `assets/` or `vfs.dat`/`vfs.zip`, never both. Caches are disposable; close the game before deleting `.reriff-cache-*` or `.reriff-merged-*` files.
 
-When active named mods exceed the 31 native slots, the development loader merges
-later folders into one cache directly in `mods/`, preserving later-folder-wins
-order. Stable releases do not merge. Native per-archive limits still apply, so
-merging does not make archive capacity unlimited. The cache implementation and
-native fixture coverage are recorded in the
-[loose mod cache research](Research-MODS-LOOSE-CACHE).
+When active named mods exceed the 31 native slots, the development loader merges later folders into one cache directly in `mods/`, keeping later-folder-wins priority. Stable releases do not merge automatically, and native per-archive limits still apply. Cache details and fixture coverage are documented in [Mods VFS and loose cache research](Research-Mods-VFS-and-Loose-Cache).
+
+---
 
 ## Disabling mods
 
-Installers create `mods/.disabled/`. Move a mod folder into it to disable that
-mod, and back into `mods/` to enable it. The loader skips the directory and its
-contents, so disabled archives use no volume slots. Restart the game after
-changing mods. Modified or conflicting files are preserved and reported rather
-than overwritten.
+Installers create `mods/.disabled/`. Move a mod folder into `mods/.disabled/` to disable it without consuming a volume slot, and move it back into `mods/` to re-enable it. Restart the game after moving mods. Modified or conflicting files are preserved and reported rather than overwritten.
+
+---
 
 ## Car donors and missing-car fallback
 
-Place `origin.txt` at the mod root, beside `assets/` or its packed VFS pair:
+Place `origin.txt` at the mod root beside `assets/` or its VFS pair:
 
 ```ini
 [mod]
@@ -213,66 +140,60 @@ alf=alf
 alf=fab
 ```
 
-The mapping is **authored car ID = stock donor ID**. `alf` is Pulse. Use the
-package's actual authored ID on the left; do not guess a donor from its geometry.
-Multiple mappings may share one package. IDs in `[origins]` are three lowercase
-ASCII letters/digits. Keep the package `id` stable across updates and renames.
-If `id` is omitted, the folder name becomes its identity, so renaming that folder
-creates a different car.
+| Section / Key | Purpose | Rules & Behavior |
+| --- | --- | --- |
+| `[fallbacks]` | Optional stock car shown when a custom slot is unavailable | Maps authored ID to a loaded stock car; independent of donor; conflicting fallbacks for one authored ID are refused |
+| `[mod] id` | Stable unique package identity across updates and folder renames | Defaults to folder name if omitted (renaming then creates a different car) |
+| `[mod] overwrite` | `1` replaces donor in its stock slot; `0` allocates a custom slot (`15`–`21`, runtime `r00`–`r06`) | Two enabled `overwrite=1` mods for one donor are rejected instead of picking one without warning; legacy files without `overwrite` keep their authored layout |
+| `[origins]` | Maps `authored-car-id = stock-donor-id` (`alf` is Pulse) | IDs are three lowercase ASCII letters/digits; multiple mappings can share one package |
 
-`[fallbacks]` is optional and uses the same authored IDs. It names the stock car
-shown when the custom car's slot is unavailable, for example after disabling or
-removing the mod. It is independent of the donor: the donor still supplies copied
-assets, configuration, save identity and ghost identity. Without a fallback
-entry, or if the declared car is not a valid loaded stock car, the donor is used.
-Conflicting fallbacks for one authored ID are refused.
+Customs defaults new exports to `overwrite=1` with a generated stable ID (change to `0` to add as a new car, or see [Customs tutorial](Customs-tutorial)); re-exporting an existing package preserves `origin.txt`.
 
-`overwrite=1` replaces the donor in its existing stock slot and retains that
-stock car's save identity. Two enabled replacements for the same donor are
-rejected rather than choosing one silently. `overwrite=0` allocates a custom
-slot and copies missing assets/configuration from the donor. The native roster
-has seven spare slots (15–21). ReRiff combines car configurations and assigns
-runtime IDs `r00`–`r06`; those IDs are not permanent package identities.
+ReRiff generates `mods/car-slots.ini` tracking each identity, authored ID, donor, current slot, runtime ID, and active status. Treat it as generated data; removed car history stays recorded while its slot is reused. A checked cache is built in `mods/` while source mod assets stay intact, and disabled/hidden folders including `mods/.disabled/` are ignored.
 
-Customs defaults new exports to `overwrite=1` with a generated stable package ID.
-Change it to `0` to add the car; the
-[Customs tutorial](Customs-tutorial) covers the editor flow. Re-exporting an existing package preserves its
-`origin.txt`, including policy and ID. Legacy files without `overwrite` retain
-their authored layout and do not opt into automatic allocation.
+Each isolated save/checkpoint embeds checked car-identity metadata: moving slots moves selected paint, ownership, unlocked packs, and usage count, while removed cars retain state by identity for later reinstalls. Missing selected cars fall back to their donor (or `[fallbacks]` car), including on other ReRiff clients without the mod. Shared ghost recordings use the stock donor and default paint for vanilla/older compatibility.
 
-ReRiff maintains `mods/car-slots.ini` with each identity, authored ID, donor,
-current slot, runtime ID and active status. Treat it as generated data rather
-than an editable slot assignment file. Removed records remain as history, but
-their slots are reused. A checked cache is built in `mods/` and mounted by the
-existing native loader; source mod assets remain unchanged. Disabled and hidden
-folders, including `mods/.disabled`, are ignored.
-
-Each isolated save/checkpoint carries its own checked car-identity metadata.
-Moving a slot moves that car's selected paint, ownership, unlocked packs and
-usage count. Removed cars' state is retained by identity for reinstalling them.
-A new occupant starts with clean state and receives the game's native unlock
-rules. A missing selected car falls back to its donor, including on another
-ReRiff client without that mod. Stock progression is preserved.
-
-A save written before portable car identities carries no layout trailer. ReRiff
-refuses to guess which package owns its custom slots. If the save's custom state
-matches the active registry exactly, an explicit local opt-in may assert
-ownership in `client.ini`:
+For saves written before portable car identities, if active registry slots match the save's custom state exactly, you can opt into migration in `client.ini`:
 
 ```ini
 [diagnostics]
 legacy_car_migration=1
 ```
 
-Launch once and let the game save. The next save records the portable identities;
-remove the setting afterwards. Back up the save first. A mismatch still refuses
-rather than moving another package's progress. Shared ghost recordings use the
-stock donor and its default paint, preserving compatibility with older and
-vanilla clients.
+Launch once, let the game save, then remove `legacy_car_migration=1` (back up the save first; mismatches still refuse rather than reassigning progress). The loader relies on native formats (`9` paint packs max per car); malformed metadata, conflicting replacements, unsupported layouts, or exhausted slots halt preparation before save access. Keep paint count and indices stable across updates.
 
-The loader uses native configuration, localization and save formats; it does not
-expand the game's fixed car or paint capacities. Cars are limited to nine paint
-packs. Malformed metadata, conflicting replacements, unsupported configuration
-layouts and exhausted slots stop preparation before save access. Changes to a
-package's number or order of paints can still require a separate paint migration;
-keep paint indices stable across updates.
+---
+
+## Troubleshooting
+
+Enable **Diagnostics → Menus, progression and saves**, restart, and inspect `logs/ReRiff-game.log`:
+
+| Log Message | Meaning |
+| --- | --- |
+| `No free native VFS slot for remaining mod folders.` | All 31 extra IDs are reserved or assigned |
+| `Scanned flat and named mods with original VFS discovery.` | Discovery completed (does not prove every asset decodes or renders) |
+| `Skipped mod folder with multiple VFS indexes.` | Folder contains an extra `vfs*.dat` index |
+| `Too many mod folders; named mods were not mounted.` | More than 31 eligible named folders were present |
+
+If a mod has no visible effect, check its directory depth, archive pair, exact internal lowercase resource path, higher-priority competing archives, and whether the game was fully restarted.
+
+---
+
+## Implementation and evidence
+
+The hook patches the secondary scan call in process memory after guarding against expected executable code, leaving `Game.exe` untouched on disk. Pinned `1.4.0` references:
+
+- [Native discovery and hook implementation](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/ExperimentalMenu/mods_vfs.h)
+- [Native loader regressions](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/ExperimentalMenu/test_mods_vfs.c)
+- [Installer migration and ownership](https://github.com/Aftonstjarna/ReRiff/blob/v1.4.0/Patcher/ModsVfs.cs)
+- [Mods VFS and loose cache research](Research-Mods-VFS-and-Loose-Cache)
+- [Car capacity, slots and save migration research](Research-Car-Capacity-Slots-and-Save-Migration)
+
+---
+
+## See also
+
+- [Modding](Modding)
+- [Mods](Mods)
+- [Customs tutorial](Customs-tutorial)
+- [Mods VFS and loose cache research](Research-Mods-VFS-and-Loose-Cache)

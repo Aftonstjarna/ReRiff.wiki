@@ -1,54 +1,59 @@
-[Home](https://github.com/Aftonstjarna/ReRiff/wiki/Home)
+[Home](Home) · [Research Index](Research)
 
-### Project
+### ReRiff Features
 
-- [Project memory](https://github.com/Aftonstjarna/ReRiff/wiki/Project-memory)
+- [Graphics settings](Graphics)
+- [Launcher & in-game settings](Launcher-and-in-game-settings)
+- [Leaderboards & ghosts](Leaderboards-and-ghosts)
+- [Music search & beta features](Music-search-and-beta-features)
+- [Progression & balance](Progression-and-balance)
+- [ReRiff additions](ReRiff-additions)
+- [Scrobbling (Last.fm / LB / Libre.fm)](Last.fm)
 
-### ReRiff additions
+### Modding and Custom Cars
 
-- [ReRiff additions](https://github.com/Aftonstjarna/ReRiff/wiki/ReRiff-additions)
-- [Music search and current features](https://github.com/Aftonstjarna/ReRiff/wiki/Music-search-and-beta-features)
-- [Progression and balance](https://github.com/Aftonstjarna/ReRiff/wiki/Progression-and-balance)
-- [Scrobbling (Last.fm, ListenBrainz, Libre.fm)](https://github.com/Aftonstjarna/ReRiff/wiki/Last.fm)
-- [Graphics](https://github.com/Aftonstjarna/ReRiff/wiki/Graphics)
-- [Leaderboards and ghosts](https://github.com/Aftonstjarna/ReRiff/wiki/Leaderboards-and-ghosts)
-- [Launcher and in-game settings](https://github.com/Aftonstjarna/ReRiff/wiki/Launcher-and-in-game-settings)
-- [Updates](https://github.com/Aftonstjarna/ReRiff/wiki/Updates)
+- [Customs tutorial](Customs-tutorial)
+- [Language fonts](Language-fonts)
+- [Mod loader architecture](Mod-loader)
+- [Modding hub](Modding)
+- [Mods & asset overrides](Mods)
 
-### Modding
+### Setup, Servers, and Releases
 
-- [Modding](https://github.com/Aftonstjarna/ReRiff/wiki/Modding)
-- [Mods and asset overrides](https://github.com/Aftonstjarna/ReRiff/wiki/Mods)
-- [How the mod loader works](https://github.com/Aftonstjarna/ReRiff/wiki/Mod-loader)
-- [Riff Racer Customs tutorial](https://github.com/Aftonstjarna/ReRiff/wiki/Customs-tutorial)
-- [Language fonts](https://github.com/Aftonstjarna/ReRiff/wiki/Language-fonts)
+- [Building & releasing](Building-and-releasing)
+- [Installation](Installation)
+- [Restoring original files](Restoring-original-files)
+- [Security](Security)
+- [Server administration](Server-administration)
+- [Servers & singleplayer](Servers-and-singleplayer)
+- [Steam launch options](Steam-launch-options)
+- [Troubleshooting](Troubleshooting)
+- [Updates](Updates)
 
-### Setup and help
+### Development and Decomp
 
-- [Installation](https://github.com/Aftonstjarna/ReRiff/wiki/Installation)
-- [Steam launch options](https://github.com/Aftonstjarna/ReRiff/wiki/Steam-launch-options)
-- [Servers and singleplayer](https://github.com/Aftonstjarna/ReRiff/wiki/Servers-and-singleplayer)
-- [Restoring original files](https://github.com/Aftonstjarna/ReRiff/wiki/Restoring-original-files)
-- [Troubleshooting](https://github.com/Aftonstjarna/ReRiff/wiki/Troubleshooting)
+- [Agent use](Agent-use)
+- [Component workflows](Developer-Component-workflows)
+- [Contributor guide](Developers)
+- [Decomp progress log](Decomp-progress-log)
+- [Original-game decomp](Developer-Decomp)
+- [Project memory](Project-memory)
+- [Proton runtime tests](Proton-runtime-tests)
+- [Reproducible asset pipelines](Developer-Reproducible-assets)
 
-### Server and release
+### Research Encyclopedia
 
-- [Server administration](https://github.com/Aftonstjarna/ReRiff/wiki/Server-administration)
-- [Security](https://github.com/Aftonstjarna/ReRiff/wiki/Security)
-- [Building and releasing](https://github.com/Aftonstjarna/ReRiff/wiki/Building-and-releasing)
-
-### Development and research
-
-**For contributors**
-
-- [Contributor guide](https://github.com/Aftonstjarna/ReRiff/wiki/Developers)
-- [Agent use (provenance)](https://github.com/Aftonstjarna/ReRiff/wiki/Agent-use)
-- [Component workflows](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Component-workflows)
-- [Reproducible asset pipelines](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Reproducible-assets)
-- [Original-game reconstruction](https://github.com/Aftonstjarna/ReRiff/wiki/Developer-Decomp)
-
-**For agents**
-
-- [Research notes](https://github.com/Aftonstjarna/ReRiff/wiki/Research)
-- [Audio analysis and M4A research](https://github.com/Aftonstjarna/ReRiff/wiki/Audio-analysis-and-M4A)
-- [Proton runtime tests](https://github.com/Aftonstjarna/ReRiff/wiki/Proton-runtime-tests)
+- [Audio analysis, M4A & FLAC](Research-Audio-Analysis-M4A-and-FLAC)
+- [BPM, difficulty & trackgen](Research-BPM-Difficulty-and-Track-Generation)
+- [Car capacity, slots & saves](Research-Car-Capacity-Slots-and-Save-Migration)
+- [Car geometry, liveries & paint](Research-Car-Geometry-Liveries-and-Paint)
+- [Client menus, UI & scroll](Research-Client-Menus-UI-and-Scroll)
+- [Controller input & manual speed](Research-Controller-Input-and-Manual-Speed)
+- [Decomp recovery tiers](Research-Decomp-Recovery-Tiers)
+- [Engine startup, frame & workers](Research-Engine-Startup-Frame-and-Workers)
+- [File picker & kana search](Research-File-Picker-and-Kana-Search)
+- [Fonts, CJK, Latin & Unicode](Research-Fonts-CJK-Latin-and-Unicode)
+- [Mods VFS & loose cache](Research-Mods-VFS-and-Loose-Cache)
+- [Multiplayer, SP & upstream](Research-Multiplayer-Singleplayer-and-Upstream)
+- [Prestige & progression](Research-Prestige-and-Progression-Boundaries)
+- [Track strips & rendering](Research-Track-Strips-and-Rendering)
