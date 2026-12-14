@@ -86,7 +86,7 @@ Upstream `riffapi-local-extended` implemented JSON-file storage (`classes/<Class
 
 | Area | ReRiff Contribution (through `01cf5c6`) |
 | --- | --- |
-| Exact-source song identity | Launcher hashes source audio -> `POST /reriff/songs/register` (`ServerSync/catalog.cpp`, `song-catalog.json`) joins equivalent song IDs across `Score`, `ghost_v18`, `FileData`, and track filenames while keeping best score per player. (`Server-Restoration` later shifted to artist/title identity with hashes as evidence.) |
+| Exact-source song identity | Launcher hashes source audio -> `POST /reriff/songs/register` (`ServerSync/catalog.cpp`, `song-catalog.json`) joins equivalent song IDs across `Score`, `ghost_v18`, `FileData`, and track filenames while keeping best score per player. (Later shifted to artist/title identity with hashes as evidence.) |
 | Client routing & launcher | `server.ini` preferred/fallback endpoints, `/classes/Version` startup probe, offline SDK gate, Win32 launcher (`--skip-launcher`), Proton/Python bridge, ownership-checked server stop, non-focus toast notification. |
 | Installers & auto-updater | Update-only installers, DLL hash checks, backup/rollback, verified GitHub download -> preflight -> temporary updater handoff (`updater.c`, private portable Python on Windows, completion markers under Wine). |
 | Diagnostics & Docker | Redacted JSONL traces (`trace-server.py`, streamed admin response fix), Waitress non-root container (`ghcr.io/aftonstjarna/reriff`), read-only rootfs Compose, healthcheck, `RERIFF_PUBLIC_URL`. |
