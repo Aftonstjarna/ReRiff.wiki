@@ -15,7 +15,7 @@ ReRiff supports scrobbling Now Playing updates and completed listens independent
 
 ---
 
-![Launcher Scrobbling tab with masked credentials and scrobbling controls](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/Launcher-scrobbling.png)
+![Launcher Scrobbling tab with masked credentials and scrobbling controls](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental/docs/images/Launcher-scrobbling.png)
 
 ## Provider overview
 

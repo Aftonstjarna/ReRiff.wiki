@@ -17,7 +17,7 @@ ReRiff discovers named mod subfolders inside `mods/` and mounts their native VFS
 
 ## Folder layout and bundled packs
 
-![Launcher Mods tab listing mod folders with enable checkboxes](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/Launcher-mods.png)
+![Launcher Mods tab listing mod folders with enable checkboxes](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental/docs/images/Launcher-mods.png)
 
 The beta launcher's **Mods** tab lists discovered mod folders with an enable checkbox for each; **Delete** removes the selected mod. Changes apply on the next game start.
 

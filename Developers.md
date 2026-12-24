@@ -7,7 +7,7 @@ Architecture, build workflows, validation suites, and reverse-engineering guides
 | At a Glance | Details |
 | --- | --- |
 | **Category** | [Development and Decomp](Home#development-and-decomp) |
-| **Source Tree** | [Aftonstjarna/ReRiff](https://github.com/Aftonstjarna/ReRiff) (`reriff/main` & `reriff/experimental-client`) |
+| **Source Tree** | [Aftonstjarna/ReRiff](https://github.com/Aftonstjarna/ReRiff) (`reriff/main` & `reriff/experimental`) |
 | **Toolchains** | Zig `0.14.1` (`x86-windows-gnu`), `.NET 8` SDK, Python `3.12`+, Docker, Proton `11.0` |
 | **Repo Gate** | `python3 scripts/check_repo_rules.py` |
 

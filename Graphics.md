@@ -17,7 +17,7 @@ ReRiff manages display resolution, fullscreen modes, antialiasing, UI scale, and
 
 ## Display and scaling
 
-![Launcher Graphics tab with resolution, fullscreen mode, antialiasing, UI scale and Recent Tracks limit](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/Launcher-graphics.png)
+![Launcher Graphics tab with resolution, fullscreen mode, antialiasing, UI scale and Recent Tracks limit](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental/docs/images/Launcher-graphics.png)
 
 Choose **Off (Windowed)**, **Borderless**, or **Exclusive** fullscreen. Borderless mode can render above the monitor resolution and scale down to fit the display. **Alt+Enter** switches between windowed mode and the selected fullscreen mode.
 
@@ -72,9 +72,9 @@ The beta channel (`1.5.0-beta` and later) adds camera, HUD, post-processing, and
 | **Photo mode** (`L3+R3` / `F9`) | Beta `1.5.0-beta`+ | Pauses the race and music without opening the pause menu, hides the full HUD, and detaches a free camera |
 | **Visual retention** (`0–10`) | Beta `1.5.0-beta`+ | Keeps more road, wall, prop, ramp, and building scenery loaded across long tracks; experimental and requires a restart |
 
-![Photo mode with the HUD hidden and a free camera](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/reriff-photo-mode.png)
+![Photo mode with the HUD hidden and a free camera](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental/docs/images/reriff-photo-mode.png)
 
-![Visual retention keeps more road, wall and scenery loaded](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/reriff-retention.png)
+![Visual retention keeps more road, wall and scenery loaded](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental/docs/images/reriff-retention.png)
 
 ---
 

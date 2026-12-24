@@ -74,9 +74,9 @@ The beta channel (`1.5.0-beta` and later) adds:
 - **Close launcher** — checkbox that hides the launcher when the game starts and exits it automatically when the game closes.
 - **Updates… window** — popout window for channel selection (`Stable` vs `Beta`) and manual update checks; see [Updates](Updates).
 
-![ReRiff launcher with server settings](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/Launcher-main.png)
+![ReRiff launcher with server settings](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental/docs/images/Launcher-main.png)
 
-![Launcher Controls tab with controller, keyboard and hotkey remapping](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental-client/docs/images/Launcher-controls.png)
+![Launcher Controls tab with controller, keyboard and hotkey remapping](https://raw.githubusercontent.com/Aftonstjarna/ReRiff/reriff/experimental/docs/images/Launcher-controls.png)
 
 ---
 

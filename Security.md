@@ -71,8 +71,7 @@ Summary of server security hardening applied since forking [`rumbadebu/riffapi-l
 | Channel / Branch | Version | Hardening Included |
 | --- | --- | --- |
 | `reriff/main` (`:latest` container) | `1.4.9` (`27e1389+`) | Full server hardening set backported from `1.5.0-beta.12`: path containment, `/admin` gate with `RERIFF_ADMIN_LOCAL_BYPASS=0` default & proxy-header checks, PBKDF2-SHA256 hashing & secret redaction, strict `_User` authorization, DoS/ReDoS limits, streaming ZIP cap, non-root `read_only` Compose defaults, and digest-pinned/SHA-pinned container CI |
-| `reriff/experimental-server` (`:experimental` container) | `1.5.0-beta.10` (`73a8179`) | `beta.9` + `beta.10` hardening (`d99739b`, `b330ace`, `3a5a099`, `51d4100`, `d9cbc4b`, `40a61c2`, `cefbfe9`, `0285a6e`, `b6d9b1c`), with `RERIFF_ADMIN_LOCAL_BYPASS=1` default until synced |
-| `reriff/experimental-client` (`v1.5.0-beta.12`) | `1.5.0-beta.12` | Full hardening set including `5f779c4` (`RERIFF_ADMIN_LOCAL_BYPASS=0` default, proxy-header rejection, ReDoS guard, strict `_User` authorization, query-string redaction, and admin delete safety) |
+| `reriff/experimental` (`v1.5.0-beta.13`, `:experimental` container) | `1.5.0-beta.13` | Unified beta line including `5f779c4`, `07da470`, and `7f9f009` (`RERIFF_ADMIN_LOCAL_BYPASS=0` default, proxy-header rejection, ReDoS guard, strict `_User` authorization, escaped/symlinked storage path rejection, trace rotation, query-string/payload redaction, cumulative ZIP cap, and hardened local-server stop handling) |
 
 ---
 

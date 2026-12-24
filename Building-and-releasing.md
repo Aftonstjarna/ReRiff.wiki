@@ -68,16 +68,15 @@ Launcher, client mod, and server have independent checks and can be developed in
 
 | Branch / Trigger | Channel | Version Format | Notes |
 | --- | --- | --- | --- |
-| `VERSION` updated on `main` | Stable client & `:latest` server | `X.Y.Z` (currently `1.4.9`) | Builds and checks both installers before publishing assets and checksums |
-| `codex/experimental-client` | Beta client | `X.X.X-beta.N` (currently `1.5.0-beta.12`) | Publishes GitHub prereleases |
-| `reriff/experimental-server` | Beta server (`:experimental`) | `X.X.X-beta.N` (currently `1.5.0-beta.10`) | Publishes container prerelease image |
+| `reriff/main` (PR-gated by `all-checks`; `release.yml` via `workflow_dispatch`) | Stable client & `:latest` server | `X.Y.Z` (currently `1.4.9`) | Builds and checks both installers before publishing assets and checksums; container publishes on push/merge |
+| `reriff/experimental` (PR-gated by `all-checks`; `release.yml` via `workflow_dispatch`) | Beta client & `:experimental` server | `X.X.X-beta.N` (currently `1.5.0-beta.13`) | Unified prerelease line for GitHub prereleases and the `:experimental` container image |
 
 Each release carries its own notes, and the full changelog is maintained in [RELEASE-NOTES.md](https://github.com/Aftonstjarna/ReRiff/blob/main/RELEASE-NOTES.md).
 
 Before publishing any stable or beta release:
 
 1. Present the complete proposed changelog for review and wait for explicit approval.
-2. Prepare drafts with `draft=true` or validation-only builds with `publish=false`; do not push a publication-triggering `VERSION` change before approval.
+2. Prepare drafts with `draft=true` or validation-only builds with `publish=false`; trigger `release.yml` via `workflow_dispatch` on `reriff/main` or `reriff/experimental` only after approval.
 3. Keep `RELEASE-NOTES.md`, packaged notes, and the GitHub release body identical (a materially changed changelog requires renewed review).
 4. Publish the stable base version only after all checks pass and the final changelog is approved.
 

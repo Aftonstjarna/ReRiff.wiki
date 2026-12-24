@@ -31,8 +31,8 @@ Durable cross-session state for ReRiff and its sister repositories: repository l
 
 - **Stable client:** `1.4.9` (includes library search, scrobbling, named mods, and opt-in prestige).
 - **Stable server image:** `ghcr.io/aftonstjarna/reriff:latest` built from hardened `reriff/main` (`27e1389`).
-- **Beta client:** `1.5.0-beta.12` (adds free look, photo mode, visual retention, no-repeat shuffle, multi-livery merging, **Controls** tab, popout **Updates** dialog, and **Framerate** limiter selector).
-- **Experimental server image:** `ghcr.io/aftonstjarna/reriff:experimental` currently tracks `1.5.0-beta.10` (`73a8179`) pending sync with `reriff/experimental-server`.
+- **Beta client:** `1.5.0-beta.13` (adds free look, photo mode, visual retention, no-repeat shuffle, multi-livery merging, **Controls** tab, popout **Updates** dialog, **Framerate** limiter selector, launcher tab spacing fixes, and unified server/local-server hardening).
+- **Experimental server image:** `ghcr.io/aftonstjarna/reriff:experimental` built from unified `reriff/experimental` (`1.5.0-beta.13`).
 - **Deferred:** `1.4.10` stable client security backport (server hardening is already live on `reriff/main` / `:latest`).
 
 ---
@@ -41,10 +41,9 @@ Durable cross-session state for ReRiff and its sister repositories: repository l
 
 | Branch | Purpose |
 | --- | --- |
-| `reriff/main` | Default stable branch and `:latest` container source |
-| `reriff/experimental-client` | Prerelease client line (`1.5.0-beta.*`) |
-| `reriff/experimental-server` | Prerelease server/container line (kept aligned with `experimental-client`) |
-| `codex/*` | Feature and stabilization working branches feeding `reriff/*` lines |
+| `reriff/main` | Protected default stable branch and `:latest` container source (PR-gated by `all-checks`) |
+| `reriff/experimental` | Protected unified prerelease client and `:experimental` container line (`1.5.0-beta.*`, PR-gated by `all-checks`) |
+| `feat/*`, `fix/*`, `codex/*` | Short-lived topic and working branches merged via PR into `reriff/experimental` or `reriff/main` |
 
 - Fleet synchronization (`scripts/sync_repos.py`, pre-push hooks, and `scripts/backport-to-main.sh`) enforces repo-rule checks across `ReRiff`, `RiffRacer-Customs`, `ReRiff-DAT`, and `RiffRacerDecomp`.
 
